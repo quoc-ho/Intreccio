@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Intreccio · Enlarged review</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<!-- source-only -->
+<style>
+body{background:#f7f8f4;color:#113d3b;max-width:40rem;margin:12vh auto;padding:0 5vw;font:1.2rem/1.5 Georgia,serif}
+body>:not(article){display:none!important}h1{font-size:2.2rem;font-weight:normal}
+pre{background:#113d3b;color:white;font-size:.87rem;overflow:auto;padding:1em}a{color:#99442b}
+</style>
+<article>
+<h1>Intreccio <i>enlarged review</i></h1>
+<p>This is the template. <a href="../work/enlarged-review.html">Open the compiled reader</a> after generating the catalogue.</p>
+<p>From the repository root with Python 3.12 and g++ on Linux, run</p>
+<pre>python -m pip install -r workshop/requirements.txt
+python build.py
+python tools/review.py</pre>
+<p>With an existing catalogue, run <code>python review/enlarged.py work</code>. The generated HTML is self-contained. See the <a href="README.md">review guide</a> for the CSV format.</p>
+</article>
+<!-- /source-only -->
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="load" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+ <symbol id="bubble" viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2v3l5-3h7a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M7.5 9h9m-9 5h5"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+ <div class="cluster start">
+  <span class="wordmark">Intreccio</span>
+  <label class="choice" title="Jump to a face">
+   <select id="face" aria-label="Jump to a face" disabled></select>
+   <svg aria-hidden="true"><use href="#down"/></svg>
+  </label>
+  <button id="find" title="Find a glyph (/)" aria-label="Find a glyph" disabled><svg aria-hidden="true"><use href="#search"/></svg><span>Find</span></button>
+  <button id="restart" aria-haspopup="dialog" title="Reset this review" disabled>Reset</button>
+ </div>
+ <nav aria-label="All glyphs">
+  <button id="prev" title="Previous glyph (←)" aria-label="Previous glyph" disabled><svg aria-hidden="true"><use href="#left"/></svg></button>
+  <label class="position">
+   <input id="number" value="1" type="text" inputmode="numeric" autocomplete="off" aria-label="Go to position" title="Type a position, then press Enter" disabled>
+   <span aria-hidden="true">/</span> <span id="total">…</span>
+  </label>
+  <button id="next" title="Next glyph (→)" aria-label="Next glyph" disabled><svg aria-hidden="true"><use href="#right"/></svg></button>
+ </nav>
+ <div class="cluster end">
+  <button id="focus" title="Full view (F)" aria-label="Full view" disabled><svg aria-hidden="true"><use href="#expand"/></svg></button>
+  <button id="import" title="Import comments from this build" aria-label="Import CSV" disabled><svg aria-hidden="true"><use href="#load"/></svg><span>Import</span></button>
+  <input hidden type="file" id="file" accept=".csv,text/csv">
+  <button id="export" class="solid" title="Export all comments (Ctrl or ⌘ S)" aria-label="Export CSV" disabled><svg aria-hidden="true"><use href="#save"/></svg><span>Export CSV</span></button>
+ </div>
+</header>
+<main id="stage" aria-label="Glyph drawing" tabindex="0">
+ <div id="guides" aria-hidden="true"></div>
+ <svg id="sheet" role="img" aria-labelledby="identity" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <path id="ink" transform="scale(1,-1)" fill-rule="nonzero"/>
+ </svg>
+ <div id="pins" role="group" aria-label="Pinned comments"></div>
+ <button id="cancelMove" hidden>Click to place the pin · Cancel</button>
+ <div id="empty" role="status">Loading glyphs…</div>
+ <button id="exit" title="Exit full view (Esc)" aria-label="Exit full view"><svg aria-hidden="true"><use href="#shrink"/></svg></button>
+ <div id="viewTools" role="group" aria-label="Scale and guides" hidden>
+  <button id="less" title="Zoom out (−)" aria-label="Zoom out">−</button>
+  <button id="reset" title="Reset family zoom (0)" aria-label="Reset family zoom">100%</button>
+  <button id="more" title="Zoom in (+)" aria-label="Zoom in">+</button>
+  <button id="fit" title="Fit this glyph and keep the new zoom (Z)" aria-label="Fit glyph">Fit</button>
+  <button id="toggleGuides" title="Show or hide metric guides (G)" aria-label="Metric guides" aria-pressed="true">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20" stroke-dasharray="2 3"/><path d="M2 19h20M8 19l4-14 4 14"/></svg>
+  </button>
+ </div>
+</main>
+<footer>
+ <div id="identity" aria-live="polite" aria-atomic="true">
+  <strong id="name"></strong>
+  <div id="info"></div>
+ </div>
+ <div id="thread" hidden>
+  <label class="choice" title="Choose a comment on this glyph">
+   <select id="which" aria-label="Comments on this glyph"></select>
+   <svg aria-hidden="true"><use href="#down"/></svg>
+  </label>
+  <div class="actions">
+   <button id="place" title="Move pin" aria-label="Move pin"><svg aria-hidden="true"><use href="#target"/></svg></button>
+   <button id="add" title="Add a general comment" aria-label="Add a general comment"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+   <button id="remove" title="Delete comment" aria-label="Delete comment"><svg aria-hidden="true"><use href="#trash"/></svg></button>
+  </div>
+  <span id="coords" aria-live="polite"></span>
+ </div>
+ <textarea id="comment" rows="1" aria-label="Glyph comment" placeholder="Click the glyph to pin a comment, or type here…" spellcheck="true" disabled></textarea>
+ <div class="tools">
+  <button id="notes" title="Jump to a comment" disabled><svg aria-hidden="true"><use href="#bubble"/></svg><span id="count">Comments</span></button>
+  <span id="status" role="status"></span>
+ </div>
+ <button id="help" title="Keyboard shortcuts and saving (?)" aria-label="Help">?</button>
+</footer>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+ <h2 id="resetTitle">Reset this review?</h2>
+ <p>Return to the first glyph, restore 100% zoom for Text and Math, and show metric guides.</p>
+ <label class="erase"><input type="checkbox" id="eraseNotes"> <span id="eraseLabel"></span></label>
+ <p>Keep this unchecked to preserve your notes. Export a CSV first if you want a backup.</p>
+ <div class="cluster end">
+  <button id="cancelReset" autofocus>Cancel</button>
+  <button id="applyReset" class="solid">Reset view</button>
+ </div>
+</dialog>
+<dialog id="jump" aria-labelledby="dialogTitle">
+ <div class="cap"><h2 id="dialogTitle">Find a glyph</h2><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <input id="query" type="search" placeholder="Name, character, U+ code, face or GID" aria-label="Search glyphs" autocomplete="off" autocapitalize="none" spellcheck="false">
+ <div id="matches"></div>
+ <div id="results"></div>
+ <div id="tips" hidden>
+  <p><strong>Click anywhere on the drawing</strong> to pin a comment, then type in the box. Click another point for another comment. Select a numbered marker or choose its entry beside the box to read or edit it. Only notes with text are saved.</p>
+  <p>Use the target button to move a pin or attach a general note to a point. Use <strong>+</strong> beside the note to start a general comment and the bin to delete one. Coordinates are in font units from the glyph origin on the baseline, with x increasing right and y increasing up.</p>
+  <p>Each position is one drawing in one face. Use the face menu to jump to that face. Find accepts names such as <code>dollar.superior</code>, exact names like <code>=A</code>, characters, <code>U+1EA5</code>, <code>gid:483</code> or a combination such as <code>display bold dollar</code>.</p>
+  <dl>
+   <dt>← &nbsp; →</dt><dd>Previous or next glyph</dd>
+   <dt>Home / End</dt><dd>First or last glyph</dd>
+   <dt>/ &nbsp; or &nbsp; ⌘ / Ctrl F</dt><dd>Find a glyph</dd>
+   <dt>C</dt><dd>Write a comment</dd>
+   <dt>⌘ / Ctrl Enter</dt><dd>Next glyph while writing</dd>
+   <dt>F &nbsp; / &nbsp; Esc</dt><dd>Full view or return</dd>
+   <dt>+ &nbsp; − &nbsp; 0</dt><dd>Zoom in, out or reset to 100%</dd>
+   <dt>Z</dt><dd>Fit this glyph and keep that zoom</dd>
+   <dt>G</dt><dd>Toggle metric guides</dd>
+   <dt>⌘ / Ctrl S</dt><dd>Export comments</dd>
+  </dl>
+  <p>Text and Math each remember their zoom across sizes and styles. At 100% the frame includes the tallest text accents. Use Fit for an oversized math assembly or to enlarge a tiny detail. Press 0 to restore the shared scale.</p>
+  <p>Guides show the face’s typographic ascender, cap height, x-height, baseline and descender in font units. Math also shows its axis.</p>
+  <p>Scroll to zoom around the pointer. Drag to pan, or swipe at 100% when the glyph fits to move between glyphs. Double-click to enlarge or reset. Press Esc to leave the comment box.</p>
+  <p>Comments are local to this browser and file. Export a CSV regularly and before moving the file. The CSV has one row per nonempty comment. General comments have blank coordinates. Import it into a copy of this same build to resume.</p>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<!-- inventory -->
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+\documentclass{article}
+\tracinglostchars=3
+\ifdefined\basept\fontsize{\basept}{24}\selectfont\fi
+\usepackage{intreccio}
+\newcommand{\probe}[2]{\begingroup
+  \fontsize{#1}{24}\selectfont#2\typeout{CUT/#1/\fontname\font}The office\par\endgroup}
+\begin{document}
+\def\checkcut#1{\probe{#1}{}\probe{#1}{\itshape}\probe{#1}{\bfseries}\probe{#1}{\bfseries\itshape}}
+\checkcut{7}\checkcut{8.49}\checkcut{8.5}\checkcut{12.99}
+\checkcut{13}\checkcut{19.99}\checkcut{20}\checkcut{30}
+$\typeout{EQUATION/\fontname\textfont0} f'(x_i^{n^2})=\int_0^1\mathbf{A}\,dt$
+% A separate sheet with no page number for the PDF outline test.
+\clearpage\thispagestyle{empty}\fontsize{11}{23}\selectfont
+\noindent $\exp\bigl(-t(1-\lambda_k)\bigr)\quad\inf[t]\quad\liminf\Bigl(x\Bigr)$\par
+\noindent $\operatorname{fib}(t)\quad\operatorname{Qj}\quad\mathrm{fl}\quad \mathrm{f}b\quad [\mathrm{Q}]$\par
+\noindent $\inf_{i=1}^n(t)\quad\inf'(t)\quad x^{\inf[t]}\quad x_{i_{\inf[t]}}$\par
+\noindent $\displaystyle \inf_i[t]\quad\exp\left(\frac{1}{t}\right)\quad\frac{\inf[t]}{2}$\par
+\noindent $\scriptstyle\mathrm{f}\left\lVert t\right\rVert \quad\scriptscriptstyle\inf[t]$\par
+\noindent $[\symbf{Q}]\quad\left[\symbf{Q}\right]\quad
+  \lfloor\symbf{Q}\rfloor\quad\lceil\symbfit{J}\rceil\quad X_{[\mathbf{Q}]}$\par
+% Explicit author spacing survives the automatic pass.
+\setbox0=\hbox{$\exp(t)$}\setbox2=\hbox{$\exp\!(t)$}
+\ifdim\wd2<\wd0\else\errmessage{Lost explicit negative space}\fi
+\end{document}

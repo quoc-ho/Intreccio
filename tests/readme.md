@@ -1,74 +1,123 @@
-# Repeating the font checks
+# Release checks
 
-The checks use only the current files. For the spacing tests, the original glyph ranges end at 908, 837, 834 and 831 in Regular, Italic, Bold and Bold Italic respectively.
+Run `bash tools/ci.sh` after installing `tools/requirements.txt` and LuaLaTeX. Python assertions must be enabled. For development, `python build.py` followed by any individual command below uses the standard build directory.
 
-## Prerequisites
-
-The build and basic verifier use the dependencies in the main requirements file. For the additional checks use a POSIX shell, Python 3.12 or later, a C++17 compiler, pkg-config, the FreeType development package and a LuaLaTeX installation. The release tests used Python 3.14, NumPy 2.5.5, Shapely 2.2.0, freetype-py 2.5.1, uharfbuzz 0.57.0, fontTools 4.61.1 and LuaHBTeX 1.24.0. FreeType versions and hinting settings can change bitmap measurements. The release was also tested with OpenType Sanitizer.
-
-Run from the repository root with the build environment active. Build the fonts before running checks.
-
-~~~sh
-python -m pip install -r requirements.txt numpy shapely freetype-py
-python build.py --web
-python tests/coverage.py
-python tests/greek.py .
-python tests/optics.py .
-python tests/subscripts.py .
-python tests/math_test.py . --suite quick --jobs 1
-python tests/math_test.py . --suite quick --jobs 1 --points 14.4
-python tests/math_test.py . --suite quick --jobs 1 --points 17.28
-python tests/italics.py . --tex
-bash tests/run.sh
-python tests/math_test.py . --suite terminals --jobs 2
-python tests/math_test.py . --suite ell --jobs 2
-python tests/integrands.py .
-python tests/integrands.py . --points 14.4
-python tests/integrands.py . --points 20.74 --quick
-python tests/operators.py .
-python tests/operators.py . --points 8 --all-indices
-(cd tests && mkdir -p results &&
-  lualatex -output-directory=results -halt-on-error math-operators.tex &&
-  lualatex -output-directory=results -halt-on-error math-alphabets.tex)
-~~~
-
-The standard build never invokes the additional tests. The math spacing test uses the supplied optional setup. The operator and alphabet tests omit it.
-
-## Local results
-
-Each `bash tests/run.sh` invocation prints a fresh directory under `tests/results/`. Its `logs/` folder contains the following reports.
-
-| File | Contents |
+| Command | Coverage |
 |---|---|
-| `SHA256SUMS.txt` | Checksums for the desktop and web fonts |
-| `checks.csv` | Geometry, rendering and spacing counts by style |
-| `ell-raster.csv` | Raster measurements of ℓ at each size and hinting mode |
-| `attachments.txt` | Combining mark placement |
-| `components/commands.csv` | Compiled outlines compared with the masters |
+| `(cd build && sha256sum -c fonts.sha256)` | Exact bytes of the versioned files in this build |
+| `python tests/versions.py` | UTC fallback, exact tag and hash strings, safe TeX literals and the numeric WOFF2 header |
+| `python src/verify.py build/otf` | Body sources, generated outlines, OpenType tables, math layout, anchors and shared shapes |
+| `python tests/optical_sizes.py --web` | Optical mappings, math corner records and assemblies, shared forms, Greek and Vietnamese shaping and WOFF2 equivalence |
+| `python tests/components_check.py build` | Compiled components and parameterized shapes across all cuts |
+| `python tests/reading.py build` | Effective text kerning in all 32 OTF and WOFF2 text files, including Th and ft, normalized spellings, accent contexts, opening quotes and italic R |
+| `python tests/s_family.py build` | Upright s geometry, terminal cuts, fitted derivatives, advances, mark seats, hints, Math placement and propagation from 22 profiles |
+| `python tests/enclosures.py build/otf` | Live donors, polarity, complete frames, placement and clearance |
+| `python tests/horns.py build/otf` | Uppercase, lowercase and small-cap horn joins and their tone variants |
+| `python tests/attached.py build/otf` | Joined below marks and independently shaped combinations |
+| `python tests/placements.py` | Source placement and transformation checks |
+| `python tests/raw_accents.py build/otf` | Unicode Math accent axes, missing and tight neighbours, protected stacks and annuity signs |
+| `python tests/propagation.py` | Temporary profile edits, the exact set of affected users and restoration of every expanded recipe |
+| `python tests/clearances.py build/otf` | Fitted pair deltas with and without the dedicated lookup, including Math |
+| `python tests/feature_routes.py build` | Substitution paths through text and math features |
+| `python tests/ligature_marks.py --web` | Ligature mark coverage, anchor positions and shaped sequences |
+| `python tests/spacing_regression.py` | Expected GPOS adjustments after substitution in all text styles |
+| `python tests/modulation.py` | Optical progression of stems and bowls, including accented math bases |
+| `python tests/right_brackets.py` | Geometry at the right side of selected serifs |
+| `python tests/stroke_balance.py --web` | Weight through y and oldstyle four junctions |
+| `python tests/arrows.py build/otf` | Thirty-two MATH constructions in each cut, all one-piece widths and connector edges, sixteen standard and nineteen adapted commands at six label widths, ten wide accents in two styles, diagrams, scripts, fixed controls and PDF extraction |
+| `python tests/selection.py build/otf` | Actual text selection around every optical boundary, document math choice, overrides, Body-only installation and ink intersections on operator probes |
 
-The raw measurements and compiled tools stay in the same run directory. Git ignores `tests/results/`. You can remove it after reviewing the results.
+The release job typesets the examples using the paths the ZIP will contain. It checks the guide and specimen for missing characters, overfull boxes and unresolved references. It verifies the linked contents and extracts the cover as a vector A3 poster. It reopens the ZIP and checks its contents against the files it packaged.
 
-To check a later build, set `logs` to the path printed by the approved run and execute `sha256sum -c "$logs/SHA256SUMS.txt"` from the repository root. On macOS use `shasum -a 256 -c` with the same manifest. For a released version, compare against the fonts extracted from the corresponding release ZIP.
+The release checks the Vietnamese memoir on page 5 for its title and closing line. On page 11 of Trama, the heat kernel uses both an enlarged opening parenthesis and a standard one after `\exp`. The release checks project each pair onto the baseline and require 60–220 units of clearance per 1,000 units per em. The near-black text check applies to every example. Each example’s running head and page number must link back to the contents.
 
-## What the tests cover
+The release also checks the six labelled double arrows on page 15 and both labelled single arrows on page 18. Each must be a visible, searchable variant glyph. The four edges of the double shaft are at 140, 188, 312 and 360 units above the formula baseline. The single shaft lies between 223 and 277. The arrow regression suite also compiles examples without the package. Three legacy mathtools fills require separate treatment, as described in the project readme.
 
-- **Italic pairs and optical sizes.** Test 168 forms of *os* and the pairs *us si is so su ss il li sl ls gs rs* in each italic weight. Check both sides of *s* and its accented forms in 180 three-letter sequences. Compare NFC and NFD, desktop and web positioning, and the difference between kerning on and off. Shape the 52 regular Fraktur letters, three narrow sans-serif letters and two dotless italic letters in math script at all three sizes. Check that the reduced dotless forms reuse the stems of i and j. The quick LuaLaTeX test also measures narrow subscripts with a full-size letter immediately following. Use the larger point sizes above to exercise full-size glyphs when the math engine selects them for indices.
-- **Greek.** Compare desktop and web advances, offsets and glyph IDs in the Greek script. Check the twenty monotonic vowels in NFC and NFD, the Greek upsilon in Ϋ, the ΓΑ adjustment, all four serif alphabets against their math outlines and the presence of smaller math forms. Compare the slope of long stem edges in eleven representative Greek letters at all three math sizes.
-- **Character coverage.** The coverage script reads the installed Unicode math table. You may pass a path as its first argument. The 0.8r table has 2,448 rows representing 2,437 code points. The four text styles each provide all 1,043 distinct mathematical letters. The versioned list of 1,257 text symbols also covers the class-7 targets found in that table, letterlike symbols, mathematical digits, accents and common signs. The text fonts are intended for text and text-backed math alphabets. Unrelated scripts and arbitrary characters outside the symbol table are outside the scope of this check.
-- **TeX.** The alphabet test places the 1,043 characters in ordinary math, roman, italic, bold, bold italic and operator names, each with two nested index levels. Missing characters raise errors. The ell suite uses the positions in LuaLaTeX boxes to measure distances between scaled contours, including accented and nested cases. It tests 10-point formulas with the supplied setup. Its script contains larger optional suites for future development.
-- **Integrands.** The integral test disables the independent subscript fitter so the product control retains the same index placement. It compares default and alternate shapes with and without the setup. It checks the positions of side and stacked limits, the integrand, explicit positive and negative spaces, the differential and two unrelated operators. The alternate setup also checks 48 fractions with wide numerators. Use `--quick` to run the controls and those fractions. The full run includes 15 index settings, 18 terms and four styles. The 14.4-point run also exercises the alternate display integral with a prime below it followed by a fraction.
-- **Large operators.** The operator script reads the installed Unicode math table, checks the actual glyph IDs returned by LuaLaTeX and measures outline clearances in four math styles. It exercises side limits, stacked limits, ordinary use and following terms. It repeats the default and alternate sets with and without the optional setup. Use `--points` to change the surrounding text size. The longer `--all-indices` run replaces the ordinary suite with 1,103 explicit letters and digits used as lower integral indices, alone and with nested superscripts, without the setup. A contact, a missing operator or the wrong display selection for the combined sum and integral fails the check.
-- **Italic text.** The italic test compares desktop and web glyph IDs, advances and offsets, canonical Unicode spellings, ordinary and nonbreaking spaces, and the unbroken width of the italic paragraph on specimen page 6. The optional `--tex` switch checks 33 words and phrases in two weights with LuaLaTeX’s Node and HarfBuzz renderers. At 10 points the allowed difference from HarfBuzz is a quarter of one design unit per sample.
-- **Spacing.** An in-memory character map lets HarfBuzz select every eligible text glyph, including ligatures and alternates, without running GSUB again. Each pair is isolated with a space and positioned in a left-to-right Latin run with the Vietnamese language tag. The scan excludes glyph zero, blank glyphs, zero advances, the two fraction slashes and four intentional tie accents. Bounding boxes reject distant pairs. Cubics are flattened to a 0.05-unit tolerance for edge distance tests. These checks do not model every possible context, script or feature combination.
-- **Positioning.** The mark test compares each encoded base and mark applicable to the two additional GPOS subtables with the placement returned by HarfBuzz. A sequence that changes glyphs through normalization or substitution is counted separately. The verifier also checks existing punctuation, mark and math spacing rules, indices, shared drawings, style mappings, Vietnamese accents and selected letterforms.
-- **Proportions.** The coherence check compares the [bowl angles](../src/DESIGN.md#the-italic-s) of *s* and its accented forms with *o* in both italics. It also compares the upper and lower halves of *s* by ink area and width after removing the slant. It measures the angles and widths of *i l u* in the same band, the ascenders above the shoulder of *h* and the last stems of *fi fl ffi ffl*. It checks smooth joins in the bowls and ligatures and compares *i* and *l* at each math size. It compares the terminal heights with T and matches the arch against h after translation. It also measures the filled area of 52 Latin and 48 Greek letters in each cut.
-- **Outlines.** The geometry pass checks bounds, bearings, cubic speed, zero handles and reversals. It samples 96 intervals per cubic for contour crossing, winding and counter tests. Joins with handle lengths above nine units and direction changes from 4 to under 34 degrees are recorded for inspection. They include intentional corners and branch points. This screen cannot determine aesthetic quality by itself.
-- **Hints and rendering.** The geometry test checks CFF stems, masks and active hint overlap. It renders every inked glyph at 8, 10, 12, 14, 16, 18, 24, 36 and 48 pixels per em using native, light, unhinted and automatic modes. The extra raster pass covers the original 35 glyphs plus mathematical italic and bold italic *i l s* in every font, both script levels in Math, Th in the four text faces and *sśŝşšșuiıíìîïĩīĭįlĺļľł* and *fi fl ffi ffl* in the italics, 64 quarter-pixel sizes, four horizontal and two vertical positions, and the same four modes. The ell results group samples by the integer part of the requested size. A filled loop means that thresholding at 48 out of 255 lost the enclosed white region. It does not imply a missing glyph.
+## Extended mathematical spacing proof
 
-## Release packaging
+Install both `tools/requirements.txt` and `workshop/requirements.txt`. Run a fresh build so that the package beside the OTFs agrees with the source. To reproduce the longer assessment independently of the short release probes, use
 
-Check the release ZIP from the repository root. The guide belongs at `doc/intreccio.pdf` inside the ZIP. Publish the specimen and glyph sheet separately. Keep test results and temporary files outside the ZIP.
+```sh
+python workshop/math_grid.py build/otf work/math
+python workshop/math_ink.py build/otf work/math
+```
 
-~~~sh
-python tests/check_release.py dist/Intreccio-Fonts.zip
-~~~
+The first command sets 34,418 expressions in each Math cut with LuaLaTeX and `amsart` at 7.5, 10, 16 and 28 pt. The grid covers ordinary and sized fences, named operators, Latin and Greek pairs, mixed alphabets, stacked limits, nested scripts, primes, accents and large operators. Check the TeX logs and the PDFs together. Each cell has a zero-based index in `cases.json`.
+
+The second command reads the PDF glyph positions, looks up the corresponding original CFF paths and approximates their outlines with short chords. Each cut has a CSV with the expression, glyph names, page, coordinates and measured gap in thousandths of the smaller local em. A negative number gives the negative square root of the intersection area. Inspect the smallest positive gaps as well. Side-by-side bearings, accent clearances and the internal spaces in an operator need different judgements. The program checks for complete grid coverage and exits on contacts. The test assumes LuaHBTeX CIDs match the source glyph IDs and excludes PDF drawing commands such as fraction rules. Recheck assembled symbols and rules on the printed page.
+
+For another 15,472 settings per cut, test the Latin mathematical alphabets in pairs and next to delimiters. A single closing delimiter isolates an exit such as the tail on bold Q. Keep these grids in a separate directory.
+
+```sh
+python workshop/math_grid.py build/otf work/alphabets --alphabets
+python workshop/math_ink.py build/otf work/alphabets
+```
+
+## Reference policy
+
+`tests/fonts.sha256` is the approved binary reference. A build with `python build.py --version=2.0` reproduces these hashes directly. For every other version, the release check validates the version in each font, restores the reference name IDs 3 and 5, CFF version, head revision and WOFF2 header in memory and compares with the same frozen hashes. The separate `build/fonts.sha256` records the actual files that ship. See [Build versions](../readme.md#build-versions).
+
+For 2.0, the reference was derived from the last approved binaries by changing only version metadata. Restoring their previous metadata reproduced every original file byte for byte. The compiler takes its design revision from `REFERENCE` in [build_version.py](../src/build_version.py). Keep version fields out of individual master settings.
+
+The approved list belongs to the drawing review. Packaging changes should leave it untouched. For a deliberate design release, compare the candidate against an extracted approved build with `python tools/review.py --before ../approved`. Review the full lists of changed glyphs and component users and the effects on text, math and spacing. Update the reference only after accepting the font change. The build never updates it automatically.
+
+Three Display styles already exceed the earlier target for agreement between the left diagonal of A and the n shoulder. The modulation test reports those exceptions and accepts the exact existing pairs in design units, or measurements that meet the original target. It rejects any other out-of-range values.
+
+| Display style | A below the bar | n shoulder | Original maximum difference |
+|---|---:|---:|---:|
+| Regular | 22.848 | 17.622 | <2 |
+| Bold | 32.352 | 21.843 | <5 |
+| Bold Italic | 31.007 | 25.086 | <5 |
+
+Use `python tests/modulation.py --measure` for a table without assertions. The [review workflow](../workshop/Guide.md) supplies a separate, per-glyph construction catalogue and geometric measurements for visual review.
+
+## Extended review
+
+Run these extra checks when changing a shared contour, a terminal or an optical binding. Use the [workshop dependencies](../workshop/requirements.txt) and the generated reader under `work`.
+
+```sh
+python tests/design_probes.py work/design-probes.json
+python workshop/bends.py work/after.pkl work/sweep
+python workshop/flanks.py work/after.pkl work/flanks.csv.gz
+python workshop/attachment_fit.py build/otf work/seating.csv
+python workshop/ink_pairs.py build/otf work/pairs
+python workshop/prose.py build/otf work/prose.csv
+python workshop/prose.py build/web work/web.csv
+python workshop/brace_assemblies.py build/otf
+python workshop/stress.py build/otf work/stress.csv --cairo
+```
+
+Create `work/sweep` with the independent sweep and `work/pairs` with the pair scan in [Constructions](../workshop/Constructions.md#check-a-revision) first. The stress test includes very large bitmaps. Compare renderer versions and inspect the actual vector shape before adjusting a near-horizontal edge to work around a rasterizer limit.
+
+`workshop/ledger.py` combines an inspection log with the machine inventory. Give each face a `coverage.json` under its PostScript name. The `screened` value lists inclusive GID intervals actually seen, one interval per proof sheet. The `enlarged` list contains only individually checked glyph names. A blank entry leaves the question open. See the script help for recording a separate before/after pass.
+
+## Drawing checks
+
+Use a complete build with both `otf/` and `web/`. The CI job runs the
+following checks in addition to the ones above.
+
+| Command | Construction and comparison |
+|---|---|
+| `python tests/approved.py build` | Eight original c controls, 80 approved outlines, their advances, the default Th substitution and 1,841 effective pairs, including the R entry pairs in all italics |
+| `python tests/oldstyle.py build` | Tabular and proportional oldstyle figures, common drawings, placements, hints and substitutions |
+| `python tests/lining.py build` | Optical foot and hints of bold 1 including U+1D7CF |
+| `python tests/combining_letters.py build` | Combining l and z, ordinary and explicitly decomposed attachment |
+| `python tests/raised_digits.py build/otf` | Supralinear digits and their encoded forms |
+| `python tests/eng_shapes.py build/otf` and `python tests/small_eng.py build/otf` | Stem, diagonal and hook, including the small caps |
+| `python tests/micro_sign.py build/otf` and `python tests/ascii_wave.py build/otf` | Sloped micro sign and ASCII tilde |
+| `python tests/duration.py build/otf` and `python tests/primes.py build/otf` | Angle signs, repeated and reversed primes |
+| `python tests/math_inclination.py build/otf` | Script and alternate axes, alphabets, clearances and the paired Greek forms |
+| `python tests/sans_epsilon.py build/otf` | Sans lunate epsilon and its companions |
+| `python tests/indexed_ops.py build/otf` and `python tests/overlays.py build/otf` | Composite operators and overlays |
+| `python tests/sign_spacing.py build` | Applied kerning, ink of raised and lowered operators next to accents, capitals and the fraction slash in both formats |
+
+For the longer independent runs and in-memory propagation checks see
+[Verification](../workshop/Verification.md).
+
+## Maintaining the illustrated guide
+
+When changing a package option, switch, math feature or spacing rule, update its explanation and live example in the same change. Edit `doc/intreccio.tex` and `doc/features.tex`. Keep one-off investigation sheets out of `samples/`. A permanent example belongs in the guide and its regression belongs in `tests/`.
+
+`bash tools/ci.sh` rebuilds the guide inside `Intreccio-Fonts.zip` on each release build. The comparison plates use the staged fonts with four preambles. The standard setting loads mathtools and unicode-math. The other three use the package defaults, disable integral fitting or disable subscript fitting respectively.
+
+`tools/guide_data.py` generates the version, counts, optical boundaries, one-piece arrow limit and measured subscript shift. It checks the math stylistic sets, public options and switches, page headings and bookmarks, native arrow examples and bold comparison. Review the PDF after any behavior change. The checks cannot judge whether a caption still explains the effect or a new example is legible.

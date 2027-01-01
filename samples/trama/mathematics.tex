@@ -1,0 +1,289 @@
+% Each paper spans two consecutive pages. The field appears in the running head.
+\chaptermarkpdf{Mathematics}
+\bookmark[page=\thepage,level=1]{Analysis | Heat on a circle}
+\beginpage{analysis}{Heat on a circle}
+\headline{Heat on a circle}
+\deck{One expansion counts frequencies. Another counts the turns a path makes around the circle. Their equality lets us read a length from a spectrum.}
+\mathbody
+Let \(S_\ell=\R/\ell\Z\) have circumference \(\ell>0\), with arc length measure \(\mathrm dx\). Its nonnegative Laplacian is \mbox{\(\Delta=-\partial_x^2\)}. On the line, the solution of the heat equation with an initial unit mass at the origin is
+\[
+  G_t(x)=\frac{1}{\sqrt{4\pi t}}\exp\!\left(-\frac{x^2}{4t}\right),
+  \qquad x\in\R,\quad t>0.
+\]
+To get a periodic solution, put a copy of the source at each point of the lattice \(\ell\Z\). The resulting sum
+\begin{equation}
+  K_t(x)=\sum_{m\in\Z}G_t(x+m\ell) \tag{1}
+\end{equation}
+converges locally uniformly for \(t>0\), as do all its derivatives. Indeed, on a compact set each differentiated term is bounded by a polynomial in \(|m|\) times \(C\exp(-cm^2)\) for some \(c>0\).\par
+\breaktitle{Unfolding the integral}
+\noindent For \(k\in\Z\) put \(\xi_k=2\pi k/\ell\). The character \(x\mapsto e^{-i\xi_kx}\) has period \(\ell\). This lets us translate each integral onto its own interval, where the intervals fit together to cover the line.
+\begin{align*}
+ \widehat K_t(k)
+  &=\frac{1}{\ell}\int_0^\ell\sum_{m\in\Z}G_t(x+m\ell)\,e^{-i\xi_kx}\,\mathrm dx\\
+  &=\frac{1}{\ell}\sum_{m\in\Z}\int_{m\ell}^{(m+1)\ell}
+        G_t(u)\,e^{-i\xi_ku}\,\mathrm du\\
+  &=\frac{1}{\ell}\int_{-\infty}^{\infty}G_t(u)\,e^{-i\xi_ku}\,\mathrm du
+    =\frac{1}{\ell}e^{-t\xi_k^2}.
+\end{align*}
+The last step follows from the Gaussian integral. Alternatively, if \(F(\xi)\) denotes the Fourier transform of \(G_t\), integration by parts gives \(F'(\xi)=-2t\xi F(\xi)\) and \(F(0)=1\). The zero mode thus gives \(\int_0^\ell K_t(x)\,\mathrm dx=1\), as required.\par
+Each nonzero mode decays at a rate proportional to the square of its frequency. Doubling the frequency therefore shortens the time needed to halve the amplitude by a factor of four.\par
+\finishpage
+
+\beginpage{analysis}{Heat on a circle}
+\headline{Hearing the circumference}
+\mathbody
+The exponentials \(\ell^{-1/2}e^{i\xi_k x}\) form an orthonormal basis of \(L^2(S_\ell)\). Since \(\Delta\) acts on the \(k\)-th vector by \(\xi_k^2\), its heat operator has integral kernel
+\[
+  (x,y)\longmapsto K_t(x-y)
+  =\frac1\ell\sum_{k\in\Z}e^{-t\xi_k^2}e^{i\xi_k(x-y)}.
+\]
+The diagonal is constant. Integrating it and using (1) gives two expressions for the trace of the same operator.
+\begin{equation}
+  \Tr(e^{-t\Delta})
+   =\sum_{k\in\Z}e^{-4\pi^2 k^2t/\ell^2}
+   =\frac{\ell}{\sqrt{4\pi t}}\sum_{m\in\Z}e^{-m^2\ell^2/(4t)}. \tag{2}
+\end{equation}
+\thm{Proposition.}{The eigenvalues \(\lambda_0,\lambda_1,\ldots\) of \(\Delta\), listed with multiplicity, determine the circumference by the limit}
+\[
+  \ell=\lim_{t\downarrow0}\sqrt{4\pi t}\,
+                 \sum_{j=0}^{\infty}e^{-t\lambda_j}.
+\]
+\noindent\textit{Proof.} Set \(a=\ell^2/(4t)\). In the last sum in (2) the zero term is \(1\), and the terms \(m=\pm1\) contribute \(2e^{-a}\). Since \(m^2\ge4+5(m-2)\) for \(m\ge2\), the positive tail satisfies
+\[
+  0\le\sum_{m=2}^{\infty}e^{-am^2}
+       \le \frac{e^{-4a}}{1-e^{-5a}}.
+\]
+The negative tail is identical. Both disappear as \(a\to\infty\), leaving only the term \(\ell\) after multiplication by \(\sqrt{4\pi t}\).\qedsign\par
+\breaktitle{Which sum should one use?}
+\noindent For long times the frequency sum converges rapidly, with the constant mode contributing the limiting value \(1\). At short times the other sum is more useful. For example, at \(t=\ell^2/40\) the first correction to the zero winding term is only \(2e^{-10}\). The next pair contributes \(2e^{-40}\).\par
+The two expansions exchange roles when \(4\pi^2 t/\ell^2=\ell^2/(4t)\). At that time, \(t=\ell^2/(4\pi)\), the prefactor on the right of (2) is exactly one, and the two series agree term by term.\par
+\sourcefoot{https://www.math.columbia.edu/~woit/fourier-analysis/theta-zeta.pdf}{Further reading\enspace ·\enspace P. Woit, \textit{Notes on the Poisson Summation Formula, Theta Functions, and the Zeta Function}.}
+\finishpage
+
+\bookmark[page=\thepage,level=1]{Number theory | A circle through sixteen points}
+\beginpage{number theory}{A circle through sixteen points}
+\headline{A circle through sixteen points}
+\mathbody
+On squared paper, draw the circle \(x^2+y^2=65\) about the origin. Two points in the first octant lie on the curve. The first, \((8,1)\), is easy to spot. The second, \((7,4)\), gives an entirely different right triangle with the same hypotenuse.\par
+\vspace{11pt}
+\noindent\hbox to\linewidth{%
+\begin{minipage}[c]{52mm}
+\begin{tikzpicture}[x=2.74mm,y=2.74mm]
+ \draw[rulec!65,line width=.23pt](-8,-8) grid[step=2.74mm] (8,8);
+ \draw[muted,line width=.45pt](-8.8,0)--(8.8,0) (0,-8.8)--(0,8.8);
+ \draw[plum,line width=.76pt] (0,0) circle[radius=22.09mm];
+ \foreach \sx in {-1,1}{\foreach \sy in {-1,1}{
+   \foreach \a/\b in {1/8,8/1} \fill[wine] ({\sx*\a},{\sy*\b}) circle[radius=.83mm];
+   \foreach \a/\b in {4/7,7/4} \fill[copper] ({\sx*\a},{\sy*\b}) circle[radius=.83mm];
+ }}
+ \draw[copper,line width=.74pt] (0,0)--(7,4)--(7,0);
+ \draw[wine,line width=.74pt] (0,0)--(8,1)--(8,0);
+\end{tikzpicture}
+\end{minipage}\hfil
+\begin{minipage}[c]{80mm}
+ \sz{11.3}{15.2}Exchanging the coordinates and changing their signs gives eight points from each pair. A count that keeps track of order and signs is therefore natural. For \(N\ge1\), write
+ \[
+ r_2(N)=\#\{(a,b)\in\Z^2\mid a^2+b^2=N\}.
+ \]
+ The picture gives \(r_2(65)\ge16\). How can we be sure that we have found every point?
+\end{minipage}}\par
+\breaktitle{Two ways to multiply}
+\noindent Identify the lattice with the Gaussian integers \(\Z[i]\). Complex conjugation turns the equation of a circle into the product \(z\bar z=N\). The norm \(z\bar z\) is multiplicative, so the decompositions of \(5\) and \(13\) give two possible products.
+\[
+ \begin{aligned}
+ (2+i)(3+2i)&=4+7i,&\qquad 4^2+7^2&=65,\\
+ (2+i)(3-2i)&=8-i,& 8^2+1^2&=65.
+ \end{aligned}
+\]
+These choices account for the two triangles. Conjugating either product and multiplying by any unit in \(\{1,-1,i,-i\}\) gives the other points of its orbit.\par
+To see that the list is exhaustive, recall why the norm gives a Euclidean algorithm. For \(w\ne0\), round both coordinates of \(z/w\) to the nearest integers to obtain \(q\). Then
+\[
+ |z-qw|^2\le\tfrac12|w|^2<|w|^2.
+\]
+Thus \(\Z[i]\) admits unique factorisation up to units. Each factor in the two products has prime norm, so each conjugate pair contributes exactly one of its two members to \(z\), up to a unit. There are thus \(2\cdot2\) choices of factors and \(4\) choices of unit. All sixteen products are distinct.\par
+\finishpage
+
+\beginpage{number theory}{A circle through sixteen points}
+\headline{The arithmetic of the radius}
+\mathbody
+Group the odd prime factors of \(N\ge1\) by their residue modulo four.
+\[
+ N=2^e\prod_{p\equiv1\ (4)} p^{a_p}
+         \prod_{q\equiv3\ (4)} q^{b_q}.
+\]
+Here and below the products run over primes dividing \(N\).\par
+\thm{Theorem.}{The number of ordered, signed representations of \(N\) as a sum of two squares is}
+\[
+ r_2(N)=
+ \begin{cases}
+  0,&\text{if some }b_q\text{ is odd},\\[4pt]
+  \displaystyle 4\prod_{p\equiv1\ (4)}(a_p+1),&\text{otherwise}.
+ \end{cases}
+\]
+\noindent\textit{Proof.} For an odd prime \(p\), the ring \(\Z[i]/(p)\) is isomorphic to \(\mathbb F_p[T]/(T^2+1)\). The cyclic group \(\mathbb F_p^\times\) contains an element of order four exactly when \(4\mid p-1\). Hence \(T^2+1\) either splits into distinct linear factors or is irreducible.\par
+In the split case \(p\) is reducible in \(\Z[i]\). Taking norms shows that \(p=\pi\bar\pi\) with both factors of norm \(p\). They are nonassociate since the quotient by \((p)\) is reduced. In a solution \(z\bar z=N\), the factor of \(z\) above \(p\) is therefore
+\[
+ \pi^j\bar\pi^{\,a_p-j},\qquad 0\le j\le a_p.
+\]
+In the irreducible case the rational prime \(q\) stays prime and is fixed by conjugation. Thus \(b_q\) must be even and the exponent in \(z\) is forced to be \(b_q/2\). Finally \(2=-i(1+i)^2\), so \(z\) contains exactly \(e\) copies of \(1+i\) up to units. The four units supply the remaining factor of four.\qedsign\par
+One can also write the answer as a divisor sum. Let \(\chi_4\) vanish on even integers and take the values \(1,-1\) on \(1,3\) modulo four, respectively. Multiplying the finite geometric sums at each prime gives
+\[
+   r_2(N)=4\sum_{d\mid N}\chi_4(d).
+\]
+\breaktitle{Back to the drawing}
+\noindent Both \(5\) and \(13\) split, so \(r_2(65)=4\cdot2\cdot2=16\). Multiplying the squared radius by \(3\) removes every lattice point. Multiplying by \(3\) once more restores all sixteen, each now three times as far from the origin.\par
+\finishpage
+
+\bookmark[page=\thepage,level=1]{Higher category theory | Turning a square}
+\beginpage{higher category theory}{Turning a square}
+\headline{Turning a square}
+\deck{An adjunction lets a morphism cross from one side of a cell to the other. What becomes of the higher cells in the process?}
+\mathbody
+Fix an \((\infty,n)\)-category \(\mathcal C\) with \(n\ge2\). Suppose that the horizontal arrows in the left diagram admit right adjoints \(r\) and \(s\), respectively. We compose from right to left. Each square carries a \(2\)-cell between its two composites.
+\par\vspace{14pt}
+\centerline{\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=2pt,font=\sz{12}{14}},arr/.style={-{Stealth[length=4pt,width=4pt]},line width=.59pt},cell/.style={double distance=1.5pt,-{Implies[length=7pt,width=9pt]},wine,line width=.68pt}]
+ \foreach \offset/\i in {0/L,69/R}{
+  \begin{scope}[shift={(\offset,0)}]
+  \node (\i A) at (0,24) {\(A\)};
+  \node (\i B) at (34,24) {\(B\)};
+  \node (\i C) at (0,0) {\(C\)};
+  \node (\i D) at (34,0) {\(D\)};
+  \draw[arr] (\i A)--node[left]{\(u\)}(\i C);
+  \draw[arr] (\i B)--node[right]{\(v\)}(\i D);
+  \end{scope}
+ }
+ \draw[arr] (LA)--node[above]{\(f\)}(LB);
+ \draw[arr] (LC)--node[below]{\(g\)}(LD);
+ \draw[arr] (RB)--node[above]{\(r\)}(RA);
+ \draw[arr] (RD)--node[below]{\(s\)}(RC);
+ \draw[cell] (12,8)--(22,16);
+ \node[text=wine] at (14,15.7) {\(\alpha\)};
+ \draw[cell] (81,16)--(91,8);
+ \node[text=wine] at (89,16) {\(\beta\)};
+ \node[text=muted] at (51.5,12) {\(\longleftrightarrow\)};
+\end{tikzpicture}}
+\vspace{12pt}
+\noindent For parallel arrows \(p,q\colon X\to Y\), set
+\[
+ \mathcal H(p,q)=\Hom_{\mathcal C(X,Y)}(p,q).
+\]
+This is an \((\infty,n-2)\)-category. Its objects are \(2\)-cells, its arrows are \(3\)-cells, and so on. For \(n=2\) it is a space.\par
+\thm{Proposition.}{Given adjunctions \(f\dashv r\) and \(g\dashv s\), taking mates defines an equivalence of \((\infty,n-2)\)-categories}
+\begin{equation}
+ \mathcal H(gu,vf)\ \simeq\ \mathcal H(ur,sv). \tag{1}
+\end{equation}
+\noindent Write \(\eta_f\) and \(\varepsilon_f\) for the unit and counit of the first adjunction, and similarly for \(g\). For \(\alpha\colon gu\Rightarrow vf\), the cell \(\beta=\alpha^\flat\) is the composite
+\[
+ ur\xRightarrow{\ \eta_g ur\ }sgur
+    \xRightarrow{\ s\alpha r\ }svfr
+    \xRightarrow{\ sv\varepsilon_f\ }sv .
+\]
+In the other direction, \(\beta\colon ur\Rightarrow sv\) determines \(\beta^\sharp\) by
+\[
+ gu\xRightarrow{\ gu\eta_f\ }gurf
+    \xRightarrow{\ g\beta f\ }gsvf
+    \xRightarrow{\ \varepsilon_g vf\ }vf .
+\]
+Each step uses composition with fixed cells, so the formulas act on higher morphisms as well as on objects.\par
+\finishpage
+
+\beginpage{higher category theory}{Turning a square}
+\headline{The two cancellations}
+\mathbody
+\textit{Proof of the proposition.} First move \(g\) across the cell. For \(w\colon A\to D\) the two functors
+\[
+ \mathcal H(gu,w)\ \rightleftarrows\ \mathcal H(u,sw)
+\]
+send \(\alpha\) to \(s\alpha\circ\eta_g u\) and \(\gamma\) to \(\varepsilon_g w\circ g\gamma\). In the round trip, interchange moves \(\alpha\) past the counit. We obtain
+\[
+ \begin{aligned}
+ \varepsilon_g w\circ gs\alpha\circ g\eta_g u
+ &\simeq \alpha\circ\varepsilon_g gu\circ g\eta_g u\\
+ &\simeq \alpha .
+ \end{aligned}
+\]
+The last equivalence is the triangle identity for \(g\). In the opposite order the triangle identity for \(s\) gives
+\[
+ s\varepsilon_g w\circ sg\gamma\circ\eta_g u
+ \simeq s\varepsilon_g w\circ\eta_g sw\circ\gamma
+ \simeq\gamma .
+\]
+These are natural equivalences. Interchange is functorial in the variable cell, and the two triangle equivalences are whiskered with that cell.\par
+Now take \(w=vf\). Moving \(f\) across by the same argument, with composition on the other side, gives the second equivalence in
+\[
+ \mathcal H(gu,vf)\simeq\mathcal H(u,svf)
+                      \simeq\mathcal H(ur,sv).
+\]
+The composite and its inverse are exactly the two displayed constructions on the preceding page.\qedsign\par
+\breaktitle{An invertible cell can have a noninvertible mate}
+\noindent In the \(2\)-category of categories, take \(A=B=C=\mathbf{Set}\), \(D=\mathbf{Mon}\), and \(f=u=\id\). Let \(g=v=F\) be the free monoid functor with right adjoint \(U\). The mate of \(\id_F\) is the unit \(\id\Rightarrow UF\). On a singleton it sends the unique point to the one-letter word, missing even the empty word. \par
+On any set \(X\) the unit picks out the words of length one,
+\[
+ X\longrightarrow UF(X)=\coprod_{m\ge0}X^m,\qquad x\longmapsto (x).
+\]
+In (1) the cells are \emph{objects} of the two mapping categories. An equivalence of these categories need not preserve invertibility under vertical composition in \(\mathcal C\).\par
+\sourcefoot{https://arxiv.org/abs/2312.05051}{On adjunctions\enspace ·\enspace C. Scheimbauer and T. Stempfhuber, \textit{Relative field theories via relative dualizability}, §2.2.}
+\finishpage
+
+\bookmark[page=\thepage,level=1]{Geometric representation theory | The fibre over zero}
+\beginpage{geometric representation theory}{The fibre over zero}
+\headline{The fibre over zero}
+\deck{For the group \(\mathrm{SL}_2\), the Springer resolution replaces the vertex of a quadratic cone by a projective line. Its self-intersection controls a splitting of the Springer sheaf.}
+\mathbody
+Let \(V=\C^2\) and \(\mathfrak g=\mathfrak{sl}(V)\). A traceless endomorphism is nilpotent precisely when its determinant vanishes. Thus the nilpotent cone is
+\[
+ \mathcal N=\left\{
+  \begin{pmatrix}a&b\\c&-a\end{pmatrix}
+  \,\middle|\,a^2+bc=0\right\}\subset\mathfrak g .
+\]
+Its two \(\mathrm{SL}(V)\)-orbits are the origin and the regular orbit \(U=\mathcal N\setminus\{0\}\). Each \(x\in U\) has rank one and satisfies \(x^2=0\), so its image and kernel coincide. To keep track of this line as \(x\) tends to zero, form the incidence variety
+\[
+ \widetilde{\mathcal N}=\bigl\{(x,L)\in\mathcal N\times\mathbb P(V)
+    \bigm| \im x\subseteq L\subseteq\ker x\bigr\}.
+\]
+Projection onto the first factor gives a proper map \(\pi\). It is an isomorphism over \(U\), with inverse \(x\mapsto(x,\im x)\). The fibre \(E=\pi^{-1}(0)\) is all of \(\mathbb P(V)\).\par
+\breaktitle{Looking from the other projection}
+\noindent Fix \(L\) and vary \(x\). The incidence conditions say precisely that \(x\) factors through a linear map \(V/L\to L\). The trace pairing identifies this vector space with the dual of the tangent space at \(L\),
+\[
+ \Hom(V/L,L)
+   \simeq\Hom(L,V/L)^\vee
+   \simeq T_L^*\mathbb P(V).
+\]
+These identifications vary algebraically with \(L\), giving an equivariant isomorphism \(\widetilde{\mathcal N}\simeq T^*\mathbb P^1\). In particular the source is smooth, and \(\pi\) resolves the singularity.\par
+On the chart \(L=\C(1,z)\) the resolution has the explicit formula
+\[
+ (z,t)\longmapsto t
+ \begin{pmatrix} -z&1\\-z^2&z\end{pmatrix}.
+\]
+It contracts \(t=0\) to the origin. Globally \(E\) is the zero section. Its normal bundle is the cotangent line bundle \(\mathcal O_{\mathbb P^1}(-2)\). Consequently
+\begin{equation}
+ [E]\cdot[E]=\int_E c_1(N_{E/\widetilde{\mathcal N}})=-2. \tag{1}
+\end{equation}
+\finishpage
+
+\beginpage{geometric representation theory}{The fibre over zero}
+\headline{An idempotent from a curve}
+\mathbody
+Take sheaves in the complex topology with coefficients in a field \(k\). Let \(i\) and \(j\) denote the inclusions of the origin and the regular orbit into \(\mathcal N\). Set
+\[
+ \mathcal S=R\pi_* k_{\widetilde{\mathcal N}}[2],
+ \qquad \delta=i_* k,\qquad
+ \IC_{\mathcal N}=j_{!*}k_U[2].
+\]
+We use the middle perverse normalisation. Proper base change gives \(i^*\mathcal S\simeq R\Gamma(E,k)[2]\), with cohomology in degrees \(-2,0\). By Verdier self-duality the costalk has cohomology in degrees \(0,2\). Together with \(j^*\mathcal S=k_U[2]\), these bounds show that \(\mathcal S\) is perverse.\par
+\thm{Proposition.}{If \(\operatorname{char}k\ne2\), then \(\mathcal S\simeq\IC_{\mathcal N}\oplus\delta\). In characteristic two, \(\delta\) is no longer a direct summand.}
+\textit{Proof.} Adjunction identifies \(\Hom(\delta,\mathcal S)\) with \(H^0(i^!\mathcal S)\), and \(\Hom(\mathcal S,\delta)\) with \(H^0(i^*\mathcal S)^\vee\). Each is one-dimensional. Choose the maps
+\[
+ \delta\xrightarrow{\ a\ }\mathcal S\xrightarrow{\ b\ }\delta
+\]
+given by the Gysin class of \(E\) and by restriction followed by integration over \(E\). They correspond to \(1\in H^0(E,k)\) under the Thom isomorphism and to the trace on \(H^2(E,k)\), respectively. Pulling the Gysin class back to \(E\) gives the Euler class of its normal bundle. By (1) we have \(ba=-2\,\id_\delta\).\par
+If \(2\) is invertible, \(-b/2\) retracts \(a\). The projector onto \(\delta\) is
+\[
+ e=-\tfrac12 ab\in\End(\mathcal S),\qquad
+ e^2=\tfrac14 a(ba)b=-\tfrac12 ab=e .
+\]
+The complement restricts to \(k_U[2]\) and has no subobject or quotient supported at the origin, since the two Hom spaces have already been exhausted by \(\delta\). This characterises the intermediate extension.\par
+In characteristic two every composite \(\delta\to\mathcal S\to\delta\) vanishes, because the chosen maps span the two Hom spaces. A splitting would give the identity.\qedsign\par
+The same calculation gives a Weyl group action. Since \((ab)^2=-2ab\), the endomorphism \(s=1+ab\) satisfies \(s^2=1\). For \(\operatorname{char} k\ne2\) it acts by \(+1\) on \(\IC_{\mathcal N}\) and by \(-1\) on \(\delta\), the two characters of \(S_2\).\par
+\sourcefoot{https://arxiv.org/abs/0906.2994}{Intersection forms\enspace ·\enspace D. Juteau, C. Mautner and G. Williamson, \textit{Parity sheaves}, §3.}
+\finishpage

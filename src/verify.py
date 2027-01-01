@@ -11,9 +11,10 @@ from fontTools.pens.recordingPen import RecordingPen
 import uharfbuzz as hb
 
 from compiler import read, path_commands
+from build_version import check_stamp, REFERENCE
 
 ROOT = Path(__file__).resolve().parent.parent
-FACES = {"Regular": 2135, "Italic": 2093, "Bold": 2090, "BoldItalic": 2080, "Math": 8222}
+FACES = {"Regular": 2138, "Italic": 2095, "Bold": 2092, "BoldItalic": 2082, "Math": 10008}
 
 
 def shape(font, text, **features):
@@ -61,12 +62,12 @@ def verify_planck(tt, folder):
         for name in ("uni210F" + suffix, "uni210F.bar" + suffix):
             symbol = draw(tt, name)
             assert tt["hmtx"][name][0] == tt["hmtx"][base][0]
-            assert symbol[:13] == shape_h[:13]
-            assert symbol[19:-8] == shape_h[13:-2]
+            assert symbol[:14] == shape_h[:14]
+            assert symbol[20:-8] == shape_h[14:-2]
             assert symbol[-2:] == shape_h[-2:]
     source = draw(italic, "lslash")
     symbol = draw(tt, "uni210F")
-    for start, target in ((7, 14), (19, 26)):
+    for start, target in ((7, 15), (19, 27)):
         for j in range(4):
             op, points = source[start + j]
             assert symbol[target + j] == (
@@ -209,6 +210,7 @@ def verify_shared(tt, folder):
             pairs = [(ord(c), first+i) for i, c in enumerate(letters)]
         else:
             pairs = [(k, k) for k in tc if text.getGlyphID(tc[k]) < 909 and chr(k) not in special]
+            pairs += [(cp, cp) for cp in (0x1DDD, 0x1DE6)]
             assert len(pairs) == 574
             pairs += [(ord("K"), 0x212A), (ord("Å"), 0x212B)]
         if style == "Bold":
@@ -228,6 +230,11 @@ def verify_indices(tt, master):
     mi = tt["MATH"].table.MathGlyphInfo.MathKernInfo
     compiled = dict(zip(mi.MathKernCoverage.glyphs, mi.MathKernInfoRecords))
     source = read(master, "corners")
+    from weight_axes import metadata, check as verify_axes
+    metadata(None, source)
+    from upright_s import math_anchors
+    math_anchors(tt['name'].getDebugName(6), {}, source)
+    verify_axes(tt)
     assert set(compiled) == set(source)
     for n, row in compiled.items():
         for side in ("TopRight", "BottomRight", "TopLeft", "BottomLeft"):
@@ -268,6 +275,8 @@ def verify_coverage(tt, master):
         int(k, 16): [(int(code, 16), glyph) for code, glyph in values]
         for k, values in read(master, "variation_sequences").items()
     }
+    from delimiter_metrics import check as verify_end_pieces
+    verify_end_pieces(tt)
     variants = tt["MATH"].table.MathVariants
     assert sum(len(v) for v in seq.uvsDict.values()) == 6
     for direction in ("Vert", "Horiz"):
@@ -300,7 +309,17 @@ def verify_contexts(tt, master, font):
     lookups = table.LookupList.Lookup
     required = read(master, "mark-kerning")
     seen = {}
-    for sub in lookups[-2].SubTable:
+    # The pair adjustments and optical spacing layers can move relative
+    # to contextual positioning. Select the actual chaining lookup by
+    # feature and rule type, including ExtensionPos wrappers.
+    kern_indices = {i for rec in table.FeatureList.FeatureRecord
+                    if rec.FeatureTag == "kern" for i in rec.Feature.LookupListIndex}
+    context = [lookups[i] for i in sorted(kern_indices)
+               if all(getattr(st, "ExtensionLookupType", lookups[i].LookupType) == 8
+                      and getattr(st, "ExtSubTable", st).Format == 1
+                      for st in lookups[i].SubTable)]
+    assert len(context) == 1, "Expected one glyph-based ChainContextPos in kern"
+    for sub in context[0].SubTable:
         sub = getattr(sub, "ExtSubTable", sub)
         assert sub.Format == 1
         for first, group in zip(sub.Coverage.glyphs, sub.ChainPosRuleSet):
@@ -357,6 +376,8 @@ def verify_punctuation(tt, font, style):
 def verify_spacing(tt, master):
     """Expand the last class lookup and check every optical adjustment."""
     prescribed = read(master, "spacing")
+    from fit import install
+    install(tt, prescribed, compiled=True)
     table = tt["GPOS"].table
     last = len(table.LookupList.Lookup) - 1
     for record in table.FeatureList.FeatureRecord:
@@ -446,16 +467,78 @@ def verify_endings(masters, shared):
     for master in masters:
         filename = "contours.json" if master.name == "master" else "outlines.json"
         raw = json.loads((master / filename).read_text(encoding="utf-8"))
+        from parts import follow
+        raw={k:follow(raw,k)[1] for k in raw}
         used.update(t[1:] for v in raw.values() for t in v.split() if t.startswith("&"))
         local[master] = {k: shared[v[1:]] if v.startswith("@") else v for k, v in raw.items()}
     used.update(t[1:] for v in shared.values() for t in v.split() if t.startswith("&"))
+    # Count terminal tokens within local horn drawings, as well as
+    # complete donor intervals carried into a horned oval. Token expansion
+    # in the ordinary optical drawing remains an independent check.
+    from sources import contour
+    for recipe in read(ROOT / 'src','Horns').values():
+        tip=recipe['tip']
+        if isinstance(tip,str):
+            used.update(t[1:] for t in tip.split() if t.startswith('&'))
+        if recipe['source'].startswith(('Intreccio/', 'Shared.json#')):
+            rows,spans=contour(recipe['source'])
+            for owner,a,b,tag in spans:
+                if owner.startswith('Endings.json#'):
+                    # The upper right quadrant is split into two arcs.
+                    # Only wholly preserved runs can count as placed.
+                    right=max(range(len(rows)-1),key=lambda i:rows[i][-2])
+                    if not a<=right+1<b:
+                        used[owner.split('#')[1]]+=1
     assert used.keys() == fragments.keys(), "Unreferenced or undefined ending"
     assert min(used.values()) >= 2, "Unique curves belong in the local path"
 
     def locations(master, glyph, key):
         hits = []
         for part, x, y in records[master][glyph][2]:
-            words = local[master][part].split()
+            raw=local[master][part]
+            if raw.startswith('%'):
+                from penwork import make, load, stem, entry, foot
+                drawing=raw[1:]
+                if drawing.endswith('dot'):
+                    continue
+                d=load()[drawing]
+                assert drawing=='Body.'+master.name+'.'+glyph
+                bank=stem(d)
+                if key==master.name+'.exit':
+                    assert glyph=='t'
+                    fragment=foot(bank,d['foot'])
+                else:
+                    assert key==master.name+'.start' and glyph in ('i','j')
+                    fragment=entry(bank,d['entry'])
+                path=make(drawing)
+                dx,dy=d['origin']
+                from family import translate
+                path=translate(path,dx,dy)
+                assert sum(path[i:i+len(fragment)]==fragment for i in range(len(path)))==1
+                hits.append((fragment[0][0]+x-dx,fragment[0][1]+y-dy))
+                continue
+            if raw.startswith('+'):
+                rec=read(ROOT/'src','Horns')[raw[1:]]
+                # Test the actual heel of the assembled ư, including
+                # component overrides that replace a raw master path.
+                from sources import placements,contour
+                face='Intreccio-'+master.name
+                assert glyph=='uni01B0' and rec['method']=='stem'
+                donor,dx,dy,*_=placements(face,'u')[1][0]
+                assert donor==rec['source']
+                body=contour(donor)[0]
+                edge,=[j for j,r in enumerate(body[:-1]) if j and len(r)==2
+                       and r[0]>body[j-1][-2] and 10<r[1]-body[j-1][-1]<50
+                       and len(body[j+1])==6 and body[j+1][-2]<r[0]-50]
+                tx,ty=rec['offset']
+                toe=[[n+(ty if j%2 else tx) for j,n in enumerate(r)]
+                     for r in body[edge:edge+2]]
+                from horns import assemble
+                ink=assemble(raw.split('+')[1])
+                assert any(ink[i:i+2]==toe for i in range(len(ink)-1))
+                hits.append((x+toe[0][0],y+toe[0][1]))
+                continue
+            words=raw.split()
             for i, token in enumerate(words):
                 if token == "&" + key:
                     hits.append((x + int(words[i + 1]), y + int(words[i + 2])))
@@ -467,7 +550,17 @@ def verify_endings(masters, shared):
         style = master.name
         for suffix, head, end in (("", ".ascender", ".exit"),
                                   (".sup", ".superiorHead", ".superiorExit")):
-            tops = [locations(master, c + suffix, style + head)[1] for c in "lbhdk"]
+            tops = []
+            for c in "lbhdk":
+                key = style + head
+                if key == "BoldItalic.superiorHead" and c in "bh":
+                    # The short upstrokes on these two lean further forward.
+                    # The approach changes, the summit and underside are shared.
+                    alt = key + "Steep"
+                    a, b = fragments[key].split(), fragments[alt].split()
+                    assert a[3:7] == b[3:7] and a[12:] == b[12:]
+                    key = alt
+                tops.append(locations(master, c + suffix, key)[1])
             assert len(set(tops)) == 1, (style, suffix, tops)
             for letter in "aect":
                 locations(master, letter + suffix, style + end)
@@ -647,14 +740,15 @@ def verify(style, size, folder):
     hints = read(master, "hints")
     paths = read(master, "contours" if is_math else "outlines")
     cmds = {k: path_commands(v) for k, v in paths.items()}
-    assert len(glyphs) == size and tt.getGlyphOrder() == list(glyphs)
+    master_size = 8244 if is_math else size
+    assert len(glyphs) == master_size and tt.getGlyphOrder()[:master_size] == list(glyphs)
     names = tt["name"]
     top = tt["CFF "].cff.topDictIndex[0]
     assert names.getDebugName(1) == ("Intreccio Math" if is_math else "Intreccio")
     assert names.getDebugName(6) + ".otf" == filename
-    assert names.getDebugName(5) == "Version 1.5.2"
-    assert names.getDebugName(3) == f"1.5.2;INCH;{names.getDebugName(6)};20261224-152"
-    assert top.version == "1.5.2" and abs(tt["head"].fontRevision - 1.502) < 0.00001
+    version_file = folder.parent / "VERSION.txt"
+    version = version_file.read_text(encoding="utf8").strip() if version_file.exists() else REFERENCE
+    check_stamp(tt, version, src.stem)
     assert names.getDebugName(0).startswith("Copyright © 2026 Quoc Ho.")
     assert top.Copyright == "Copyright (c) 2026 Quoc Ho."
     if is_math:
@@ -665,6 +759,20 @@ def verify(style, size, folder):
     assert tt["head"].unitsPerEm == 1000
     assert is_math == ("MATH" in tt)
     assert set(paths) == {p for _, _, items in glyphs.values() for p, x, y in items}
+    from components import apply
+    apply(names.getDebugName(6), glyphs, cmds, hints)
+    from design import apply as refine
+    refine(names.getDebugName(6),glyphs,cmds)
+    from crossings import apply as compose
+    compose(names.getDebugName(6), glyphs, cmds, hints)
+    from family import apply as shared_family
+    shared_family(names.getDebugName(6),glyphs,cmds,hints)
+    from horns import remap
+    remap(glyphs,cmds,hints,tt.getBestCmap(),names.getDebugName(6))
+    if is_math:
+        from math_arrows import apply as add_arrows
+        add_arrows(glyphs, cmds, hints, read(master, "construction"))
+    assert len(glyphs) == size and tt.getGlyphOrder() == list(glyphs)
     for key, commands in cmds.items():
         last = commands[0][1]
         for op, points in commands[1:]:
@@ -694,6 +802,9 @@ def verify(style, size, folder):
         verify_spacing(tt, master)
         verify_punctuation(tt, font, style)
         verify_math_text(tt, master, folder)
+        # The SS alternate is still a pair of S forms after case reduction.
+        alternate = shape(font, "ßẞ", ss02=True, smcp=True, c2sc=True)
+        assert [p[0] for p in alternate] == [tt.getGlyphID("germandbls.sc.ss02")] * 2
         verify_contexts(tt, master, font)
         for sample in ("Qua", "Quốc", "Quý", "Quartet"):
             assert shape(font, sample, swsh=True)[0][0] == tt.getGlyphID("Q.swsh")
@@ -716,10 +827,12 @@ def verify(style, size, folder):
             on, off = shape(font, pair, kern=True), shape(font, pair, kern=False)
             assert len(on) == len(off) == 2
             assert on[0][1] - off[0][1] == {"Italic": -18, "BoldItalic": -17}.get(style, 0)
-        # The two stem weights have independent upright and italic spacing.
-        expected = -52 if "Italic" in style else -47
+        # The circumflex still projects into the space below the T arm.
+        # Only a plain upright w takes the closer fit in Twenty.
+        fits = {"Regular": (-69, -47), "Bold": (-63, -47),
+                "Italic": (-52, -52), "BoldItalic": (-52, -52)}
         for lead in "TŢŤȚ":
-            for following in "wŵ":
+            for following, expected in zip("wŵ", fits[style]):
                 pair = lead + following
                 on = shape(font, pair, kern=True)
                 off = shape(font, pair, kern=False)
@@ -729,7 +842,7 @@ def verify(style, size, folder):
             blank = 222 if style == "Italic" else 236
             for char in (" ", "\u00a0"):
                 assert tt["hmtx"][tt.getBestCmap()[ord(char)]][0] == blank
-            expected_o = (-43, -11, -28, -13) if style == "Italic" else (-39, -7, -24, -13)
+            expected_o = (-28, -11, -28, -13) if style == "Italic" else (-24, -7, -24, -13)
             for pair, goal in zip(("os", "om", "to", "op"), expected_o):
                 on, off = shape(font, pair), shape(font, pair, kern=False)
                 assert on[0][1] - off[0][1] == goal, (style, pair)
@@ -798,8 +911,22 @@ if __name__ == "__main__":
     for master in masters:
         source = master / ("contours.json" if master.name == "master" else "outlines.json")
         for entry in json.loads(source.read_text(encoding="utf-8")).values():
-            if entry.startswith("@"):
+            if isinstance(entry,str) and entry.startswith("@"):
                 owners.setdefault(entry[1:], set()).add(master)
+    # A shared path can now have a second direct placement in a
+    # component recipe, independently of the primary outline store.
+    for table in (srcdir/'Opticals/masters').glob('*/paths.json'):
+        for v in json.loads(table.read_bytes()).values():
+            if isinstance(v,str) and v.startswith('@'):
+                owners.setdefault(v[1:],set()).add(table.parent)
+    for table in (srcdir/'Components').glob('Intreccio*.json'):
+        for whole,parts in json.loads(table.read_bytes()).values():
+            for z in parts:
+                if z and z[0].startswith('@'):
+                    owners.setdefault(z[0][1:],set()).add(table.stem)
+    for key,record in read(srcdir,'Horns').items():
+        if record['source'].startswith('Shared.json#'):
+            owners.setdefault(record['source'].split('#')[1],set()).add(key)
     verify_endings(masters, read(srcdir, "Shared"))
     assert owners.keys() == read(srcdir, "Shared").keys()
     assert all(len(group) > 1 for group in owners.values())

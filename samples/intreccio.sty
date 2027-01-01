@@ -1,15 +1,35 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{intreccio}[2026/12/24 v1.5.2 Intreccio text and mathematics for LuaLaTeX]
+\InputIfFileExists{../build/otf/Intreccio-version.tex}{}{\def\IntreccioVersion{development}}
+\ProvidesPackage{intreccio}[2027/01/01 \IntreccioVersion{} Intreccio text and mathematics for LuaLaTeX]
+\edef\intreccio@basept{\f@size}
 \RequirePackage{iftex}
 \RequireLuaTeX
 \RequirePackage{unicode-math}
 \RequirePackage{luacode}
 
-% The specimen and regression tests select their own font files and features.
+% Optical selection is the default. Body also fixes mathematics to Body.
 \newif\ifintreccio@manual
+\newif\ifintreccio@body
 \DeclareOption{manual}{\intreccio@manualtrue}
-\ProcessOptions\relax
-
+\DeclareOption{body}{\intreccio@bodytrue}
+\DeclareOption{bodyonly}{\intreccio@bodytrue}
+\DeclareOption{opticals}{\intreccio@bodyfalse}
+% Load only the selected math face. Its own ssty tables handle scripts.
+% Use the document's base size for the math face. unicode-math controls script sizes.
+\ifdim\intreccio@basept pt<8.5pt
+  \def\intreccio@mathfile{IntreccioMathCaption-Regular.otf}
+\else\ifdim\intreccio@basept pt<13pt
+  \def\intreccio@mathfile{IntreccioMath-Regular.otf}
+\else\ifdim\intreccio@basept pt<20pt
+  \def\intreccio@mathfile{IntreccioMathSubhead-Regular.otf}
+\else
+  \def\intreccio@mathfile{IntreccioMathDisplay-Regular.otf}
+\fi\fi\fi
+\DeclareOption{captionmath}{\def\intreccio@mathfile{IntreccioMathCaption-Regular.otf}}
+\DeclareOption{bodymath}{\def\intreccio@mathfile{IntreccioMath-Regular.otf}}
+\DeclareOption{subheadmath}{\def\intreccio@mathfile{IntreccioMathSubhead-Regular.otf}}
+\DeclareOption{displaymath}{\def\intreccio@mathfile{IntreccioMathDisplay-Regular.otf}}
+\ProcessOptions*\relax
 % Keep mathematical bold variables in the font that supplies MATH spacing.
 \unimathsetup{mathbf=sym}
 
@@ -105,6 +125,10 @@
 local H, V, G = node.id("hlist"), node.id("vlist"), node.id("glyph")
 local indices = {}
 local faces, filenames = {}, {}
+local math_faces = {
+  ["IntreccioMath-Regular"]=true, ["IntreccioMathCaption-Regular"]=true,
+  ["IntreccioMathSubhead-Regular"]=true, ["IntreccioMathDisplay-Regular"]=true
+}
 -- LuaOTFLoad may return an empty f.filename for a cached face. The
 -- specification belongs to the current document and keeps its own path.
 local function source_path(f)
@@ -117,12 +141,13 @@ local function source_path(f)
       if handle then handle:close() return file end
     end
   end
-  return kpse.find_file("IntreccioMath-Regular.otf","opentype fonts")
+  local name = math_faces[f.psname] and f.psname or f.fontname
+  if math_faces[name] then return kpse.find_file(name..".otf","opentype fonts") end
 end
 -- An older LuaOTFLoad cache can remember the directory used by the
 -- previous document. Prefer the current document's valid source file.
 luatexbase.add_to_callback("luaotfload.patch_font",function(f)
-  if f.psname == "IntreccioMath-Regular" or f.fontname == "IntreccioMath-Regular" then
+  if math_faces[f.psname] or math_faces[f.fontname] then
     local path = source_path(f)
     if path and path ~= "" then f.filename = path end
   end
@@ -131,7 +156,7 @@ local function measure(n, x, y, marks, in_accent)
   local f = faces[n.font]
   if f == nil then
     f = font.getfont(n.font)
-    if not (f and f.psname == "IntreccioMath-Regular" and f.shared and
+    if not (f and math_faces[f.psname] and f.shared and
             f.shared.rawdata and f.shared.rawdata.descriptions) then f = false end
     faces[n.font] = f
     if f then filenames[n.font] = source_path(f) end
@@ -303,6 +328,232 @@ local function required(x,y,padding)
   end
   return d
 end
+-- Operator names come from the text family. Their last letter and a
+-- following fence never share a GPOS run. Fit this boundary in math
+-- units before boxing so scripts, fractions and radicals get real widths.
+local noad,mlist,mchar = node.id("noad"),node.id("sub_mlist"),node.id("math_char")
+local function text_end(n)
+  local a=n.nucleus
+  if not a then return end
+  if a.id==mlist and a.head then
+    local tail=node.tail(a.head)
+    if tail.id~=noad or tail.sub or tail.sup then return end
+    a=tail.nucleus
+  end
+  if not a or a.id~=mchar or not ((a.char>=65 and a.char<=90) or
+      (a.char>=97 and a.char<=122)) then return end
+  local f=font.getfont(node.family_font(a.fam))
+  if f and (f.psname or ""):match("^Intreccio%a*%-Regular$") and
+     not math_faces[f.psname] then return a.char end
+end
+local function fence_fit(n,b,stacked)
+  -- op, op-with-limits, op-without-limits. A plain upright text f
+  -- may also overhang. Never change a scripted base or cross a space.
+  if not (b and b.id==noad and n.subtype<=3 and (stacked or not (n.sub or n.sup))) then return end
+  if b.subtype~=6 and b.subtype~=9 then return end
+  local a=b.nucleus
+  if not a then return end
+  local c=text_end(n)
+  if not c then return end
+  local mu
+  if b.subtype==9 then
+    -- Only a genuine left fence, never a null delimiter or generic inner.
+    -- Insert an empty opening atom to omit TeX's extra Op-Inner glue
+    -- without changing the spacing class after the matching right fence.
+    local left=a.id==mlist and a.head
+    if (n.subtype==0 and c~=102) or not left or left.id~=node.id("fence") or
+       left.subtype~=1 or not left.delim or left.delim.small_char==0 then return end
+    local open=node.new(noad,6)
+    open.nucleus=node.new(mlist)
+    node.insert_after(n,n,open)
+    n=open
+    local cp=left.delim.small_char
+    if c~=102 then
+      mu=.40
+    elseif cp==40 then
+      mu=1.70
+    elseif cp==123 or cp==0x27E8 then
+      mu=.65
+    else
+      mu=2.30
+    end
+  elseif c==102 then
+    -- The beak of upright f projects above a normal parenthesis, but
+    -- faces the flat cap of a bracket and the flank of a taller fence.
+    if a.id==mchar then
+      if a.char==40 or a.char==123 or a.char==0x27E8 then return end
+      mu=2.05
+    elseif a.id==node.id("sub_box") then
+      -- amsmath sizes a fence in a sub-box. Avoid changing a
+      -- deliberate empty opening atom.
+      if a.head and a.head.width>0 then mu=2.20 end
+    end
+  end
+  if mu then
+    local k=node.new(K,99) -- mkern, converted by LuaTeX for the local style
+    k.kern=floor(mu*65536+.5)
+    node.insert_after(n,n,k)
+  end
+end
+-- LuaTeX uses upright text characters in named operators, but places
+-- them one at a time. Query the selected text face with substitutions
+-- off. Keep every math atom and its scripts. Cache by font and pair.
+local hb=luaotfload and luaotfload.harfbuzz
+local pair_fonts={}
+local function pair_kern(a,b,level)
+  if not (hb and a and b and a.id==mchar and b.id==mchar and
+          a.fam==b.fam and a.fam~=0) then return 0 end
+  local function latin(c) return c>=65 and c<=90 or c>=97 and c<=122 end
+  if not (latin(a.char) and latin(b.char)) then return 0 end
+  local id=node.family_font(a.fam,level)
+  local entry=pair_fonts[id]
+  if entry==nil then
+    local f=font.getfont(id)
+    entry=false
+    if f and (f.psname or ""):match("^Intreccio%a*%-Regular$") and
+       not math_faces[f.psname] and f.hb and f.hb.shared and f.hb.shared.face then
+      -- A private HarfBuzz font leaves the LuaOTFLoad scale untouched.
+      local ref=hb.Font.new(f.hb.shared.face)
+      ref:set_scale(1000,1000)
+      entry={ref=ref,face=f}
+    end
+    pair_fonts[id]=entry
+  end
+  if not entry then return 0 end
+  local key=a.char*128+b.char
+  if entry[key] then return entry[key] end
+  local buf=hb.Buffer.new()
+  buf:set_direction(hb.Direction.new("ltr"))
+  buf:set_script(hb.Script.new("Latn"))
+  buf:add_codepoints({a.char,b.char},0,2)
+  local change=0
+  if hb.shape_full(entry.ref,buf,{hb.Feature.new("-liga"),hb.Feature.new("-clig"),
+                                 hb.Feature.new("kern")},{}) then
+    local g=buf:get_glyphs()
+    local f=entry.face
+    local x,y=f.characters[a.char],f.characters[b.char]
+    if #g==2 and g[1].codepoint==x.index and g[2].codepoint==y.index then
+      change=g[1].x_advance+g[2].x_offset-g[1].x_offset-floor(1000*x.width/f.size+.5)
+    end
+  end
+  entry[key]=change
+  return change
+end
+
+-- Measure mixed text and Math runs and the outside of a letter
+-- facing a closing delimiter. For automatic fences use the small
+-- delimiter only when the entire enclosure contains a single plain
+-- character. A fraction or a script may select a different variant.
+local mixed={}
+local function boundary_kern(a,c,level,closing)
+  if not (a and a.id==mchar and c and c>0 and (a.fam~=0 or closing)) then return 0 end
+  local i,j=node.family_font(a.fam,level),node.family_font(0,level)
+  local key=table.concat({i,a.char,j,c,closing and 1 or 0},"/")
+  if mixed[key] then return mixed[key] end
+  mixed[key]=0
+  local f,g=font.getfont(i),font.getfont(j)
+  if not (f and g and math_faces[g.psname]) then return 0 end
+  if math_faces[f.psname] then
+    if not closing then return 0 end
+  elseif not (f.psname or ""):match("^Intreccio%a*%-Regular$") then return 0 end
+  local l,r=f.characters[a.char],g.characters[c]
+  if not (l and r and l.index and r.index) then return 0 end
+  local function ink(face,id,x)
+    -- Coarse bounds only for the quick rejection. The exact separation
+    -- comes from the sampled outlines in required().
+    return {-2000,-2000,2000,2000,1000,x=x,y=0,gid=id,file=source_path(face)}
+  end
+  local left,right=ink(f,l.index,0),ink(g,r.index,1000*l.width/f.size)
+  if not (profile(left) and profile(right)) then return 0 end
+  -- A bracket already has white space down its side. Reserve just
+  -- enough at the projecting tip, e.g. the tail in bold Q followed by ].
+  local d=ceil(required(left,right,i==j and 34 or 40))
+  if d>0 and d<300 then mixed[key]=d end
+  return mixed[key]
+end
+local function upper_clearance(n,level)
+  if not n.sup or text_end(n)~=102 then return end
+  -- Shift the upper script alone. Never move a limit centered above
+  -- the operator. Respect explicit spacing at the head of a script.
+  local sup=n.sup
+  local list=sup.id==mlist and sup.head
+  if list then
+    if list.id~=noad then return end
+  elseif sup.id==mchar then
+    list=node.new(noad,0)
+    list.nucleus=sup
+    n.sup=node.new(mlist)
+  else return end
+  local k=node.new(K,99)
+  local size=font.getfont(node.family_font(0,level)).size
+  local tiny=font.getfont(node.family_font(0,min(2,level+1))).size
+  k.kern=ceil(3.25*65536*size/tiny)
+  n.sup.head=node.insert_before(list,list,k)
+end
+local function operator_fit(head,style,named)
+  if not head then return end
+  for n in node.traverse(head) do
+    local id=n.id
+    if id==node.id("style") then
+      style=floor(n.subtype/2)
+    elseif id==noad or id==node.id("fraction") or
+           id==node.id("radical") or id==node.id("accent") then
+      local op=id==noad and n.subtype>=1 and n.subtype<=3
+      if id==noad then
+        local b=n.next
+        local stacked=n.subtype==2 or (n.subtype==1 and style==0)
+        local level=max(0,style-1)
+        fence_fit(n,b,stacked)
+        if not stacked then upper_clearance(n,level) end
+        if b and n.subtype==0 and not n.sub and not n.sup then
+          local d=0
+          if b.id==noad and (b.subtype==0 or b.subtype==7) then
+            local r=b.nucleus
+            d=pair_kern(n.nucleus,r,level)
+            if d==0 and r and r.id==mchar and r.fam==0 then
+              d=boundary_kern(n.nucleus,r.char,level,b.subtype==7)
+            end
+          elseif b.id==node.id("fence") and b.subtype==3 and b.delim and
+                 b.delim.small_fam==0 and n.prev and n.prev.id==node.id("fence") and
+                 n.prev.subtype==1 then
+            d=boundary_kern(n.nucleus,b.delim.small_char,level,true)
+          end
+          -- Reserve room for overhangs in upright runs. Only named
+          -- operators take negative kerns such as To in Tor.
+          if d>0 or (named and d<0) then
+            local k=node.new(K,99)
+            k.kern=floor(d*18*65536/1000+.5)
+            node.insert_after(n,n,k)
+          end
+        end
+      end
+      local function inside(a,size,word)
+        if a and a.id==mlist then operator_fit(a.head,size,word) end
+      end
+      local small=min(3,max(2,style+1))
+      inside(n.nucleus,style,op)
+      inside(n.sub,small)
+      inside(n.sup,small)
+      inside(n.num,min(3,style+1))
+      inside(n.denom,min(3,style+1))
+      inside(n.degree,3)
+    elseif id==node.id("choice") then
+      operator_fit(n.display,0)
+      operator_fit(n.text,1)
+      operator_fit(n.script,2)
+      operator_fit(n.scriptscript,3)
+    end
+  end
+end
+if not token.is_defined("IntreccioSkipOperatorSpacing") and
+   not token.is_defined("IntreccioSkipAccentSpacing") then
+  luatexbase.add_to_callback("pre_mlist_to_hlist_filter",function(h,mode)
+    local f=font.getfont(node.family_font(0))
+    if f and math_faces[f.psname] then operator_fit(h,mode=="display" and 0 or 1) end
+    return h
+  end,"intreccio.operator.fences")
+end
+
 local function clearance(m,operator)
   if m.skip then return 0 end
   local extra = 0
@@ -390,12 +641,34 @@ local function fit_lower(box)
   end
   if not (base and base.id == G and variable(base.char)) then return end
   local index = lower.list
-  if not (index and index.id == G and variable(index.char)) then return end
+  if not (index and index.id == G) then return end
+  -- The high left stroke of a natural can approach the tip of gamma.
+  -- Measure this sign as drawn. Never pull it in like a letter.
+  local natural = index.char == 0x266E and (not index.next or index.next.id == G)
+  if not (natural or variable(index.char)) then return end
   local glyph = atom(base)[1]
   if not glyph then return end
   local em = glyph[5]
   local x = base.width+kern
   local origin = x + (lower == box and 0 or lower.shift)
+  if natural then
+    local marks = {}
+    measure(index,origin,-box.shift,marks,false)
+    local sign = marks[1]
+    if not sign or sign[5]>em or not profile(glyph) or not profile(sign) then return end
+    local d = ceil(required(glyph,sign,.035*sign[5]))
+    -- Do not push the sign across a descending stroke that already wraps around it.
+    if d <= 0 or d > .040*em then return end
+    if lower == box then
+      local k = node.new("kern",0)
+      k.kern = d
+      lower.list = node.insert_before(lower.list,index,k)
+      lower.width = lower.width+d
+    else
+      spread(box,lower,d)
+    end
+    return
+  end
   -- Probe up to 0.165 em inward. Keep the end of the first letter near
   -- the base's advance, even in the deep white space under T or V.
   local budget = min(.165*em,origin+index.width-base.width+.12*em)
@@ -426,6 +699,65 @@ local function fit_lower(box)
     box.width = max(reserve,upper.width+upper.shift,lower.width+lower.shift)
   end
 end
+-- An isolated prime belongs to the letter beneath it. TeX uses one
+-- superscript shift for both a short gamma and an ascending f. Fit the
+-- prime to the actual ink, preserving any cramped setting or lower index.
+local function fit_prime(box,depth)
+  local pair = paired(box)
+  local upper = pair and box.list or box
+  if not (upper and upper.id == H and upper.subtype == 21) then return end
+  local mark = upper.list
+  if not (mark and mark.id == G and not mark.next) then return end
+  local c = mark.char
+  if not ((c >= 0x2032 and c <= 0x2037) or c == 0x2057) then return end
+  local base, kern = box.prev, 0
+  if base and base.id == K and base.subtype == 0 then
+    kern, base = base.kern, base.prev
+  end
+  if not (base and base.id == G and variable(base.char)) then return end
+  local a,b = atom(base)[1],atom(upper)[1]
+  if not (a and b) or b[5] > a[5] then return end
+  local em = a[5]
+  local dy,between
+  if pair then
+    between = upper.next
+    if not (between and between.id == K and between.next
+            and between.next.id == H and between.next.subtype == 22) then return end
+    dy = box.height - box.shift - upper.height
+  else
+    dy = -box.shift
+  end
+  local target = max(.684*em,a[4]+.064*em)
+  local offset = target - (b[4]+upper.shift+dy)
+  -- A nested script already has an enclosing box. Keep the new top
+  -- inside it. Never open up an explicitly cramped superscript.
+  offset = floor(max(-.118*em,min(depth == 0 and .032*em or 0,offset)))
+  if pair then
+    offset = max(offset,ceil(.155*em-between.kern))
+    between.kern = between.kern+offset
+    box.height = box.height+offset
+  else
+    box.shift = box.shift-offset
+  end
+  -- Limit the optical tuck and keep a clear lane for the following atom.
+  local x = base.width+kern+(pair and upper.shift or 0)
+  local budget = min(.046*em,x+upper.width-max(base.width,a[3])-.060*em)
+  if budget <= 0 then return end
+  local p = {}
+  measure(mark,x-budget,dy+offset,p,false)
+  local tuck = floor(.82*(budget-required(a,p[1],.080*em)))
+  if tuck <= 0 then return end
+  if pair then
+    upper.shift = upper.shift-tuck
+    local lower = between.next
+    box.width = max(upper.width+upper.shift,lower.width+lower.shift)
+  else
+    local k = node.new("kern",0)
+    k.kern = -tuck
+    upper.list = node.insert_before(upper.list,mark,k)
+    upper.width = upper.width-tuck
+  end
+end
 local function script_space(head,depth)
   if depth > 12 then return 0 end
   local growth = 0
@@ -453,6 +785,7 @@ local function script_space(head,depth)
       elseif n.subtype == 21 or n.subtype == 22 then
         n.width = n.width + script_space(n.list,depth+1)
       end
+      fit_prime(n,depth)
       if not skip_lower then fit_lower(n) end
       growth = growth + n.width-was
     end
@@ -471,7 +804,7 @@ local function kind(g)
   local ids=integrals[g.font]
   if ids == nil then
     local f=font.getfont(g.font)
-    if not f or f.psname ~= "IntreccioMath-Regular" then
+    if not f or not math_faces[f.psname] then
       integrals[g.font]=false
       return
     end
@@ -698,7 +1031,7 @@ local function tall_sign(n)
   local f = faces[n.font]
   if f == nil then
     f = font.getfont(n.font)
-    if not f or f.psname ~= "IntreccioMath-Regular" then return end
+    if not f or not math_faces[f.psname] then return end
   end
   if not f or n.height+n.depth < 6*f.size then return end
   local ch = f.characters[n.char]
@@ -760,17 +1093,81 @@ intreccio.finish = finish
   \AddToHook{shipout/before}{\directlua{intreccio.finish(tex.box[\number\ShipoutBox])}}
 \fi
 
+% Keep AMS label measurement and limits. Replace only its final leader
+% box with a native horizontal MATH delimiter. Unknown fills pass through.
+\ifdefined\IntreccioSkipArrows\else
+\RequirePackage{etoolbox}
+\def\intreccio@bind#1#2{\expandafter\def\csname intreccio@fill@\detokenize{#1}\endcsname{#2}}
+\intreccio@bind\rightarrowfill@{2192}
+\intreccio@bind\leftarrowfill@{2190}
+\intreccio@bind\Rightarrowfill@{21D2}
+\intreccio@bind\Leftarrowfill@{21D0}
+\intreccio@bind\Leftrightarrowfill@{21D4}
+\intreccio@bind\leftrightarrowfill@{2194}
+\ExplSyntaxOn
+\intreccio@bind\MT_leftrightarrow_fill:{2194}
+\intreccio@bind\MT_longleftarrow_fill:{27F5}
+\intreccio@bind\MT_longrightarrow_fill:{27F6}
+\intreccio@bind\MT_Longleftarrow_fill:{27F8}
+\intreccio@bind\MT_Longrightarrow_fill:{27F9}
+\intreccio@bind\MT_hookleft_fill:{21A9}
+\intreccio@bind\MT_hookright_fill:{21AA}
+\intreccio@bind\MT_mapsto_fill:{21A6}
+\intreccio@bind\MT_leftharpoonup_fill:{21BC}
+\intreccio@bind\MT_leftharpoondown_fill:{21BD}
+\intreccio@bind\MT_rightharpoonup_fill:{21C0}
+\intreccio@bind\MT_rightharpoondown_fill:{21C1}
+\ExplSyntaxOff
+\def\intreccio@stretch#1{%
+  \ifcsname intreccio@fill@\detokenize{#1}\endcsname
+    \edef\intreccio@slot{\csname intreccio@fill@\detokenize{#1}\endcsname}%
+    \setbox4=\hbox{$\m@th\Uoverdelimiter 0 "\intreccio@slot\relax{\hbox to\wd\tw@{\hfil}}$}%
+    \ht4=\ht\z@ \dp4=\dp\z@ \box4%
+  \else \hbox to\wd\tw@{\unhbox\z@}\fi}
+\patchcmd{\ext@arrow}{\hbox to\wd\tw@{\unhbox\z@}}{\intreccio@stretch{#5}}{}{%
+  \PackageWarning{intreccio}{Unknown AMS arrow format. Retaining AMS leaders}}
+% unicode-math resets the active @ used by amscd.
+\AddToHook{begindocument/end}{\@ifpackageloaded{amscd}{%
+  \AddToHook{env/CD/begin}{\mathcode64="8000\relax}}{}}
+\fi
+
 % Register the font callbacks above before loading Intreccio Math.
+% Empty Path lets LuaTeX use its file search. A custom path ends in a slash.
 \ifintreccio@manual\else
-  \providecommand{\IntreccioFontPath}{./}
-  \IfFileExists{\IntreccioFontPath Intreccio-Regular.otf}{%
+  \providecommand{\IntreccioFontPath}{}
+  \ifintreccio@body
+    \def\intreccio@mathfile{IntreccioMath-Regular.otf}
     \setmainfont{Intreccio}[
       Path=\IntreccioFontPath, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
       BoldFont=*-Bold, BoldItalicFont=*-BoldItalic, Renderer=HarfBuzz]
-    \setmathfont[Path=\IntreccioFontPath]{IntreccioMath-Regular.otf}
-  }{%
-    \setmainfont{Intreccio}[Renderer=HarfBuzz]
-    \setmathfont{Intreccio Math}
-  }
+  \else
+    \setmainfont{Intreccio-Regular}[
+      Path=\IntreccioFontPath,Extension=.otf,Renderer=HarfBuzz,
+      UprightFont=Intreccio-Regular,
+      ItalicFont=Intreccio-Italic,
+      BoldFont=Intreccio-Bold,
+      BoldItalicFont=Intreccio-BoldItalic,
+      UprightFeatures={SizeFeatures={
+        {Size=-8.5,Font=IntreccioCaption-Regular},
+        {Size=8.5-13,Font=Intreccio-Regular},
+        {Size=13-20,Font=IntreccioSubhead-Regular},
+        {Size=20-,Font=IntreccioDisplay-Regular}}},
+      ItalicFeatures={SizeFeatures={
+        {Size=-8.5,Font=IntreccioCaption-Italic},
+        {Size=8.5-13,Font=Intreccio-Italic},
+        {Size=13-20,Font=IntreccioSubhead-Italic},
+        {Size=20-,Font=IntreccioDisplay-Italic}}},
+      BoldFeatures={SizeFeatures={
+        {Size=-8.5,Font=IntreccioCaption-Bold},
+        {Size=8.5-13,Font=Intreccio-Bold},
+        {Size=13-20,Font=IntreccioSubhead-Bold},
+        {Size=20-,Font=IntreccioDisplay-Bold}}},
+      BoldItalicFeatures={SizeFeatures={
+        {Size=-8.5,Font=IntreccioCaption-BoldItalic},
+        {Size=8.5-13,Font=Intreccio-BoldItalic},
+        {Size=13-20,Font=IntreccioSubhead-BoldItalic},
+        {Size=20-,Font=IntreccioDisplay-BoldItalic}}}]
+  \fi
+  \setmathfont[Path=\IntreccioFontPath]{\intreccio@mathfile}
 \fi
 \endinput

@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Intreccio";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Intreccio-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Intreccio-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Intreccio-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Intreccio-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Caption";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioCaption-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Caption";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioCaption-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Caption";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioCaption-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Caption";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioCaption-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Subhead";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioSubhead-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Subhead";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioSubhead-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Subhead";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioSubhead-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Subhead";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioSubhead-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioDisplay-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IntreccioDisplay-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioDisplay-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Intreccio Display";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("IntreccioDisplay-BoldItalic.woff2") format("woff2");
+}

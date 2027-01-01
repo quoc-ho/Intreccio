@@ -1,0 +1,3984 @@
+{
+  "profiles": {
+    "S.Caption.book": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 38,
+      "spine": 139,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149
+    },
+    "S.Caption.book.raised": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 47,
+      "spine": 125,
+      "ball": 42,
+      "flare": 46,
+      "outer": 151
+    },
+    "S.Caption.bold": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 62,
+      "spine": 106,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165
+    },
+    "S.Caption.bold.raised": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 71,
+      "spine": 101,
+      "ball": 58,
+      "flare": 59,
+      "outer": 157
+    },
+    "S.Body.book": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 31,
+      "spine": 139,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149
+    },
+    "S.Body.book.raised": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 40,
+      "spine": 125,
+      "ball": 42,
+      "flare": 46,
+      "outer": 151
+    },
+    "S.Body.bold": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 56,
+      "spine": 106,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165
+    },
+    "S.Body.bold.raised": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 65,
+      "spine": 101,
+      "ball": 58,
+      "flare": 59,
+      "outer": 157
+    },
+    "S.Subhead.book": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 28,
+      "spine": 139,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149
+    },
+    "S.Subhead.book.raised": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 37,
+      "spine": 125,
+      "ball": 42,
+      "flare": 46,
+      "outer": 151
+    },
+    "S.Subhead.bold": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 51,
+      "spine": 106,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165
+    },
+    "S.Subhead.bold.raised": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 60,
+      "spine": 101,
+      "ball": 58,
+      "flare": 59,
+      "outer": 157
+    },
+    "S.Display.book": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 24,
+      "spine": 139,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149
+    },
+    "S.Display.book.raised": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 33,
+      "spine": 125,
+      "ball": 42,
+      "flare": 46,
+      "outer": 151
+    },
+    "S.Display.bold": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 46,
+      "spine": 106,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165
+    },
+    "S.Display.bold.raised": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 55,
+      "spine": 101,
+      "ball": 58,
+      "flare": 59,
+      "outer": 157
+    },
+    "S.Caption.book.pendant": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 38,
+      "spine": 147,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149,
+      "pendant": true
+    },
+    "S.Caption.bold.pendant": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 62,
+      "spine": 114,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165,
+      "pendant": true
+    },
+    "S.Body.book.pendant": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 31,
+      "spine": 147,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149,
+      "pendant": true
+    },
+    "S.Body.bold.pendant": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 56,
+      "spine": 114,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165,
+      "pendant": true
+    },
+    "S.Subhead.book.pendant": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 28,
+      "spine": 147,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149,
+      "pendant": true
+    },
+    "S.Subhead.bold.pendant": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 51,
+      "spine": 114,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165,
+      "pendant": true
+    },
+    "S.Display.book.pendant": {
+      "upperPole": 86,
+      "lowerPole": 318,
+      "hairline": 24,
+      "spine": 147,
+      "ball": 41,
+      "flare": 46,
+      "outer": 149,
+      "pendant": true
+    },
+    "S.Display.bold.pendant": {
+      "upperPole": 112,
+      "lowerPole": 299,
+      "hairline": 46,
+      "spine": 114,
+      "ball": 57,
+      "flare": 59,
+      "outer": 165,
+      "pendant": true
+    },
+    "hash.Caption.Regular": {
+      "stem": 65,
+      "rule": 66,
+      "pitch": 291,
+      "spacing": 263,
+      "step": 0,
+      "lean": 0.204,
+      "tip": 17,
+      "join": 15
+    },
+    "hash.Caption.Regular.raised": {
+      "stem": 53,
+      "rule": 53,
+      "pitch": 210,
+      "spacing": 141,
+      "step": 34,
+      "lean": 0.264,
+      "tip": 14,
+      "join": 10
+    },
+    "hash.Caption.Italic": {
+      "stem": 59,
+      "rule": 65,
+      "pitch": 286,
+      "spacing": 253,
+      "step": -9,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Caption.Italic.raised": {
+      "stem": 49,
+      "rule": 53,
+      "pitch": 211,
+      "spacing": 137,
+      "step": -12,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Caption.Bold": {
+      "stem": 102,
+      "rule": 82,
+      "pitch": 284,
+      "spacing": 254,
+      "step": 14,
+      "lean": 0.204,
+      "tip": 23,
+      "join": 12
+    },
+    "hash.Caption.Bold.raised": {
+      "stem": 74,
+      "rule": 65,
+      "pitch": 210,
+      "spacing": 137,
+      "step": 10,
+      "lean": 0.264,
+      "tip": 17,
+      "join": 9
+    },
+    "hash.Caption.BoldItalic": {
+      "stem": 93,
+      "rule": 73,
+      "pitch": 298,
+      "spacing": 246,
+      "step": -8,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Caption.BoldItalic.raised": {
+      "stem": 69,
+      "rule": 60,
+      "pitch": 216,
+      "spacing": 135,
+      "step": -4,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Body.Regular": {
+      "stem": 61,
+      "rule": 62,
+      "pitch": 283,
+      "spacing": 263,
+      "step": 0,
+      "lean": 0.204,
+      "tip": 16,
+      "join": 14
+    },
+    "hash.Body.Regular.raised": {
+      "stem": 50,
+      "rule": 50,
+      "pitch": 204,
+      "spacing": 141,
+      "step": 34,
+      "lean": 0.264,
+      "tip": 13,
+      "join": 9
+    },
+    "hash.Body.Italic": {
+      "stem": 56,
+      "rule": 61,
+      "pitch": 278,
+      "spacing": 253,
+      "step": -9,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Body.Italic.raised": {
+      "stem": 46,
+      "rule": 50,
+      "pitch": 205,
+      "spacing": 137,
+      "step": -12,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Body.Bold": {
+      "stem": 96,
+      "rule": 77,
+      "pitch": 276,
+      "spacing": 254,
+      "step": 14,
+      "lean": 0.204,
+      "tip": 21,
+      "join": 11
+    },
+    "hash.Body.Bold.raised": {
+      "stem": 70,
+      "rule": 61,
+      "pitch": 204,
+      "spacing": 137,
+      "step": 10,
+      "lean": 0.264,
+      "tip": 16,
+      "join": 8
+    },
+    "hash.Body.BoldItalic": {
+      "stem": 88,
+      "rule": 69,
+      "pitch": 289,
+      "spacing": 246,
+      "step": -8,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Body.BoldItalic.raised": {
+      "stem": 65,
+      "rule": 57,
+      "pitch": 210,
+      "spacing": 135,
+      "step": -4,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Subhead.Regular": {
+      "stem": 59,
+      "rule": 60,
+      "pitch": 280,
+      "spacing": 263,
+      "step": 0,
+      "lean": 0.204,
+      "tip": 13,
+      "join": 11
+    },
+    "hash.Subhead.Regular.raised": {
+      "stem": 48,
+      "rule": 48,
+      "pitch": 202,
+      "spacing": 141,
+      "step": 34,
+      "lean": 0.264,
+      "tip": 10,
+      "join": 7
+    },
+    "hash.Subhead.Italic": {
+      "stem": 54,
+      "rule": 59,
+      "pitch": 275,
+      "spacing": 253,
+      "step": -9,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Subhead.Italic.raised": {
+      "stem": 44,
+      "rule": 48,
+      "pitch": 203,
+      "spacing": 137,
+      "step": -12,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Subhead.Bold": {
+      "stem": 92,
+      "rule": 74,
+      "pitch": 273,
+      "spacing": 254,
+      "step": 14,
+      "lean": 0.204,
+      "tip": 17,
+      "join": 9
+    },
+    "hash.Subhead.Bold.raised": {
+      "stem": 67,
+      "rule": 59,
+      "pitch": 202,
+      "spacing": 137,
+      "step": 10,
+      "lean": 0.264,
+      "tip": 13,
+      "join": 6
+    },
+    "hash.Subhead.BoldItalic": {
+      "stem": 84,
+      "rule": 66,
+      "pitch": 286,
+      "spacing": 246,
+      "step": -8,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Subhead.BoldItalic.raised": {
+      "stem": 62,
+      "rule": 55,
+      "pitch": 208,
+      "spacing": 135,
+      "step": -4,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Display.Regular": {
+      "stem": 56,
+      "rule": 57,
+      "pitch": 277,
+      "spacing": 263,
+      "step": 0,
+      "lean": 0.204,
+      "tip": 10,
+      "join": 8
+    },
+    "hash.Display.Regular.raised": {
+      "stem": 46,
+      "rule": 46,
+      "pitch": 200,
+      "spacing": 141,
+      "step": 34,
+      "lean": 0.264,
+      "tip": 8,
+      "join": 5
+    },
+    "hash.Display.Italic": {
+      "stem": 52,
+      "rule": 56,
+      "pitch": 272,
+      "spacing": 253,
+      "step": -9,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Display.Italic.raised": {
+      "stem": 42,
+      "rule": 46,
+      "pitch": 201,
+      "spacing": 137,
+      "step": -12,
+      "lean": 0.18,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Display.Bold": {
+      "stem": 88,
+      "rule": 71,
+      "pitch": 270,
+      "spacing": 254,
+      "step": 14,
+      "lean": 0.204,
+      "tip": 13,
+      "join": 7
+    },
+    "hash.Display.Bold.raised": {
+      "stem": 64,
+      "rule": 56,
+      "pitch": 200,
+      "spacing": 137,
+      "step": 10,
+      "lean": 0.264,
+      "tip": 10,
+      "join": 5
+    },
+    "hash.Display.BoldItalic": {
+      "stem": 81,
+      "rule": 63,
+      "pitch": 283,
+      "spacing": 246,
+      "step": -8,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "hash.Display.BoldItalic.raised": {
+      "stem": 60,
+      "rule": 52,
+      "pitch": 206,
+      "spacing": 135,
+      "step": -4,
+      "lean": 0.183,
+      "tip": 0,
+      "join": 0
+    },
+    "four.Caption.Regular": {
+      "right": 0.771,
+      "stem": 83,
+      "bar": 66,
+      "cross": 0.295,
+      "diagonal": 40,
+      "beak": 35,
+      "cap": 39,
+      "radius": 22,
+      "join": 13,
+      "apex": 23,
+      "slant": 0
+    },
+    "four.Caption.Regular.reduced": {
+      "right": 0.76,
+      "stem": 67,
+      "bar": 50,
+      "cross": 0.289,
+      "diagonal": 38,
+      "beak": 26,
+      "cap": 30,
+      "radius": 12,
+      "join": 7,
+      "apex": 13,
+      "slant": 0
+    },
+    "serif.Caption.Regular": {
+      "stem": 78,
+      "head": 25,
+      "foot": 27,
+      "reach": 64,
+      "depth": 38,
+      "tip": 3,
+      "bridge": 38,
+      "tuck": 4,
+      "slant": 0,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.077
+    },
+    "four.Caption.Bold": {
+      "right": 0.794,
+      "stem": 125,
+      "bar": 81,
+      "cross": 0.291,
+      "diagonal": 58,
+      "beak": 33,
+      "cap": 69,
+      "radius": 24,
+      "join": 11,
+      "apex": 25,
+      "slant": 0
+    },
+    "four.Caption.Italic": {
+      "right": 0.672,
+      "stem": 76,
+      "bar": 61,
+      "cross": 0.303,
+      "diagonal": 24,
+      "beak": 25,
+      "cap": 27,
+      "radius": 11,
+      "join": 8,
+      "apex": 10,
+      "slant": 0.18
+    },
+    "serif.Caption.Italic": {
+      "stem": 73,
+      "head": 25,
+      "foot": 27,
+      "reach": 66,
+      "depth": 40,
+      "tip": 3,
+      "bridge": 38,
+      "tuck": 6,
+      "slant": 0.18,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.075
+    },
+    "four.Caption.Italic.reduced": {
+      "right": 0.73,
+      "stem": 65,
+      "bar": 44,
+      "cross": 0.296,
+      "diagonal": 38,
+      "beak": 16,
+      "cap": 8,
+      "radius": 0,
+      "join": 0,
+      "apex": 0,
+      "slant": 0.18
+    },
+    "serif.Caption.Bold": {
+      "stem": 102,
+      "head": 38,
+      "foot": 41,
+      "reach": 67,
+      "depth": 35,
+      "tip": 3,
+      "bridge": 47,
+      "tuck": 5,
+      "slant": 0,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.077
+    },
+    "four.Caption.Bold.reduced": {
+      "right": 0.797,
+      "stem": 90,
+      "bar": 64,
+      "cross": 0.275,
+      "diagonal": 39,
+      "beak": 28,
+      "cap": 51,
+      "radius": 15,
+      "join": 7,
+      "apex": 15,
+      "slant": 0
+    },
+    "four.Caption.BoldItalic": {
+      "right": 0.692,
+      "stem": 112,
+      "bar": 70,
+      "cross": 0.298,
+      "diagonal": 44,
+      "beak": 32,
+      "cap": 44,
+      "radius": 20,
+      "join": 9,
+      "apex": 19,
+      "slant": 0.18
+    },
+    "serif.Caption.BoldItalic": {
+      "stem": 96,
+      "head": 34,
+      "foot": 34,
+      "reach": 71,
+      "depth": 38,
+      "tip": 3,
+      "bridge": 42,
+      "tuck": 6,
+      "slant": 0.167,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.075
+    },
+    "four.Caption.BoldItalic.reduced": {
+      "right": 0.693,
+      "stem": 83,
+      "bar": 56,
+      "cross": 0.27,
+      "diagonal": 43,
+      "beak": 27,
+      "cap": 37,
+      "radius": 13,
+      "join": 6,
+      "apex": 13,
+      "slant": 0.18
+    },
+    "four.Body.Regular": {
+      "right": 0.771,
+      "stem": 81,
+      "bar": 63,
+      "cross": 0.295,
+      "entry": 0.144,
+      "beak": 35,
+      "cap": 39,
+      "radius": 20,
+      "join": 12,
+      "apex": 21,
+      "slant": 0
+    },
+    "four.Body.Regular.reduced": {
+      "right": 0.76,
+      "stem": 65,
+      "bar": 48,
+      "cross": 0.289,
+      "entry": 0.218,
+      "beak": 26,
+      "cap": 30,
+      "radius": 11,
+      "join": 6,
+      "apex": 12,
+      "slant": 0
+    },
+    "serif.Body.Regular": {
+      "stem": 76,
+      "head": 24,
+      "foot": 26,
+      "reach": 62,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 36,
+      "tuck": 4,
+      "slant": 0,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.077
+    },
+    "four.Body.Bold": {
+      "right": 0.794,
+      "stem": 122,
+      "bar": 77,
+      "cross": 0.291,
+      "entry": 0.204,
+      "beak": 33,
+      "cap": 69,
+      "radius": 22,
+      "join": 10,
+      "apex": 23,
+      "slant": 0
+    },
+    "four.Body.Italic": {
+      "right": 0.672,
+      "stem": 74,
+      "bar": 58,
+      "cross": 0.303,
+      "entry": 0.126,
+      "beak": 25,
+      "cap": 27,
+      "radius": 10,
+      "join": 7,
+      "apex": 9,
+      "slant": 0.18
+    },
+    "serif.Body.Italic": {
+      "stem": 71,
+      "head": 24,
+      "foot": 26,
+      "reach": 64,
+      "depth": 40,
+      "tip": 0,
+      "bridge": 36,
+      "tuck": 6,
+      "slant": 0.18,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.075
+    },
+    "four.Body.Italic.reduced": {
+      "right": 0.73,
+      "stem": 63,
+      "bar": 42,
+      "cross": 0.296,
+      "entry": 0.26,
+      "beak": 16,
+      "cap": 8,
+      "radius": 0,
+      "join": 0,
+      "apex": 0,
+      "slant": 0.18
+    },
+    "serif.Body.Bold": {
+      "stem": 100,
+      "head": 36,
+      "foot": 39,
+      "reach": 65,
+      "depth": 35,
+      "tip": 0,
+      "bridge": 45,
+      "tuck": 5,
+      "slant": 0,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.077
+    },
+    "four.Body.Bold.reduced": {
+      "right": 0.797,
+      "stem": 88,
+      "bar": 61,
+      "cross": 0.275,
+      "diagonal": 38,
+      "beak": 28,
+      "cap": 51,
+      "radius": 14,
+      "join": 6,
+      "apex": 14,
+      "slant": 0
+    },
+    "four.Body.BoldItalic": {
+      "right": 0.692,
+      "stem": 109,
+      "bar": 67,
+      "cross": 0.298,
+      "entry": 0.172,
+      "beak": 32,
+      "cap": 44,
+      "radius": 18,
+      "join": 8,
+      "apex": 17,
+      "slant": 0.18
+    },
+    "serif.Body.BoldItalic": {
+      "stem": 94,
+      "head": 32,
+      "foot": 32,
+      "reach": 69,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 40,
+      "tuck": 6,
+      "slant": 0.167,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.075
+    },
+    "four.Body.BoldItalic.reduced": {
+      "right": 0.693,
+      "stem": 81,
+      "bar": 53,
+      "cross": 0.27,
+      "entry": 0.245,
+      "beak": 27,
+      "cap": 37,
+      "radius": 12,
+      "join": 5,
+      "apex": 12,
+      "slant": 0.18
+    },
+    "four.Body.Regular.script1": {
+      "right": 0.775,
+      "stem": 91,
+      "bar": 73,
+      "cross": 0.295,
+      "entry": 0.15899999999999997,
+      "beak": 35,
+      "cap": 39,
+      "radius": 20,
+      "join": 12,
+      "apex": 21,
+      "slant": 0
+    },
+    "four.Body.Regular.script2": {
+      "right": 0.779,
+      "stem": 101,
+      "bar": 83,
+      "cross": 0.295,
+      "entry": 0.174,
+      "beak": 35,
+      "cap": 39,
+      "radius": 20,
+      "join": 12,
+      "apex": 21,
+      "slant": 0
+    },
+    "four.Body.Bold.script1": {
+      "right": 0.796,
+      "stem": 123,
+      "bar": 81,
+      "cross": 0.291,
+      "entry": 0.207,
+      "beak": 33,
+      "cap": 69,
+      "radius": 22,
+      "join": 10,
+      "apex": 23,
+      "slant": 0
+    },
+    "four.Body.Bold.script2": {
+      "right": 0.798,
+      "stem": 124,
+      "bar": 85,
+      "cross": 0.291,
+      "entry": 0.21,
+      "beak": 33,
+      "cap": 69,
+      "radius": 22,
+      "join": 10,
+      "apex": 23,
+      "slant": 0
+    },
+    "four.Subhead.Regular": {
+      "right": 0.771,
+      "stem": 80,
+      "bar": 61,
+      "cross": 0.295,
+      "diagonal": 33,
+      "beak": 35,
+      "cap": 39,
+      "radius": 16,
+      "join": 10,
+      "apex": 17,
+      "slant": 0
+    },
+    "four.Subhead.Regular.reduced": {
+      "right": 0.76,
+      "stem": 64,
+      "bar": 46,
+      "cross": 0.289,
+      "diagonal": 35,
+      "beak": 26,
+      "cap": 30,
+      "radius": 9,
+      "join": 5,
+      "apex": 10,
+      "slant": 0
+    },
+    "serif.Subhead.Regular": {
+      "stem": 75,
+      "head": 23,
+      "foot": 25,
+      "reach": 61,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 35,
+      "tuck": 4,
+      "slant": 0,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.077
+    },
+    "four.Subhead.Bold": {
+      "right": 0.794,
+      "stem": 120,
+      "bar": 74,
+      "cross": 0.291,
+      "diagonal": 51,
+      "beak": 33,
+      "cap": 69,
+      "radius": 18,
+      "join": 8,
+      "apex": 18,
+      "slant": 0
+    },
+    "four.Subhead.Italic": {
+      "right": 0.672,
+      "stem": 73,
+      "bar": 56,
+      "cross": 0.303,
+      "diagonal": 20,
+      "beak": 25,
+      "cap": 27,
+      "radius": 8,
+      "join": 6,
+      "apex": 7,
+      "slant": 0.18
+    },
+    "serif.Subhead.Italic": {
+      "stem": 70,
+      "head": 23,
+      "foot": 25,
+      "reach": 63,
+      "depth": 40,
+      "tip": 0,
+      "bridge": 35,
+      "tuck": 6,
+      "slant": 0.18,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.075
+    },
+    "four.Subhead.Italic.reduced": {
+      "right": 0.73,
+      "stem": 62,
+      "bar": 40,
+      "cross": 0.296,
+      "diagonal": 35,
+      "beak": 16,
+      "cap": 8,
+      "radius": 0,
+      "join": 0,
+      "apex": 0,
+      "slant": 0.18
+    },
+    "serif.Subhead.Bold": {
+      "stem": 98,
+      "head": 35,
+      "foot": 38,
+      "reach": 64,
+      "depth": 35,
+      "tip": 0,
+      "bridge": 43,
+      "tuck": 5,
+      "slant": 0,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.077
+    },
+    "four.Subhead.Bold.reduced": {
+      "right": 0.797,
+      "stem": 87,
+      "bar": 59,
+      "cross": 0.275,
+      "diagonal": 36,
+      "beak": 28,
+      "cap": 51,
+      "radius": 11,
+      "join": 5,
+      "apex": 11,
+      "slant": 0
+    },
+    "four.Subhead.BoldItalic": {
+      "right": 0.692,
+      "stem": 107,
+      "bar": 64,
+      "cross": 0.298,
+      "diagonal": 37,
+      "beak": 32,
+      "cap": 44,
+      "radius": 14,
+      "join": 6,
+      "apex": 14,
+      "slant": 0.18
+    },
+    "serif.Subhead.BoldItalic": {
+      "stem": 93,
+      "head": 31,
+      "foot": 31,
+      "reach": 68,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 38,
+      "tuck": 6,
+      "slant": 0.167,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.075
+    },
+    "four.Subhead.BoldItalic.reduced": {
+      "right": 0.693,
+      "stem": 80,
+      "bar": 51,
+      "cross": 0.27,
+      "diagonal": 40,
+      "beak": 27,
+      "cap": 37,
+      "radius": 10,
+      "join": 4,
+      "apex": 10,
+      "slant": 0.18
+    },
+    "four.Display.Regular": {
+      "right": 0.771,
+      "stem": 78,
+      "bar": 58,
+      "cross": 0.295,
+      "diagonal": 28,
+      "beak": 35,
+      "cap": 39,
+      "radius": 12,
+      "join": 7,
+      "apex": 13,
+      "slant": 0
+    },
+    "four.Display.Regular.reduced": {
+      "right": 0.76,
+      "stem": 63,
+      "bar": 44,
+      "cross": 0.289,
+      "diagonal": 33,
+      "beak": 26,
+      "cap": 30,
+      "radius": 7,
+      "join": 4,
+      "apex": 7,
+      "slant": 0
+    },
+    "serif.Display.Regular": {
+      "stem": 73,
+      "head": 22,
+      "foot": 24,
+      "reach": 60,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 33,
+      "tuck": 4,
+      "slant": 0,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.077
+    },
+    "four.Display.Bold": {
+      "right": 0.794,
+      "stem": 118,
+      "bar": 70,
+      "cross": 0.291,
+      "diagonal": 46,
+      "beak": 33,
+      "cap": 69,
+      "radius": 13,
+      "join": 6,
+      "apex": 14,
+      "slant": 0
+    },
+    "four.Display.Italic": {
+      "right": 0.672,
+      "stem": 72,
+      "bar": 53,
+      "cross": 0.303,
+      "diagonal": 18,
+      "beak": 25,
+      "cap": 27,
+      "radius": 6,
+      "join": 4,
+      "apex": 5,
+      "slant": 0.18
+    },
+    "serif.Display.Italic": {
+      "stem": 69,
+      "head": 22,
+      "foot": 24,
+      "reach": 62,
+      "depth": 40,
+      "tip": 0,
+      "bridge": 33,
+      "tuck": 6,
+      "slant": 0.18,
+      "vertical": 0.74,
+      "horizontal": 0.76,
+      "bevel": 0.075
+    },
+    "four.Display.Italic.reduced": {
+      "right": 0.73,
+      "stem": 61,
+      "bar": 38,
+      "cross": 0.296,
+      "diagonal": 33,
+      "beak": 16,
+      "cap": 8,
+      "radius": 0,
+      "join": 0,
+      "apex": 0,
+      "slant": 0.18
+    },
+    "serif.Display.Bold": {
+      "stem": 97,
+      "head": 33,
+      "foot": 36,
+      "reach": 63,
+      "depth": 35,
+      "tip": 0,
+      "bridge": 41,
+      "tuck": 5,
+      "slant": 0,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.077
+    },
+    "four.Display.Bold.reduced": {
+      "right": 0.797,
+      "stem": 85,
+      "bar": 56,
+      "cross": 0.275,
+      "diagonal": 34,
+      "beak": 28,
+      "cap": 51,
+      "radius": 8,
+      "join": 4,
+      "apex": 8,
+      "slant": 0
+    },
+    "four.Display.BoldItalic": {
+      "right": 0.692,
+      "stem": 105,
+      "bar": 61,
+      "cross": 0.298,
+      "diagonal": 33,
+      "beak": 32,
+      "cap": 44,
+      "radius": 11,
+      "join": 5,
+      "apex": 10,
+      "slant": 0.18
+    },
+    "serif.Display.BoldItalic": {
+      "stem": 91,
+      "head": 29,
+      "foot": 29,
+      "reach": 67,
+      "depth": 38,
+      "tip": 0,
+      "bridge": 37,
+      "tuck": 6,
+      "slant": 0.167,
+      "vertical": 0.705,
+      "horizontal": 0.79,
+      "bevel": 0.075
+    },
+    "four.Display.BoldItalic.reduced": {
+      "right": 0.693,
+      "stem": 78,
+      "bar": 48,
+      "cross": 0.27,
+      "diagonal": 38,
+      "beak": 27,
+      "cap": 37,
+      "radius": 7,
+      "join": 3,
+      "apex": 7,
+      "slant": 0.18
+    }
+  },
+  "forms": {
+    "S.Caption.book.dollar": {
+      "profile": "S.Caption.book",
+      "cut": "Caption",
+      "width": 418,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 1,
+      "bar": 34,
+      "gap": 0,
+      "slant": 0,
+      "stress": 0,
+      "tip": 8,
+      "height": 786
+    },
+    "S.Caption.book.dollaroldstyle": {
+      "profile": "S.Caption.book",
+      "cut": "Caption",
+      "width": 418,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 30,
+      "gap": 65,
+      "slant": 0,
+      "stress": 0,
+      "tip": 8,
+      "height": 786
+    },
+    "S.Caption.book.raised.dollar.superior": {
+      "profile": "S.Caption.book.raised",
+      "cut": "Caption",
+      "width": 308,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 23,
+      "gap": 47,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 6,
+      "height": 425
+    },
+    "hash.Caption.Regular.numbersign": {
+      "profile": "hash.Caption.Regular",
+      "cut": "Caption",
+      "width": 646,
+      "height": 762
+    },
+    "hash.Caption.Regular.raised.numbersign.superior": {
+      "profile": "hash.Caption.Regular.raised",
+      "cut": "Caption",
+      "width": 461,
+      "height": 420
+    },
+    "four.Caption.Regular.four": {
+      "cut": "Caption",
+      "width": 460,
+      "profile": "four.Caption.Regular",
+      "height": 680
+    },
+    "four.Caption.Regular.reduced.four.superior": {
+      "cut": "Caption",
+      "width": 307,
+      "profile": "four.Caption.Regular.reduced",
+      "height": 375
+    },
+    "four.Caption.Regular.reduced.four.inferior": {
+      "cut": "Caption",
+      "width": 307,
+      "profile": "four.Caption.Regular.reduced",
+      "height": 387
+    },
+    "serif.Caption.Regular.H.sup": {
+      "cut": "Caption",
+      "width": 552,
+      "stems": 2,
+      "profile": "serif.Caption.Regular",
+      "height": 366
+    },
+    "serif.Caption.Regular.I.sup": {
+      "cut": "Caption",
+      "width": 200,
+      "stems": 1,
+      "profile": "serif.Caption.Regular",
+      "height": 364
+    },
+    "four.Caption.Regular.reduced.four.denominator": {
+      "cut": "Caption",
+      "width": 304,
+      "profile": "four.Caption.Regular.reduced",
+      "height": 385
+    },
+    "four.Caption.Bold.u1D7D2": {
+      "cut": "Caption",
+      "width": 488,
+      "profile": "four.Caption.Bold",
+      "height": 678
+    },
+    "S.Caption.book.pendant.dollar": {
+      "profile": "S.Caption.book.pendant",
+      "cut": "Caption",
+      "width": 415,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 30,
+      "gap": 65,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 8,
+      "height": 784
+    },
+    "S.Caption.book.raised.dollar.superior.Italic": {
+      "profile": "S.Caption.book.raised",
+      "cut": "Caption",
+      "width": 330,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 25,
+      "gap": 47,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 6,
+      "height": 427
+    },
+    "hash.Caption.Italic.numbersign": {
+      "profile": "hash.Caption.Italic",
+      "cut": "Caption",
+      "width": 638,
+      "height": 738
+    },
+    "hash.Caption.Italic.raised.numbersign.superior": {
+      "profile": "hash.Caption.Italic.raised",
+      "cut": "Caption",
+      "width": 468,
+      "height": 427
+    },
+    "four.Caption.Italic.four": {
+      "cut": "Caption",
+      "width": 470,
+      "profile": "four.Caption.Italic",
+      "height": 687
+    },
+    "serif.Caption.Italic.H.sup": {
+      "cut": "Caption",
+      "width": 594,
+      "stems": 2,
+      "profile": "serif.Caption.Italic",
+      "height": 357
+    },
+    "serif.Caption.Italic.I.sup": {
+      "cut": "Caption",
+      "width": 260,
+      "stems": 1,
+      "profile": "serif.Caption.Italic",
+      "height": 357
+    },
+    "four.Caption.Italic.reduced.four.inferior": {
+      "cut": "Caption",
+      "width": 351,
+      "profile": "four.Caption.Italic.reduced",
+      "height": 393
+    },
+    "four.Caption.Italic.reduced.four.superior": {
+      "cut": "Caption",
+      "width": 351,
+      "profile": "four.Caption.Italic.reduced",
+      "height": 384
+    },
+    "four.Caption.Italic.reduced.four.denominator": {
+      "cut": "Caption",
+      "width": 344,
+      "profile": "four.Caption.Italic.reduced",
+      "height": 388
+    },
+    "S.Caption.bold.dollar": {
+      "profile": "S.Caption.bold",
+      "cut": "Caption",
+      "width": 448,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 52,
+      "gap": 44,
+      "slant": 0,
+      "stress": 0,
+      "tip": 8,
+      "height": 785
+    },
+    "S.Caption.bold.raised.dollar.superior": {
+      "profile": "S.Caption.bold.raised",
+      "cut": "Caption",
+      "width": 333,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 38,
+      "gap": 38,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 6,
+      "height": 418
+    },
+    "hash.Caption.Bold.numbersign": {
+      "profile": "hash.Caption.Bold",
+      "cut": "Caption",
+      "width": 686,
+      "height": 760
+    },
+    "hash.Caption.Bold.raised.numbersign.superior": {
+      "profile": "hash.Caption.Bold.raised",
+      "cut": "Caption",
+      "width": 495,
+      "height": 420
+    },
+    "serif.Caption.Bold.H.sup": {
+      "cut": "Caption",
+      "width": 559,
+      "stems": 2,
+      "profile": "serif.Caption.Bold",
+      "height": 353
+    },
+    "serif.Caption.Bold.I.sup": {
+      "cut": "Caption",
+      "width": 219,
+      "stems": 1,
+      "profile": "serif.Caption.Bold",
+      "height": 352
+    },
+    "four.Caption.Bold.reduced.four.inferior": {
+      "cut": "Caption",
+      "width": 336,
+      "profile": "four.Caption.Bold.reduced",
+      "height": 385
+    },
+    "four.Caption.Bold.reduced.four.superior": {
+      "cut": "Caption",
+      "width": 336,
+      "profile": "four.Caption.Bold.reduced",
+      "height": 374
+    },
+    "four.Caption.Bold.reduced.four.denominator": {
+      "cut": "Caption",
+      "width": 332,
+      "profile": "four.Caption.Bold.reduced",
+      "height": 383
+    },
+    "S.Caption.bold.pendant.dollar": {
+      "profile": "S.Caption.bold.pendant",
+      "cut": "Caption",
+      "width": 461,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 50,
+      "gap": 44,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 8,
+      "height": 785
+    },
+    "S.Caption.bold.raised.dollar.superior.BoldItalic": {
+      "profile": "S.Caption.bold.raised",
+      "cut": "Caption",
+      "width": 356,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 38,
+      "gap": 38,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 6,
+      "height": 420
+    },
+    "hash.Caption.BoldItalic.numbersign": {
+      "profile": "hash.Caption.BoldItalic",
+      "cut": "Caption",
+      "width": 687,
+      "height": 738
+    },
+    "hash.Caption.BoldItalic.raised.numbersign.superior": {
+      "profile": "hash.Caption.BoldItalic.raised",
+      "cut": "Caption",
+      "width": 477,
+      "height": 411
+    },
+    "four.Caption.BoldItalic.four": {
+      "cut": "Caption",
+      "width": 530,
+      "profile": "four.Caption.BoldItalic",
+      "height": 711
+    },
+    "serif.Caption.BoldItalic.H.sup": {
+      "cut": "Caption",
+      "width": 624,
+      "stems": 2,
+      "profile": "serif.Caption.BoldItalic",
+      "height": 358
+    },
+    "serif.Caption.BoldItalic.I.sup": {
+      "cut": "Caption",
+      "width": 262,
+      "stems": 1,
+      "profile": "serif.Caption.BoldItalic",
+      "height": 357
+    },
+    "four.Caption.BoldItalic.reduced.four.superior": {
+      "cut": "Caption",
+      "width": 398,
+      "profile": "four.Caption.BoldItalic.reduced",
+      "height": 384
+    },
+    "four.Caption.BoldItalic.reduced.four.inferior": {
+      "cut": "Caption",
+      "width": 400,
+      "profile": "four.Caption.BoldItalic.reduced",
+      "height": 396
+    },
+    "four.Caption.BoldItalic.reduced.four.denominator": {
+      "cut": "Caption",
+      "width": 398,
+      "profile": "four.Caption.BoldItalic.reduced",
+      "height": 394
+    },
+    "four.Body.Regular.script1.four.s": {
+      "cut": "Body",
+      "width": 454,
+      "profile": "four.Body.Regular.script1",
+      "height": 687
+    },
+    "four.Body.Regular.script2.four.ss": {
+      "cut": "Body",
+      "width": 464,
+      "profile": "four.Body.Regular.script2",
+      "height": 697
+    },
+    "four.Body.Bold.script1.u1D7D2.s": {
+      "cut": "Body",
+      "width": 476,
+      "profile": "four.Body.Bold.script1",
+      "height": 680
+    },
+    "four.Body.Bold.script2.u1D7D2.ss": {
+      "cut": "Body",
+      "width": 478,
+      "profile": "four.Body.Bold.script2",
+      "height": 689
+    },
+    "S.Body.book.dollar": {
+      "profile": "S.Body.book",
+      "cut": "Body",
+      "width": 407,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 1,
+      "bar": 32,
+      "gap": 0,
+      "slant": 0,
+      "stress": 0,
+      "tip": 6,
+      "height": 789
+    },
+    "S.Body.book.dollaroldstyle": {
+      "profile": "S.Body.book",
+      "cut": "Body",
+      "width": 407,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 28,
+      "gap": 64,
+      "slant": 0,
+      "stress": 0,
+      "tip": 6,
+      "height": 789
+    },
+    "S.Body.book.raised.dollar.superior": {
+      "profile": "S.Body.book.raised",
+      "cut": "Body",
+      "width": 294,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 21,
+      "gap": 46,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 4,
+      "height": 432
+    },
+    "hash.Body.Regular.numbersign": {
+      "profile": "hash.Body.Regular",
+      "cut": "Body",
+      "width": 629,
+      "height": 762
+    },
+    "hash.Body.Regular.raised.numbersign.superior": {
+      "profile": "hash.Body.Regular.raised",
+      "cut": "Body",
+      "width": 441,
+      "height": 427
+    },
+    "four.Body.Regular.four": {
+      "cut": "Body",
+      "width": 445,
+      "profile": "four.Body.Regular",
+      "height": 680
+    },
+    "four.Body.Regular.reduced.four.superior": {
+      "cut": "Body",
+      "width": 294,
+      "profile": "four.Body.Regular.reduced",
+      "height": 382
+    },
+    "serif.Body.Regular.H.sup": {
+      "cut": "Body",
+      "width": 528,
+      "stems": 2,
+      "profile": "serif.Body.Regular",
+      "height": 373
+    },
+    "serif.Body.Regular.I.sup": {
+      "cut": "Body",
+      "width": 192,
+      "stems": 1,
+      "profile": "serif.Body.Regular",
+      "height": 372
+    },
+    "four.Body.Bold.u1D7D2": {
+      "cut": "Body",
+      "width": 475,
+      "profile": "four.Body.Bold",
+      "height": 678
+    },
+    "S.Body.book.pendant.dollar": {
+      "profile": "S.Body.book.pendant",
+      "cut": "Body",
+      "width": 405,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 28,
+      "gap": 64,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 6,
+      "height": 785
+    },
+    "S.Body.book.raised.dollar.superior.Italic": {
+      "profile": "S.Body.book.raised",
+      "cut": "Body",
+      "width": 318,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 24,
+      "gap": 46,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 4,
+      "height": 434
+    },
+    "hash.Body.Italic.numbersign": {
+      "profile": "hash.Body.Italic",
+      "cut": "Body",
+      "width": 619,
+      "height": 738
+    },
+    "hash.Body.Italic.raised.numbersign.superior": {
+      "profile": "hash.Body.Italic.raised",
+      "cut": "Body",
+      "width": 445,
+      "height": 434
+    },
+    "four.Body.Italic.four": {
+      "cut": "Body",
+      "width": 453,
+      "profile": "four.Body.Italic",
+      "height": 688
+    },
+    "serif.Body.Italic.H.sup": {
+      "cut": "Body",
+      "width": 572,
+      "stems": 2,
+      "profile": "serif.Body.Italic",
+      "height": 363
+    },
+    "serif.Body.Italic.I.sup": {
+      "cut": "Body",
+      "width": 253,
+      "stems": 1,
+      "profile": "serif.Body.Italic",
+      "height": 363
+    },
+    "four.Body.Italic.reduced.four.inferior": {
+      "cut": "Body",
+      "width": 335,
+      "profile": "four.Body.Italic.reduced",
+      "height": 390
+    },
+    "four.Body.Italic.reduced.four.superior": {
+      "cut": "Body",
+      "width": 334,
+      "profile": "four.Body.Italic.reduced",
+      "height": 393
+    },
+    "four.Body.Italic.reduced.four.denominator": {
+      "cut": "Body",
+      "width": 332,
+      "profile": "four.Body.Italic.reduced",
+      "height": 388
+    },
+    "S.Body.bold.dollar": {
+      "profile": "S.Body.bold",
+      "cut": "Body",
+      "width": 437,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 51,
+      "gap": 43,
+      "slant": 0,
+      "stress": 0,
+      "tip": 6,
+      "height": 787
+    },
+    "S.Body.bold.raised.dollar.superior": {
+      "profile": "S.Body.bold.raised",
+      "cut": "Body",
+      "width": 320,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 36,
+      "gap": 37,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 4,
+      "height": 424
+    },
+    "hash.Body.Bold.numbersign": {
+      "profile": "hash.Body.Bold",
+      "cut": "Body",
+      "width": 669,
+      "height": 760
+    },
+    "hash.Body.Bold.raised.numbersign.superior": {
+      "profile": "hash.Body.Bold.raised",
+      "cut": "Body",
+      "width": 475,
+      "height": 429
+    },
+    "serif.Body.Bold.H.sup": {
+      "cut": "Body",
+      "width": 536,
+      "stems": 2,
+      "profile": "serif.Body.Bold",
+      "height": 360
+    },
+    "serif.Body.Bold.I.sup": {
+      "cut": "Body",
+      "width": 210,
+      "stems": 1,
+      "profile": "serif.Body.Bold",
+      "height": 359
+    },
+    "four.Body.Bold.reduced.four.inferior": {
+      "cut": "Body",
+      "width": 323,
+      "profile": "four.Body.Bold.reduced",
+      "height": 381
+    },
+    "S.Body.bold.pendant.dollar": {
+      "profile": "S.Body.bold.pendant",
+      "cut": "Body",
+      "width": 451,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 48,
+      "gap": 43,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 6,
+      "height": 786
+    },
+    "S.Body.bold.raised.dollar.superior.BoldItalic": {
+      "profile": "S.Body.bold.raised",
+      "cut": "Body",
+      "width": 344,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 37,
+      "gap": 37,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 4,
+      "height": 426
+    },
+    "hash.Body.BoldItalic.numbersign": {
+      "profile": "hash.Body.BoldItalic",
+      "cut": "Body",
+      "width": 669,
+      "height": 738
+    },
+    "hash.Body.BoldItalic.raised.numbersign.superior": {
+      "profile": "hash.Body.BoldItalic.raised",
+      "cut": "Body",
+      "width": 455,
+      "height": 419
+    },
+    "four.Body.BoldItalic.four": {
+      "cut": "Body",
+      "width": 516,
+      "profile": "four.Body.BoldItalic",
+      "height": 711
+    },
+    "serif.Body.BoldItalic.H.sup": {
+      "cut": "Body",
+      "width": 600,
+      "stems": 2,
+      "profile": "serif.Body.BoldItalic",
+      "height": 365
+    },
+    "serif.Body.BoldItalic.I.sup": {
+      "cut": "Body",
+      "width": 255,
+      "stems": 1,
+      "profile": "serif.Body.BoldItalic",
+      "height": 364
+    },
+    "four.Body.BoldItalic.reduced.four.superior": {
+      "cut": "Body",
+      "width": 382,
+      "profile": "four.Body.BoldItalic.reduced",
+      "height": 392
+    },
+    "four.Body.BoldItalic.reduced.four.inferior": {
+      "cut": "Body",
+      "width": 384,
+      "profile": "four.Body.BoldItalic.reduced",
+      "height": 392
+    },
+    "four.Body.BoldItalic.reduced.four.denominator": {
+      "cut": "Body",
+      "width": 385,
+      "profile": "four.Body.BoldItalic.reduced",
+      "height": 392
+    },
+    "S.Subhead.book.dollar": {
+      "profile": "S.Subhead.book",
+      "cut": "Subhead",
+      "width": 404,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 1,
+      "bar": 30,
+      "gap": 0,
+      "slant": 0,
+      "stress": 0,
+      "tip": 4,
+      "height": 790
+    },
+    "S.Subhead.book.dollaroldstyle": {
+      "profile": "S.Subhead.book",
+      "cut": "Subhead",
+      "width": 404,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 27,
+      "gap": 63,
+      "slant": 0,
+      "stress": 0,
+      "tip": 4,
+      "height": 790
+    },
+    "S.Subhead.book.raised.dollar.superior": {
+      "profile": "S.Subhead.book.raised",
+      "cut": "Subhead",
+      "width": 290,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 20,
+      "gap": 46,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 3,
+      "height": 437
+    },
+    "hash.Subhead.Regular.numbersign": {
+      "profile": "hash.Subhead.Regular",
+      "cut": "Subhead",
+      "width": 624,
+      "height": 762
+    },
+    "hash.Subhead.Regular.raised.numbersign.superior": {
+      "profile": "hash.Subhead.Regular.raised",
+      "cut": "Subhead",
+      "width": 436,
+      "height": 433
+    },
+    "four.Subhead.Regular.four": {
+      "cut": "Subhead",
+      "width": 441,
+      "profile": "four.Subhead.Regular",
+      "height": 681
+    },
+    "four.Subhead.Regular.reduced.four.superior": {
+      "cut": "Subhead",
+      "width": 290,
+      "profile": "four.Subhead.Regular.reduced",
+      "height": 387
+    },
+    "four.Subhead.Regular.reduced.four.inferior": {
+      "cut": "Subhead",
+      "width": 290,
+      "profile": "four.Subhead.Regular.reduced",
+      "height": 380
+    },
+    "serif.Subhead.Regular.H.sup": {
+      "cut": "Subhead",
+      "width": 523,
+      "stems": 2,
+      "profile": "serif.Subhead.Regular",
+      "height": 379
+    },
+    "serif.Subhead.Regular.I.sup": {
+      "cut": "Subhead",
+      "width": 190,
+      "stems": 1,
+      "profile": "serif.Subhead.Regular",
+      "height": 378
+    },
+    "four.Subhead.Regular.reduced.four.denominator": {
+      "cut": "Subhead",
+      "width": 291,
+      "profile": "four.Subhead.Regular.reduced",
+      "height": 381
+    },
+    "four.Subhead.Bold.u1D7D2": {
+      "cut": "Subhead",
+      "width": 471,
+      "profile": "four.Subhead.Bold",
+      "height": 679
+    },
+    "S.Subhead.book.pendant.dollar": {
+      "profile": "S.Subhead.book.pendant",
+      "cut": "Subhead",
+      "width": 403,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 27,
+      "gap": 63,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 4,
+      "height": 786
+    },
+    "S.Subhead.book.raised.dollar.superior.Italic": {
+      "profile": "S.Subhead.book.raised",
+      "cut": "Subhead",
+      "width": 315,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 23,
+      "gap": 46,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 3,
+      "height": 439
+    },
+    "hash.Subhead.Italic.numbersign": {
+      "profile": "hash.Subhead.Italic",
+      "cut": "Subhead",
+      "width": 614,
+      "height": 738
+    },
+    "hash.Subhead.Italic.raised.numbersign.superior": {
+      "profile": "hash.Subhead.Italic.raised",
+      "cut": "Subhead",
+      "width": 439,
+      "height": 440
+    },
+    "four.Subhead.Italic.four": {
+      "cut": "Subhead",
+      "width": 448,
+      "profile": "four.Subhead.Italic",
+      "height": 689
+    },
+    "serif.Subhead.Italic.H.sup": {
+      "cut": "Subhead",
+      "width": 567,
+      "stems": 2,
+      "profile": "serif.Subhead.Italic",
+      "height": 369
+    },
+    "serif.Subhead.Italic.I.sup": {
+      "cut": "Subhead",
+      "width": 252,
+      "stems": 1,
+      "profile": "serif.Subhead.Italic",
+      "height": 369
+    },
+    "four.Subhead.Italic.reduced.four.inferior": {
+      "cut": "Subhead",
+      "width": 331,
+      "profile": "four.Subhead.Italic.reduced",
+      "height": 389
+    },
+    "four.Subhead.Italic.reduced.four.superior": {
+      "cut": "Subhead",
+      "width": 330,
+      "profile": "four.Subhead.Italic.reduced",
+      "height": 400
+    },
+    "four.Subhead.Italic.reduced.four.denominator": {
+      "cut": "Subhead",
+      "width": 329,
+      "profile": "four.Subhead.Italic.reduced",
+      "height": 389
+    },
+    "S.Subhead.bold.dollar": {
+      "profile": "S.Subhead.bold",
+      "cut": "Subhead",
+      "width": 434,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 50,
+      "gap": 42,
+      "slant": 0,
+      "stress": 0,
+      "tip": 4,
+      "height": 788
+    },
+    "S.Subhead.bold.raised.dollar.superior": {
+      "profile": "S.Subhead.bold.raised",
+      "cut": "Subhead",
+      "width": 316,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 34,
+      "gap": 37,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 3,
+      "height": 429
+    },
+    "hash.Subhead.Bold.numbersign": {
+      "profile": "hash.Subhead.Bold",
+      "cut": "Subhead",
+      "width": 664,
+      "height": 760
+    },
+    "hash.Subhead.Bold.raised.numbersign.superior": {
+      "profile": "hash.Subhead.Bold.raised",
+      "cut": "Subhead",
+      "width": 469,
+      "height": 435
+    },
+    "serif.Subhead.Bold.H.sup": {
+      "cut": "Subhead",
+      "width": 529,
+      "stems": 2,
+      "profile": "serif.Subhead.Bold",
+      "height": 365
+    },
+    "serif.Subhead.Bold.I.sup": {
+      "cut": "Subhead",
+      "width": 208,
+      "stems": 1,
+      "profile": "serif.Subhead.Bold",
+      "height": 363
+    },
+    "four.Subhead.Bold.reduced.four.inferior": {
+      "cut": "Subhead",
+      "width": 319,
+      "profile": "four.Subhead.Bold.reduced",
+      "height": 379
+    },
+    "four.Subhead.Bold.reduced.four.superior": {
+      "cut": "Subhead",
+      "width": 319,
+      "profile": "four.Subhead.Bold.reduced",
+      "height": 386
+    },
+    "four.Subhead.Bold.reduced.four.denominator": {
+      "cut": "Subhead",
+      "width": 320,
+      "profile": "four.Subhead.Bold.reduced",
+      "height": 379
+    },
+    "S.Subhead.bold.pendant.dollar": {
+      "profile": "S.Subhead.bold.pendant",
+      "cut": "Subhead",
+      "width": 448,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 46,
+      "gap": 42,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 4,
+      "height": 786
+    },
+    "S.Subhead.bold.raised.dollar.superior.BoldItalic": {
+      "profile": "S.Subhead.bold.raised",
+      "cut": "Subhead",
+      "width": 341,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 36,
+      "gap": 37,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 3,
+      "height": 431
+    },
+    "hash.Subhead.BoldItalic.numbersign": {
+      "profile": "hash.Subhead.BoldItalic",
+      "cut": "Subhead",
+      "width": 663,
+      "height": 738
+    },
+    "hash.Subhead.BoldItalic.raised.numbersign.superior": {
+      "profile": "hash.Subhead.BoldItalic.raised",
+      "cut": "Subhead",
+      "width": 448,
+      "height": 425
+    },
+    "four.Subhead.BoldItalic.four": {
+      "cut": "Subhead",
+      "width": 512,
+      "profile": "four.Subhead.BoldItalic",
+      "height": 712
+    },
+    "serif.Subhead.BoldItalic.H.sup": {
+      "cut": "Subhead",
+      "width": 593,
+      "stems": 2,
+      "profile": "serif.Subhead.BoldItalic",
+      "height": 370
+    },
+    "serif.Subhead.BoldItalic.I.sup": {
+      "cut": "Subhead",
+      "width": 254,
+      "stems": 1,
+      "profile": "serif.Subhead.BoldItalic",
+      "height": 369
+    },
+    "four.Subhead.BoldItalic.reduced.four.superior": {
+      "cut": "Subhead",
+      "width": 377,
+      "profile": "four.Subhead.BoldItalic.reduced",
+      "height": 397
+    },
+    "four.Subhead.BoldItalic.reduced.four.inferior": {
+      "cut": "Subhead",
+      "width": 380,
+      "profile": "four.Subhead.BoldItalic.reduced",
+      "height": 390
+    },
+    "four.Subhead.BoldItalic.reduced.four.denominator": {
+      "cut": "Subhead",
+      "width": 384,
+      "profile": "four.Subhead.BoldItalic.reduced",
+      "height": 391
+    },
+    "S.Display.book.dollar": {
+      "profile": "S.Display.book",
+      "cut": "Display",
+      "width": 401,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 1,
+      "bar": 28,
+      "gap": 0,
+      "slant": 0,
+      "stress": 0,
+      "tip": 3,
+      "height": 793
+    },
+    "S.Display.book.dollaroldstyle": {
+      "profile": "S.Display.book",
+      "cut": "Display",
+      "width": 401,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 25,
+      "gap": 61,
+      "slant": 0,
+      "stress": 0,
+      "tip": 3,
+      "height": 793
+    },
+    "S.Display.book.raised.dollar.superior": {
+      "profile": "S.Display.book.raised",
+      "cut": "Display",
+      "width": 287,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 18,
+      "gap": 45,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 2,
+      "height": 447
+    },
+    "hash.Display.Regular.numbersign": {
+      "profile": "hash.Display.Regular",
+      "cut": "Display",
+      "width": 621,
+      "height": 762
+    },
+    "hash.Display.Regular.raised.numbersign.superior": {
+      "profile": "hash.Display.Regular.raised",
+      "cut": "Display",
+      "width": 431,
+      "height": 444
+    },
+    "four.Display.Regular.four": {
+      "cut": "Display",
+      "width": 434,
+      "profile": "four.Display.Regular",
+      "height": 683
+    },
+    "four.Display.Regular.reduced.four.superior": {
+      "cut": "Display",
+      "width": 287,
+      "profile": "four.Display.Regular.reduced",
+      "height": 396
+    },
+    "four.Display.Regular.reduced.four.inferior": {
+      "cut": "Display",
+      "width": 287,
+      "profile": "four.Display.Regular.reduced",
+      "height": 379
+    },
+    "serif.Display.Regular.H.sup": {
+      "cut": "Display",
+      "width": 517,
+      "stems": 2,
+      "profile": "serif.Display.Regular",
+      "height": 390
+    },
+    "serif.Display.Regular.I.sup": {
+      "cut": "Display",
+      "width": 188,
+      "stems": 1,
+      "profile": "serif.Display.Regular",
+      "height": 389
+    },
+    "four.Display.Regular.reduced.four.denominator": {
+      "cut": "Display",
+      "width": 286,
+      "profile": "four.Display.Regular.reduced",
+      "height": 380
+    },
+    "four.Display.Bold.u1D7D2": {
+      "cut": "Display",
+      "width": 466,
+      "profile": "four.Display.Bold",
+      "height": 681
+    },
+    "S.Display.book.pendant.dollar": {
+      "profile": "S.Display.book.pendant",
+      "cut": "Display",
+      "width": 401,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 25,
+      "gap": 61,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 3,
+      "height": 787
+    },
+    "S.Display.book.raised.dollar.superior.Italic": {
+      "profile": "S.Display.book.raised",
+      "cut": "Display",
+      "width": 313,
+      "reduced": true,
+      "above": 35,
+      "below": 50,
+      "bars": 2,
+      "bar": 22,
+      "gap": 45,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 2,
+      "height": 449
+    },
+    "hash.Display.Italic.numbersign": {
+      "profile": "hash.Display.Italic",
+      "cut": "Display",
+      "width": 610,
+      "height": 738
+    },
+    "hash.Display.Italic.raised.numbersign.superior": {
+      "profile": "hash.Display.Italic.raised",
+      "cut": "Display",
+      "width": 432,
+      "height": 449
+    },
+    "four.Display.Italic.four": {
+      "cut": "Display",
+      "width": 446,
+      "profile": "four.Display.Italic",
+      "height": 692
+    },
+    "serif.Display.Italic.H.sup": {
+      "cut": "Display",
+      "width": 563,
+      "stems": 2,
+      "profile": "serif.Display.Italic",
+      "height": 379
+    },
+    "serif.Display.Italic.I.sup": {
+      "cut": "Display",
+      "width": 251,
+      "stems": 1,
+      "profile": "serif.Display.Italic",
+      "height": 378
+    },
+    "four.Display.Italic.reduced.four.inferior": {
+      "cut": "Display",
+      "width": 327,
+      "profile": "four.Display.Italic.reduced",
+      "height": 390
+    },
+    "four.Display.Italic.reduced.four.superior": {
+      "cut": "Display",
+      "width": 328,
+      "profile": "four.Display.Italic.reduced",
+      "height": 409
+    },
+    "four.Display.Italic.reduced.four.denominator": {
+      "cut": "Display",
+      "width": 324,
+      "profile": "four.Display.Italic.reduced",
+      "height": 390
+    },
+    "S.Display.bold.dollar": {
+      "profile": "S.Display.bold",
+      "cut": "Display",
+      "width": 432,
+      "reduced": false,
+      "above": 64,
+      "below": 81,
+      "bars": 2,
+      "bar": 49,
+      "gap": 42,
+      "slant": 0,
+      "stress": 0,
+      "tip": 3,
+      "height": 790
+    },
+    "S.Display.bold.raised.dollar.superior": {
+      "profile": "S.Display.bold.raised",
+      "cut": "Display",
+      "width": 314,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 32,
+      "gap": 36,
+      "slant": 0.065,
+      "stress": 0,
+      "tip": 2,
+      "height": 436
+    },
+    "hash.Display.Bold.numbersign": {
+      "profile": "hash.Display.Bold",
+      "cut": "Display",
+      "width": 661,
+      "height": 760
+    },
+    "hash.Display.Bold.raised.numbersign.superior": {
+      "profile": "hash.Display.Bold.raised",
+      "cut": "Display",
+      "width": 465,
+      "height": 444
+    },
+    "serif.Display.Bold.H.sup": {
+      "cut": "Display",
+      "width": 525,
+      "stems": 2,
+      "profile": "serif.Display.Bold",
+      "height": 372
+    },
+    "serif.Display.Bold.I.sup": {
+      "cut": "Display",
+      "width": 206,
+      "stems": 1,
+      "profile": "serif.Display.Bold",
+      "height": 371
+    },
+    "four.Display.Bold.reduced.four.inferior": {
+      "cut": "Display",
+      "width": 316,
+      "profile": "four.Display.Bold.reduced",
+      "height": 379
+    },
+    "four.Display.Bold.reduced.four.superior": {
+      "cut": "Display",
+      "width": 316,
+      "profile": "four.Display.Bold.reduced",
+      "height": 393
+    },
+    "four.Display.Bold.reduced.four.denominator": {
+      "cut": "Display",
+      "width": 317,
+      "profile": "four.Display.Bold.reduced",
+      "height": 378
+    },
+    "S.Display.bold.pendant.dollar": {
+      "profile": "S.Display.bold.pendant",
+      "cut": "Display",
+      "width": 447,
+      "reduced": false,
+      "above": 64,
+      "below": 80,
+      "bars": 2,
+      "bar": 43,
+      "gap": 42,
+      "slant": 0.174,
+      "stress": 0.158,
+      "tip": 3,
+      "height": 787
+    },
+    "S.Display.bold.raised.dollar.superior.BoldItalic": {
+      "profile": "S.Display.bold.raised",
+      "cut": "Display",
+      "width": 339,
+      "reduced": true,
+      "above": 33,
+      "below": 47,
+      "bars": 2,
+      "bar": 35,
+      "gap": 36,
+      "slant": 0.174,
+      "stress": 0.114,
+      "tip": 2,
+      "height": 438
+    },
+    "hash.Display.BoldItalic.numbersign": {
+      "profile": "hash.Display.BoldItalic",
+      "cut": "Display",
+      "width": 660,
+      "height": 738
+    },
+    "hash.Display.BoldItalic.raised.numbersign.superior": {
+      "profile": "hash.Display.BoldItalic.raised",
+      "cut": "Display",
+      "width": 443,
+      "height": 434
+    },
+    "four.Display.BoldItalic.four": {
+      "cut": "Display",
+      "width": 506,
+      "profile": "four.Display.BoldItalic",
+      "height": 714
+    },
+    "serif.Display.BoldItalic.H.sup": {
+      "cut": "Display",
+      "width": 589,
+      "stems": 2,
+      "profile": "serif.Display.BoldItalic",
+      "height": 377
+    },
+    "serif.Display.BoldItalic.I.sup": {
+      "cut": "Display",
+      "width": 254,
+      "stems": 1,
+      "profile": "serif.Display.BoldItalic",
+      "height": 376
+    },
+    "four.Display.BoldItalic.reduced.four.superior": {
+      "cut": "Display",
+      "width": 370,
+      "profile": "four.Display.BoldItalic.reduced",
+      "height": 406
+    },
+    "four.Display.BoldItalic.reduced.four.inferior": {
+      "cut": "Display",
+      "width": 376,
+      "profile": "four.Display.BoldItalic.reduced",
+      "height": 389
+    },
+    "four.Display.BoldItalic.reduced.four.denominator": {
+      "cut": "Display",
+      "width": 379,
+      "profile": "four.Display.BoldItalic.reduced",
+      "height": 389
+    }
+  },
+  "placements": {
+    "IntreccioCaption-Regular": {
+      "dollar": [
+        "S.Caption.book.dollar",
+        65,
+        -107
+      ],
+      "dollaroldstyle": [
+        "S.Caption.book.dollaroldstyle",
+        66,
+        -107
+      ],
+      "dollar.superior": [
+        "S.Caption.book.raised.dollar.superior",
+        45,
+        253
+      ],
+      "numbersign": [
+        "hash.Caption.Regular.numbersign",
+        7,
+        -28
+      ],
+      "numbersign.superior": [
+        "hash.Caption.Regular.raised.numbersign.superior",
+        13,
+        291
+      ],
+      "four": [
+        "four.Caption.Regular.four",
+        44,
+        -18
+      ],
+      "four.superior": [
+        "four.Caption.Regular.reduced.four.superior",
+        28,
+        301
+      ],
+      "four.inferior": [
+        "four.Caption.Regular.reduced.four.inferior",
+        28,
+        -128
+      ],
+      "H.sup": [
+        "serif.Caption.Regular.H.sup",
+        26,
+        310
+      ],
+      "I.sup": [
+        "serif.Caption.Regular.I.sup",
+        36,
+        311
+      ],
+      "four.pnum": [
+        "four.Caption.Regular.four",
+        37,
+        -18
+      ],
+      "four.denominator": [
+        "four.Caption.Regular.reduced.four.denominator",
+        29,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Caption.Bold.u1D7D2",
+        32,
+        -17
+      ]
+    },
+    "IntreccioCaption-Italic": {
+      "dollar": [
+        "S.Caption.book.pendant.dollar",
+        81,
+        -94
+      ],
+      "dollar.superior": [
+        "S.Caption.book.raised.dollar.superior.Italic",
+        39,
+        250
+      ],
+      "numbersign": [
+        "hash.Caption.Italic.numbersign",
+        39,
+        -23
+      ],
+      "numbersign.superior": [
+        "hash.Caption.Italic.raised.numbersign.superior",
+        19,
+        281
+      ],
+      "four": [
+        "four.Caption.Italic.four",
+        71,
+        -16
+      ],
+      "H.sup": [
+        "serif.Caption.Italic.H.sup",
+        7,
+        312
+      ],
+      "I.sup": [
+        "serif.Caption.Italic.I.sup",
+        18,
+        312
+      ],
+      "four.inferior": [
+        "four.Caption.Italic.reduced.four.inferior",
+        0,
+        -134
+      ],
+      "four.superior": [
+        "four.Caption.Italic.reduced.four.superior",
+        43,
+        297
+      ],
+      "four.pnum": [
+        "four.Caption.Italic.four",
+        70,
+        -16
+      ],
+      "four.denominator": [
+        "four.Caption.Italic.reduced.four.denominator",
+        16,
+        -25
+      ],
+      "u1D7D2": [
+        "four.Caption.Bold.u1D7D2",
+        32,
+        -17
+      ]
+    },
+    "IntreccioCaption-Bold": {
+      "dollar": [
+        "S.Caption.bold.dollar",
+        30,
+        -104
+      ],
+      "dollar.superior": [
+        "S.Caption.bold.raised.dollar.superior",
+        24,
+        254
+      ],
+      "numbersign": [
+        "hash.Caption.Bold.numbersign",
+        31,
+        -25
+      ],
+      "numbersign.superior": [
+        "hash.Caption.Bold.raised.numbersign.superior",
+        24,
+        289
+      ],
+      "four": [
+        "four.Caption.Bold.u1D7D2",
+        32,
+        -17
+      ],
+      "H.sup": [
+        "serif.Caption.Bold.H.sup",
+        24,
+        315
+      ],
+      "I.sup": [
+        "serif.Caption.Bold.I.sup",
+        35,
+        315
+      ],
+      "four.inferior": [
+        "four.Caption.Bold.reduced.four.inferior",
+        25,
+        -135
+      ],
+      "four.superior": [
+        "four.Caption.Bold.reduced.four.superior",
+        25,
+        297
+      ],
+      "four.pnum": [
+        "four.Caption.Bold.u1D7D2",
+        21,
+        -17
+      ],
+      "four.denominator": [
+        "four.Caption.Bold.reduced.four.denominator",
+        26,
+        -17
+      ],
+      "u1D7D2": [
+        "four.Caption.Bold.u1D7D2",
+        32,
+        -17
+      ]
+    },
+    "IntreccioCaption-BoldItalic": {
+      "dollar": [
+        "S.Caption.bold.pendant.dollar",
+        73,
+        -93
+      ],
+      "dollar.superior": [
+        "S.Caption.bold.raised.dollar.superior.BoldItalic",
+        39,
+        251
+      ],
+      "numbersign": [
+        "hash.Caption.BoldItalic.numbersign",
+        31,
+        -21
+      ],
+      "numbersign.superior": [
+        "hash.Caption.BoldItalic.raised.numbersign.superior",
+        24,
+        292
+      ],
+      "four": [
+        "four.Caption.BoldItalic.four",
+        69,
+        -17
+      ],
+      "H.sup": [
+        "serif.Caption.BoldItalic.H.sup",
+        1,
+        312
+      ],
+      "I.sup": [
+        "serif.Caption.BoldItalic.I.sup",
+        25,
+        312
+      ],
+      "four.superior": [
+        "four.Caption.BoldItalic.reduced.four.superior",
+        41,
+        304
+      ],
+      "four.inferior": [
+        "four.Caption.BoldItalic.reduced.four.inferior",
+        14,
+        -132
+      ],
+      "four.pnum": [
+        "four.Caption.BoldItalic.four",
+        55,
+        -17
+      ],
+      "four.denominator": [
+        "four.Caption.BoldItalic.reduced.four.denominator",
+        9,
+        -10
+      ],
+      "u1D7D2": [
+        "four.Caption.Bold.u1D7D2",
+        32,
+        -17
+      ]
+    },
+    "IntreccioMathCaption-Regular": {
+      "dollar": [
+        "S.Caption.book.dollar",
+        63,
+        -107
+      ],
+      "numbersign": [
+        "hash.Caption.Regular.numbersign",
+        11,
+        -28
+      ],
+      "four": [
+        "four.Caption.Regular.four",
+        40,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Caption.Bold.u1D7D2",
+        28,
+        -17
+      ],
+      "four.s": [
+        "four.Body.Regular.script1.four.s",
+        46,
+        -21
+      ],
+      "four.ss": [
+        "four.Body.Regular.script2.four.ss",
+        53,
+        -27
+      ],
+      "u1D7D2.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        35,
+        -19
+      ],
+      "u1D7D2.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        46,
+        -23
+      ],
+      "four.prp": [
+        "four.Caption.Regular.four",
+        33,
+        -18
+      ],
+      "u1D7D2.prp": [
+        "four.Caption.Bold.u1D7D2",
+        17,
+        -17
+      ],
+      "four.prp.s": [
+        "four.Body.Regular.script1.four.s",
+        39,
+        -21
+      ],
+      "four.prp.ss": [
+        "four.Body.Regular.script2.four.ss",
+        46,
+        -27
+      ],
+      "u1D7D2.prp.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        24,
+        -19
+      ],
+      "u1D7D2.prp.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        35,
+        -23
+      ],
+      "H.sup": [
+        "serif.Caption.Regular.H.sup",
+        23,
+        310
+      ],
+      "I.sup": [
+        "serif.Caption.Regular.I.sup",
+        33,
+        311
+      ],
+      "four.superior": [
+        "four.Caption.Regular.reduced.four.superior",
+        25,
+        301
+      ],
+      "four.inferior": [
+        "four.Caption.Regular.reduced.four.inferior",
+        25,
+        -128
+      ],
+      "four.denominator": [
+        "four.Caption.Regular.reduced.four.denominator",
+        25,
+        -18
+      ]
+    },
+    "Intreccio-Regular": {
+      "dollar": [
+        "S.Body.book.dollar",
+        61,
+        -109
+      ],
+      "dollaroldstyle": [
+        "S.Body.book.dollaroldstyle",
+        61,
+        -109
+      ],
+      "dollar.superior": [
+        "S.Body.book.raised.dollar.superior",
+        39,
+        248
+      ],
+      "numbersign": [
+        "hash.Body.Regular.numbersign",
+        4,
+        -28
+      ],
+      "numbersign.superior": [
+        "hash.Body.Regular.raised.numbersign.superior",
+        9,
+        287
+      ],
+      "four": [
+        "four.Body.Regular.four",
+        38,
+        -18
+      ],
+      "four.superior": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        296
+      ],
+      "four.inferior": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        -130
+      ],
+      "H.sup": [
+        "serif.Body.Regular.H.sup",
+        21,
+        305
+      ],
+      "I.sup": [
+        "serif.Body.Regular.I.sup",
+        30,
+        305
+      ],
+      "four.pnum": [
+        "four.Body.Regular.four",
+        31,
+        -18
+      ],
+      "four.denominator": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ]
+    },
+    "Intreccio-Italic": {
+      "dollar": [
+        "S.Body.book.pendant.dollar",
+        77,
+        -95
+      ],
+      "dollar.superior": [
+        "S.Body.book.raised.dollar.superior.Italic",
+        35,
+        245
+      ],
+      "numbersign": [
+        "hash.Body.Italic.numbersign",
+        38,
+        -23
+      ],
+      "numbersign.superior": [
+        "hash.Body.Italic.raised.numbersign.superior",
+        18,
+        277
+      ],
+      "four": [
+        "four.Body.Italic.four",
+        67,
+        -17
+      ],
+      "H.sup": [
+        "serif.Body.Italic.H.sup",
+        5,
+        307
+      ],
+      "I.sup": [
+        "serif.Body.Italic.I.sup",
+        14,
+        307
+      ],
+      "four.inferior": [
+        "four.Body.Italic.reduced.four.inferior",
+        -4,
+        -137
+      ],
+      "four.superior": [
+        "four.Body.Italic.reduced.four.superior",
+        39,
+        291
+      ],
+      "four.pnum": [
+        "four.Body.Italic.four",
+        66,
+        -17
+      ],
+      "four.denominator": [
+        "four.Body.Italic.reduced.four.denominator",
+        12,
+        -26
+      ],
+      "u1D7D2": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ]
+    },
+    "Intreccio-Bold": {
+      "dollar": [
+        "S.Body.bold.dollar",
+        25,
+        -106
+      ],
+      "dollar.superior": [
+        "S.Body.bold.raised.dollar.superior",
+        17,
+        250
+      ],
+      "numbersign": [
+        "hash.Body.Bold.numbersign",
+        26,
+        -25
+      ],
+      "numbersign.superior": [
+        "hash.Body.Bold.raised.numbersign.superior",
+        17,
+        284
+      ],
+      "four": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ],
+      "H.sup": [
+        "serif.Body.Bold.H.sup",
+        17,
+        310
+      ],
+      "I.sup": [
+        "serif.Body.Bold.I.sup",
+        28,
+        310
+      ],
+      "four.inferior": [
+        "four.Body.Bold.reduced.four.inferior",
+        18,
+        -138
+      ],
+      "four.superior": [
+        "four.Body.Bold.reduced.four.inferior",
+        18,
+        292
+      ],
+      "four.pnum": [
+        "four.Body.Bold.u1D7D2",
+        13,
+        -17
+      ],
+      "four.denominator": [
+        "four.Body.Bold.reduced.four.inferior",
+        18,
+        -17
+      ],
+      "u1D7D2": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ]
+    },
+    "Intreccio-BoldItalic": {
+      "dollar": [
+        "S.Body.bold.pendant.dollar",
+        68,
+        -94
+      ],
+      "dollar.superior": [
+        "S.Body.bold.raised.dollar.superior.BoldItalic",
+        31,
+        247
+      ],
+      "numbersign": [
+        "hash.Body.BoldItalic.numbersign",
+        28,
+        -21
+      ],
+      "numbersign.superior": [
+        "hash.Body.BoldItalic.raised.numbersign.superior",
+        22,
+        287
+      ],
+      "four": [
+        "four.Body.BoldItalic.four",
+        62,
+        -17
+      ],
+      "H.sup": [
+        "serif.Body.BoldItalic.H.sup",
+        0,
+        307
+      ],
+      "I.sup": [
+        "serif.Body.BoldItalic.I.sup",
+        21,
+        307
+      ],
+      "four.superior": [
+        "four.Body.BoldItalic.reduced.four.superior",
+        36,
+        299
+      ],
+      "four.inferior": [
+        "four.Body.BoldItalic.reduced.four.inferior",
+        8,
+        -135
+      ],
+      "four.pnum": [
+        "four.Body.BoldItalic.four",
+        48,
+        -17
+      ],
+      "four.denominator": [
+        "four.Body.BoldItalic.reduced.four.denominator",
+        4,
+        -10
+      ],
+      "u1D7D2": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ]
+    },
+    "IntreccioMath-Regular": {
+      "dollar": [
+        "S.Body.book.dollar",
+        61,
+        -109
+      ],
+      "numbersign": [
+        "hash.Body.Regular.numbersign",
+        10,
+        -28
+      ],
+      "four": [
+        "four.Body.Regular.four",
+        38,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Body.Bold.u1D7D2",
+        24,
+        -17
+      ],
+      "four.s": [
+        "four.Body.Regular.script1.four.s",
+        46,
+        -21
+      ],
+      "four.ss": [
+        "four.Body.Regular.script2.four.ss",
+        53,
+        -27
+      ],
+      "u1D7D2.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        35,
+        -19
+      ],
+      "u1D7D2.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        46,
+        -23
+      ],
+      "four.prp": [
+        "four.Body.Regular.four",
+        31,
+        -18
+      ],
+      "u1D7D2.prp": [
+        "four.Body.Bold.u1D7D2",
+        13,
+        -17
+      ],
+      "four.prp.s": [
+        "four.Body.Regular.script1.four.s",
+        39,
+        -21
+      ],
+      "four.prp.ss": [
+        "four.Body.Regular.script2.four.ss",
+        46,
+        -27
+      ],
+      "u1D7D2.prp.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        24,
+        -19
+      ],
+      "u1D7D2.prp.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        35,
+        -23
+      ],
+      "H.sup": [
+        "serif.Body.Regular.H.sup",
+        21,
+        305
+      ],
+      "I.sup": [
+        "serif.Body.Regular.I.sup",
+        30,
+        305
+      ],
+      "four.superior": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        296
+      ],
+      "four.inferior": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        -130
+      ],
+      "four.denominator": [
+        "four.Body.Regular.reduced.four.superior",
+        22,
+        -18
+      ]
+    },
+    "IntreccioSubhead-Regular": {
+      "dollar": [
+        "S.Subhead.book.dollar",
+        60,
+        -110
+      ],
+      "dollaroldstyle": [
+        "S.Subhead.book.dollaroldstyle",
+        60,
+        -110
+      ],
+      "dollar.superior": [
+        "S.Subhead.book.raised.dollar.superior",
+        37,
+        247
+      ],
+      "numbersign": [
+        "hash.Subhead.Regular.numbersign",
+        3,
+        -28
+      ],
+      "numbersign.superior": [
+        "hash.Subhead.Regular.raised.numbersign.superior",
+        7,
+        286
+      ],
+      "four": [
+        "four.Subhead.Regular.four",
+        36,
+        -18
+      ],
+      "four.superior": [
+        "four.Subhead.Regular.reduced.four.superior",
+        20,
+        295
+      ],
+      "four.inferior": [
+        "four.Subhead.Regular.reduced.four.inferior",
+        20,
+        -131
+      ],
+      "H.sup": [
+        "serif.Subhead.Regular.H.sup",
+        18,
+        303
+      ],
+      "I.sup": [
+        "serif.Subhead.Regular.I.sup",
+        28,
+        303
+      ],
+      "four.pnum": [
+        "four.Subhead.Regular.four",
+        29,
+        -18
+      ],
+      "four.denominator": [
+        "four.Subhead.Regular.reduced.four.denominator",
+        20,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Subhead.Bold.u1D7D2",
+        22,
+        -17
+      ]
+    },
+    "IntreccioSubhead-Italic": {
+      "dollar": [
+        "S.Subhead.book.pendant.dollar",
+        74,
+        -96
+      ],
+      "dollar.superior": [
+        "S.Subhead.book.raised.dollar.superior.Italic",
+        33,
+        244
+      ],
+      "numbersign": [
+        "hash.Subhead.Italic.numbersign",
+        37,
+        -23
+      ],
+      "numbersign.superior": [
+        "hash.Subhead.Italic.raised.numbersign.superior",
+        17,
+        276
+      ],
+      "four": [
+        "four.Subhead.Italic.four",
+        64,
+        -17
+      ],
+      "H.sup": [
+        "serif.Subhead.Italic.H.sup",
+        3,
+        305
+      ],
+      "I.sup": [
+        "serif.Subhead.Italic.I.sup",
+        12,
+        305
+      ],
+      "four.inferior": [
+        "four.Subhead.Italic.reduced.four.inferior",
+        -6,
+        -139
+      ],
+      "four.superior": [
+        "four.Subhead.Italic.reduced.four.superior",
+        38,
+        289
+      ],
+      "four.pnum": [
+        "four.Subhead.Italic.four",
+        63,
+        -17
+      ],
+      "four.denominator": [
+        "four.Subhead.Italic.reduced.four.denominator",
+        10,
+        -27
+      ],
+      "u1D7D2": [
+        "four.Subhead.Bold.u1D7D2",
+        22,
+        -17
+      ]
+    },
+    "IntreccioSubhead-Bold": {
+      "dollar": [
+        "S.Subhead.bold.dollar",
+        24,
+        -107
+      ],
+      "dollar.superior": [
+        "S.Subhead.bold.raised.dollar.superior",
+        15,
+        249
+      ],
+      "numbersign": [
+        "hash.Subhead.Bold.numbersign",
+        25,
+        -25
+      ],
+      "numbersign.superior": [
+        "hash.Subhead.Bold.raised.numbersign.superior",
+        15,
+        283
+      ],
+      "four": [
+        "four.Subhead.Bold.u1D7D2",
+        22,
+        -17
+      ],
+      "H.sup": [
+        "serif.Subhead.Bold.H.sup",
+        15,
+        309
+      ],
+      "I.sup": [
+        "serif.Subhead.Bold.I.sup",
+        26,
+        309
+      ],
+      "four.inferior": [
+        "four.Subhead.Bold.reduced.four.inferior",
+        16,
+        -139
+      ],
+      "four.superior": [
+        "four.Subhead.Bold.reduced.four.superior",
+        16,
+        291
+      ],
+      "four.pnum": [
+        "four.Subhead.Bold.u1D7D2",
+        11,
+        -17
+      ],
+      "four.denominator": [
+        "four.Subhead.Bold.reduced.four.denominator",
+        16,
+        -17
+      ],
+      "u1D7D2": [
+        "four.Subhead.Bold.u1D7D2",
+        22,
+        -17
+      ]
+    },
+    "IntreccioSubhead-BoldItalic": {
+      "dollar": [
+        "S.Subhead.bold.pendant.dollar",
+        66,
+        -94
+      ],
+      "dollar.superior": [
+        "S.Subhead.bold.raised.dollar.superior.BoldItalic",
+        28,
+        246
+      ],
+      "numbersign": [
+        "hash.Subhead.BoldItalic.numbersign",
+        28,
+        -21
+      ],
+      "numbersign.superior": [
+        "hash.Subhead.BoldItalic.raised.numbersign.superior",
+        22,
+        286
+      ],
+      "four": [
+        "four.Subhead.BoldItalic.four",
+        59,
+        -17
+      ],
+      "H.sup": [
+        "serif.Subhead.BoldItalic.H.sup",
+        -1,
+        306
+      ],
+      "I.sup": [
+        "serif.Subhead.BoldItalic.I.sup",
+        19,
+        306
+      ],
+      "four.superior": [
+        "four.Subhead.BoldItalic.reduced.four.superior",
+        35,
+        298
+      ],
+      "four.inferior": [
+        "four.Subhead.BoldItalic.reduced.four.inferior",
+        6,
+        -136
+      ],
+      "four.pnum": [
+        "four.Subhead.BoldItalic.four",
+        46,
+        -17
+      ],
+      "four.denominator": [
+        "four.Subhead.BoldItalic.reduced.four.denominator",
+        2,
+        -10
+      ],
+      "u1D7D2": [
+        "four.Subhead.Bold.u1D7D2",
+        22,
+        -17
+      ]
+    },
+    "IntreccioMathSubhead-Regular": {
+      "dollar": [
+        "S.Subhead.book.dollar",
+        61,
+        -110
+      ],
+      "numbersign": [
+        "hash.Subhead.Regular.numbersign",
+        10,
+        -28
+      ],
+      "four": [
+        "four.Subhead.Regular.four",
+        37,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Subhead.Bold.u1D7D2",
+        23,
+        -17
+      ],
+      "four.s": [
+        "four.Body.Regular.script1.four.s",
+        46,
+        -21
+      ],
+      "four.ss": [
+        "four.Body.Regular.script2.four.ss",
+        53,
+        -27
+      ],
+      "u1D7D2.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        35,
+        -19
+      ],
+      "u1D7D2.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        46,
+        -23
+      ],
+      "four.prp": [
+        "four.Subhead.Regular.four",
+        30,
+        -18
+      ],
+      "u1D7D2.prp": [
+        "four.Subhead.Bold.u1D7D2",
+        12,
+        -17
+      ],
+      "four.prp.s": [
+        "four.Body.Regular.script1.four.s",
+        39,
+        -21
+      ],
+      "four.prp.ss": [
+        "four.Body.Regular.script2.four.ss",
+        46,
+        -27
+      ],
+      "u1D7D2.prp.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        24,
+        -19
+      ],
+      "u1D7D2.prp.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        35,
+        -23
+      ],
+      "H.sup": [
+        "serif.Subhead.Regular.H.sup",
+        19,
+        303
+      ],
+      "I.sup": [
+        "serif.Subhead.Regular.I.sup",
+        29,
+        303
+      ],
+      "four.superior": [
+        "four.Subhead.Regular.reduced.four.superior",
+        21,
+        295
+      ],
+      "four.inferior": [
+        "four.Subhead.Regular.reduced.four.inferior",
+        21,
+        -131
+      ],
+      "four.denominator": [
+        "four.Subhead.Regular.reduced.four.denominator",
+        21,
+        -18
+      ]
+    },
+    "IntreccioDisplay-Regular": {
+      "dollar": [
+        "S.Display.book.dollar",
+        56,
+        -112
+      ],
+      "dollaroldstyle": [
+        "S.Display.book.dollaroldstyle",
+        56,
+        -112
+      ],
+      "dollar.superior": [
+        "S.Display.book.raised.dollar.superior",
+        33,
+        245
+      ],
+      "numbersign": [
+        "hash.Display.Regular.numbersign",
+        0,
+        -28
+      ],
+      "numbersign.superior": [
+        "hash.Display.Regular.raised.numbersign.superior",
+        4,
+        284
+      ],
+      "four": [
+        "four.Display.Regular.four",
+        32,
+        -18
+      ],
+      "four.superior": [
+        "four.Display.Regular.reduced.four.superior",
+        17,
+        293
+      ],
+      "four.inferior": [
+        "four.Display.Regular.reduced.four.inferior",
+        17,
+        -134
+      ],
+      "H.sup": [
+        "serif.Display.Regular.H.sup",
+        15,
+        300
+      ],
+      "I.sup": [
+        "serif.Display.Regular.I.sup",
+        24,
+        300
+      ],
+      "four.pnum": [
+        "four.Display.Regular.four",
+        25,
+        -18
+      ],
+      "four.denominator": [
+        "four.Display.Regular.reduced.four.denominator",
+        17,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Display.Bold.u1D7D2",
+        18,
+        -17
+      ]
+    },
+    "IntreccioDisplay-Italic": {
+      "dollar": [
+        "S.Display.book.pendant.dollar",
+        72,
+        -97
+      ],
+      "dollar.superior": [
+        "S.Display.book.raised.dollar.superior.Italic",
+        30,
+        242
+      ],
+      "numbersign": [
+        "hash.Display.Italic.numbersign",
+        35,
+        -23
+      ],
+      "numbersign.superior": [
+        "hash.Display.Italic.raised.numbersign.superior",
+        16,
+        275
+      ],
+      "four": [
+        "four.Display.Italic.four",
+        64,
+        -18
+      ],
+      "H.sup": [
+        "serif.Display.Italic.H.sup",
+        1,
+        303
+      ],
+      "I.sup": [
+        "serif.Display.Italic.I.sup",
+        10,
+        303
+      ],
+      "four.inferior": [
+        "four.Display.Italic.reduced.four.inferior",
+        -8,
+        -143
+      ],
+      "four.superior": [
+        "four.Display.Italic.reduced.four.superior",
+        33,
+        287
+      ],
+      "four.pnum": [
+        "four.Display.Italic.four",
+        63,
+        -18
+      ],
+      "four.denominator": [
+        "four.Display.Italic.reduced.four.denominator",
+        8,
+        -28
+      ],
+      "u1D7D2": [
+        "four.Display.Bold.u1D7D2",
+        18,
+        -17
+      ]
+    },
+    "IntreccioDisplay-Bold": {
+      "dollar": [
+        "S.Display.bold.dollar",
+        22,
+        -109
+      ],
+      "dollar.superior": [
+        "S.Display.bold.raised.dollar.superior",
+        13,
+        249
+      ],
+      "numbersign": [
+        "hash.Display.Bold.numbersign",
+        23,
+        -25
+      ],
+      "numbersign.superior": [
+        "hash.Display.Bold.raised.numbersign.superior",
+        13,
+        282
+      ],
+      "four": [
+        "four.Display.Bold.u1D7D2",
+        18,
+        -17
+      ],
+      "H.sup": [
+        "serif.Display.Bold.H.sup",
+        13,
+        308
+      ],
+      "I.sup": [
+        "serif.Display.Bold.I.sup",
+        23,
+        308
+      ],
+      "four.inferior": [
+        "four.Display.Bold.reduced.four.inferior",
+        14,
+        -143
+      ],
+      "four.superior": [
+        "four.Display.Bold.reduced.four.superior",
+        14,
+        290
+      ],
+      "four.pnum": [
+        "four.Display.Bold.u1D7D2",
+        8,
+        -17
+      ],
+      "four.denominator": [
+        "four.Display.Bold.reduced.four.denominator",
+        13,
+        -17
+      ],
+      "u1D7D2": [
+        "four.Display.Bold.u1D7D2",
+        18,
+        -17
+      ]
+    },
+    "IntreccioDisplay-BoldItalic": {
+      "dollar": [
+        "S.Display.bold.pendant.dollar",
+        64,
+        -95
+      ],
+      "dollar.superior": [
+        "S.Display.bold.raised.dollar.superior.BoldItalic",
+        24,
+        246
+      ],
+      "numbersign": [
+        "hash.Display.BoldItalic.numbersign",
+        26,
+        -21
+      ],
+      "numbersign.superior": [
+        "hash.Display.BoldItalic.raised.numbersign.superior",
+        20,
+        285
+      ],
+      "four": [
+        "four.Display.BoldItalic.four",
+        56,
+        -17
+      ],
+      "H.sup": [
+        "serif.Display.BoldItalic.H.sup",
+        -3,
+        305
+      ],
+      "I.sup": [
+        "serif.Display.BoldItalic.I.sup",
+        16,
+        305
+      ],
+      "four.superior": [
+        "four.Display.BoldItalic.reduced.four.superior",
+        31,
+        297
+      ],
+      "four.inferior": [
+        "four.Display.BoldItalic.reduced.four.inferior",
+        3,
+        -139
+      ],
+      "four.pnum": [
+        "four.Display.BoldItalic.four",
+        42,
+        -17
+      ],
+      "four.denominator": [
+        "four.Display.BoldItalic.reduced.four.denominator",
+        -1,
+        -10
+      ],
+      "u1D7D2": [
+        "four.Display.Bold.u1D7D2",
+        18,
+        -17
+      ]
+    },
+    "IntreccioMathDisplay-Regular": {
+      "dollar": [
+        "S.Display.book.dollar",
+        58,
+        -112
+      ],
+      "numbersign": [
+        "hash.Display.Regular.numbersign",
+        8,
+        -28
+      ],
+      "four": [
+        "four.Display.Regular.four",
+        36,
+        -18
+      ],
+      "u1D7D2": [
+        "four.Display.Bold.u1D7D2",
+        21,
+        -17
+      ],
+      "four.s": [
+        "four.Body.Regular.script1.four.s",
+        46,
+        -21
+      ],
+      "four.ss": [
+        "four.Body.Regular.script2.four.ss",
+        53,
+        -27
+      ],
+      "u1D7D2.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        35,
+        -19
+      ],
+      "u1D7D2.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        46,
+        -23
+      ],
+      "four.prp": [
+        "four.Display.Regular.four",
+        29,
+        -18
+      ],
+      "u1D7D2.prp": [
+        "four.Display.Bold.u1D7D2",
+        11,
+        -17
+      ],
+      "four.prp.s": [
+        "four.Body.Regular.script1.four.s",
+        39,
+        -21
+      ],
+      "four.prp.ss": [
+        "four.Body.Regular.script2.four.ss",
+        46,
+        -27
+      ],
+      "u1D7D2.prp.s": [
+        "four.Body.Bold.script1.u1D7D2.s",
+        24,
+        -19
+      ],
+      "u1D7D2.prp.ss": [
+        "four.Body.Bold.script2.u1D7D2.ss",
+        35,
+        -23
+      ],
+      "H.sup": [
+        "serif.Display.Regular.H.sup",
+        18,
+        300
+      ],
+      "I.sup": [
+        "serif.Display.Regular.I.sup",
+        27,
+        300
+      ],
+      "four.superior": [
+        "four.Display.Regular.reduced.four.superior",
+        20,
+        293
+      ],
+      "four.inferior": [
+        "four.Display.Regular.reduced.four.inferior",
+        20,
+        -134
+      ],
+      "four.denominator": [
+        "four.Display.Regular.reduced.four.denominator",
+        21,
+        -18
+      ]
+    }
+  }
+}

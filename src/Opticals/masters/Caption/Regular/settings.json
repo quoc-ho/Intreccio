@@ -1,0 +1,55 @@
+{
+  "names": {
+    "1": "Intreccio Caption",
+    "4": "Intreccio Caption Regular",
+    "6": "IntreccioCaption-Regular"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 619,
+    "sxHeight": 453,
+    "usLowerOpticalPointSize": 0,
+    "usUpperOpticalPointSize": 8.5
+  },
+  "cff": {
+    "FullName": "Intreccio Caption Regular",
+    "FamilyName": "Intreccio Caption"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      453,
+      475,
+      479,
+      490,
+      672,
+      694,
+      743,
+      759
+    ],
+    "OtherBlues": [
+      -281,
+      -262
+    ],
+    "BlueScale": 0.035,
+    "BlueShift": 9,
+    "StdHW": 39,
+    "StdVW": 86,
+    "StemSnapH": [
+      35,
+      39,
+      49,
+      60
+    ],
+    "StemSnapV": [
+      82,
+      86,
+      95,
+      105
+    ],
+    "defaultWidthX": 505,
+    "nominalWidthX": 458,
+    "BlueFuzz": 0
+  }
+}

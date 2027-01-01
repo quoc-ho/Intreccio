@@ -1,0 +1,56 @@
+{
+  "names": {
+    "1": "Intreccio Subhead",
+    "4": "Intreccio Subhead Bold Italic",
+    "6": "IntreccioSubhead-BoldItalic"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 578,
+    "sxHeight": 422,
+    "sCapHeight": 673,
+    "usLowerOpticalPointSize": 13,
+    "usUpperOpticalPointSize": 20
+  },
+  "cff": {
+    "FullName": "Intreccio Subhead Bold Italic",
+    "FamilyName": "Intreccio Subhead"
+  },
+  "private": {
+    "BlueValues": [
+      -19,
+      0,
+      420,
+      439,
+      452,
+      471,
+      671,
+      690,
+      777,
+      795
+    ],
+    "OtherBlues": [
+      -289,
+      -271
+    ],
+    "BlueScale": 0.05,
+    "BlueShift": 7,
+    "StdHW": 42,
+    "StdVW": 104,
+    "StemSnapH": [
+      32,
+      42,
+      52,
+      63
+    ],
+    "StemSnapV": [
+      95,
+      104,
+      111,
+      125
+    ],
+    "defaultWidthX": 530,
+    "nominalWidthX": 449,
+    "BlueFuzz": 1
+  }
+}

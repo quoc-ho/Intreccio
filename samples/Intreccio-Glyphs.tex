@@ -1,4 +1,4 @@
-% Intreccio 1.5.2 | Complete glyph sheet
+% Intreccio | Complete glyph sheet
 % Run lualatex -halt-on-error Intreccio-Glyphs.tex from samples/.
 % The five OTFs may also be placed beside this file. No generated lists,
 % installed Intreccio fonts, shell escape, or external scripts are needed.
@@ -7,21 +7,22 @@
 \usepackage{fontspec,graphicx,xcolor,luacode}
 \usepackage[unicode,hidelinks,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Intreccio and Intreccio Math 1.5.2 | Glyph sheet},
-  pdfauthor={Quoc Ho},pdfsubject={Complete OpenType glyph inventory by glyph ID}}
 \IfFileExists{../build/otf/Intreccio-Regular.otf}{\def\FontDir{../build/otf/}}{%
   \IfFileExists{build/otf/Intreccio-Regular.otf}{\def\FontDir{build/otf/}}{%
   \def\FontDir{./}}}
+\InputIfFileExists{\FontDir Intreccio-version.tex}{}{\def\IntreccioVersion{development}}
+\hypersetup{pdftitle={Intreccio and Intreccio Math \IntreccioVersion{} | Glyph sheet},
+  pdfauthor={Quoc Ho},pdfsubject={Body inventory by shared glyph ID}}
 \setmainfont{Intreccio}[Path=\FontDir,Extension=.otf,UprightFont=*-Regular,
   ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
 \newfontfamily\labels{Intreccio-Regular.otf}[Path=\FontDir,Renderer=HarfBuzz,
   Ligatures={NoCommon,NoDiscretionary,NoContextual},Numbers={Lining,Monospaced}]
-\definecolor{forest}{HTML}{392033}
-\definecolor{green}{HTML}{7A324C}
-\definecolor{bronze}{HTML}{915029}
-\definecolor{hair}{HTML}{CEB8BF}
-\definecolor{mist}{HTML}{E6D9DA}
-\definecolor{quiet}{HTML}{52444B}
+\definecolor{forest}{HTML}{073D40}
+\definecolor{green}{HTML}{0B5857}
+\definecolor{bronze}{HTML}{AB422D}
+\definecolor{hair}{HTML}{B6C6BF}
+\definecolor{mist}{HTML}{DDE8E2}
+\definecolor{quiet}{HTML}{405656}
 \definecolor{ink}{HTML}{171416}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -166,7 +167,7 @@ function sheet.setup()
     readface(t)
     if i<5 then add(i,t.title,nil,7,12,base) end
   end
-  -- Continuous GID ranges in the 1.5.2 math master. The wide and tall
+  -- Continuous GID ranges in the math master. The wide and tall
   -- families use common scales so that successive sizes remain comparable.
   add(5,"Letters, figures and marks",       533,7,11,base)
   add(5,"Punctuation and symbols",         1598,7,12,base)
@@ -185,7 +186,8 @@ function sheet.setup()
   add(5,"Further signs and alphabets",7921,7,12,base)
   add(5,"Root and delimiter variants",8005,7,7,20,"vertical")
   add(5,"Display sizes, parts and variants",8107,6,8,22,"center")
-  add(5,"Fraktur and narrow letters in indices",nil,6,7,34,"center")
+  add(5,"Fraktur, index letters and combining signs",8243,6,7,34,"center")
+  add(5,"Horizontal arrows and accents",nil,4,12,14,"center")
   for _,t in ipairs(faces) do
     assert(t.next==t.count)
     texio.write_nl("Glyph sheet: "..t.file.." / "..t.count.." glyphs")
@@ -200,13 +202,13 @@ function sheet.index()
     if i==5 then put("\\bookmark[page=%d,level=0]{Intreccio Math}",s.start) end
     put("\\bookmark[page=%d,level=%d]{%s}",s.start,istext and 0 or 1,
         istext and "Intreccio "..s.title or s.title)
-    local y=istext and (153+19*(i-1)) or (263+16*(i-5))
+    local y=istext and (153+19*(i-1)) or (263+15*(i-5))
     put("\\indexrow{%d}{%s}{%s–%s}{%s}{%d}{%d}",y,
         istext and faces[s.face].style or s.title,
         digits(s.first),digits(s.last),number(s.count),s.start,s.finish)
     total=total+s.count
   end
-  put("\\put(0,-99){\\sz{14}\\color{quiet}%s glyphs across five fonts. Select a row to open that section.}",number(total))
+  put("\\put(0,-99){\\sz{14}\\color{quiet}%s Body glyphs. All four cuts use this glyph order.}",number(total))
 end
 local function cell(s,gid,col,row,w,h)
   local f=faces[s.face]
@@ -272,7 +274,7 @@ end
 \bookmark[page=1,level=0]{Glyph index}
 \startpage
 \put(0,-12){\sz{12}\color{green}\caps{glyph index}}
-\rightat{8}{\sz{12}\color{green}\caps{edition} \enspace 1.5.2}
+\rightat{8}{\sz{12}\color{green}\caps{edition} \enspace \fits{336}{\labels\IntreccioVersion}}
 \lineat{25}{green}{0.65}
 \put(0,-71){\sz{44}\color{forest}Intreccio \textit{\color{bronze}\&} Intreccio Math}
 \indexhead{130}{intreccio}

@@ -1,0 +1,60 @@
+{
+  "names": {
+    "1": "Intreccio Math Caption",
+    "4": "Intreccio Math Caption Regular",
+    "6": "IntreccioMathCaption-Regular"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 773,
+    "sxHeight": 453,
+    "usLowerOpticalPointSize": 0,
+    "usUpperOpticalPointSize": 8.5
+  },
+  "cff": {
+    "FullName": "Intreccio Math Caption Regular",
+    "FamilyName": "Intreccio Math Caption"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      453,
+      474,
+      668,
+      690,
+      754,
+      776
+    ],
+    "OtherBlues": [
+      -275,
+      -260,
+      -203,
+      -183
+    ],
+    "BlueScale": 0.043478,
+    "BlueShift": 7,
+    "BlueFuzz": 1,
+    "StdHW": 54,
+    "StdVW": 86,
+    "StemSnapH": [
+      34,
+      40,
+      46,
+      54,
+      64
+    ],
+    "StemSnapV": [
+      48,
+      61,
+      78,
+      86,
+      97,
+      106,
+      124,
+      141
+    ],
+    "defaultWidthX": 678,
+    "nominalWidthX": 496
+  }
+}

@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import json
+from build_version import REFERENCE, stamp
+from serifs import resolve
 
 from fontTools.cffLib.specializer import specializeProgram
 from fontTools.fontBuilder import FontBuilder
@@ -15,6 +17,9 @@ from fontTools.ttLib.tables.O_S_2f_2 import Panose
 
 def read(master, stem):
     data = json.loads((master / (stem + ".json")).read_text(encoding="utf-8"))
+    if stem in {"paths","outlines","contours"}:
+        from parts import follow
+        data = {k:follow(data,k)[1] for k in data}
     if stem in {"outlines", "contours"}:
         source = Path(__file__).resolve().parent
         shared = read(source, "Shared")
@@ -28,6 +33,7 @@ def read(master, stem):
 
 def expand_path(path, endings):
     """Expand each &name x y as a translation of an open sequence of commands."""
+    path = resolve(path)
     if "&" not in path:
         return path
     words = iter(path.split())
@@ -48,6 +54,13 @@ def expand_path(path, endings):
 
 def path_commands(path):
     """Expand one closed cubic path. Coordinates are absolute within the part."""
+    if path.startswith('%'):
+        from penwork import make
+        return [('C' if len(r)==6 else 'L' if i else 'M',tuple(r))
+                for i,r in enumerate(make(path[1:]))]
+    if path.startswith('+'):
+        from horns import assemble
+        return [('C' if len(r)==6 else 'L' if i else 'M',tuple(r)) for i,r in enumerate(assemble(path[1:]))]
     tokens = path.split()
     if tokens[0] != "M" or tokens[-1] != "Z":
         raise ValueError("A contour must start with M and end with Z")
@@ -315,13 +328,67 @@ def mark_kerning(font, master):
     add_lookup(font, "GPOS", "kern", lookup)
 
 
+def protect_entries(font):
+    """Give projecting combining marks room under an overhang.
+
+    The regular pair still applies. Allow for intervening combining
+    marks and return room on the first advance. The intervening
+    letter and its mark move together. The original master contexts continue
+    to run and the lookahead consumes neither glyph.
+    """
+    from fontTools.otlLib.builder import buildLookup, buildSinglePos
+    from fit import mark_relief
+
+    face = font["name"].getDebugName(6)
+    rows = list(mark_relief(face))
+    if not rows:
+        return
+    # Chained subtables stop at the first match. A longer stack may
+    # precede a shorter prefix, never the reverse. Check actual coverages.
+    covered = []
+    for left, following, amount in rows:
+        path = [set(level) for level in (left, *following)]
+        if not all(path) or not isinstance(amount, int) or amount <= 0:
+            raise ValueError(("Invalid accent kerning", face, path))
+        for prior in covered:
+            if len(prior) <= len(path) and all(a & b for a, b in zip(prior, path)):
+                raise ValueError(("Shadowed accent kerning", face, prior, path))
+        covered.append(path)
+    ids = font.getReverseGlyphMap()
+    gpos = font["GPOS"].table.LookupList.Lookup
+    subtables = []
+    refs = {}
+    for left, following, amount in rows:
+        key = tuple(left), amount
+        if key not in refs:
+            refs[key] = len(gpos)
+            changes = {g: buildValue({"XAdvance": amount}) for g in left}
+            gpos.append(buildLookup(buildSinglePos(changes, ids)))
+        table = ot.ChainContextPos()
+        table.Format = 3
+        table.BacktrackCoverage, table.BacktrackGlyphCount = [], 0
+        table.InputCoverage, table.InputGlyphCount = [buildCoverage(left, ids)], 1
+        table.LookAheadCoverage = [buildCoverage(group, ids) for group in following]
+        table.LookAheadGlyphCount = len(following)
+        link = ot.PosLookupRecord()
+        link.SequenceIndex = 0
+        link.LookupListIndex = refs[key]
+        table.PosLookupRecord, table.PosCount = [link], 1
+        subtables.append(table)
+    add_lookup(font, "GPOS", "kern", buildLookup(subtables, table="GPOS"))
+
+
 def text_symbols(font, master):
     """Fit mathematical letters to the existing mark system and vice versa."""
     from fontTools.otlLib.builder import buildAnchor, buildLookup, buildMarkBasePosSubtable
 
     ids = font.getReverseGlyphMap()
     extra_bases = read(master, "math-bases")
+    from upright_s import symbol_anchors
+    symbol_anchors(font, extra_bases)
     extra_marks = read(master, "math-marks")
+    from combining_letters import position
+    extra_marks.update(position(font))
     classes = font["GDEF"].table.GlyphClassDef.classDefs
     classes.update(dict.fromkeys(extra_bases, 1))
     classes.update(dict.fromkeys(extra_marks, 3))
@@ -373,18 +440,94 @@ def text_symbols(font, master):
             marks[name] = (rec.Class, rec.MarkAnchor)
     new = {n: {i: buildAnchor(row[2*i], row[2*i+1]) for i in range(3)}
            for n, row in extra_bases.items()}
+    # A mark on a base without an anchor can land at the advance and cut
+    # through the ink. Extend the raised-letter rule to the remaining base
+    # glyphs, including figures after GSUB. Keep the original anchors above
+    # and below the text and mathematical alphabets. Spaces have no ink.
+    from math import floor, radians, tan
+    lean = tan(radians(-font["post"].italicAngle))
+    from unicodedata import category
+    operators = {g for cp, g in font.getBestCmap().items() if category(chr(cp)) == "Sm"}
+    for name, cls in classes.items():
+        if cls != 1 or name in old_bases or name in new:
+            continue
+        pen = BoundsPen(None)
+        glyphs[name].draw(pen)
+        if pen.bounds is None:
+            continue
+        x0, y0, x1, y1 = pen.bounds
+        # Project the centre of the ink box along the stem. Use the same
+        # clearances as the adjoining math bases. Overlays are separate.
+        new[name] = {}
+        for key, y in ((0, ceil(y1) + 53), (1, floor(y0) - 56)):
+            center = round((x0 + x1) / 2 + lean * (y - (y0 + y1) / 2))
+            new[name][key] = buildAnchor(center, y)
+        # A through stroke, such as U+0338 on an equals sign, needs
+        # the middle of the ink rather than the glyph advance.
+        if name.partition(".")[0] in operators:
+            new[name][2] = buildAnchor(round((x0 + x1) / 2), round((y0 + y1) / 2))
+    from encoded_superiors import anchors
+    anchors(font, new)
     subtables.append(buildMarkBasePosSubtable(marks, right_anchors(new), ids))
+    from mark_positions import reduced_anchors
+    attached, reduced = reduced_anchors(font, original)
+    subtables.append(buildMarkBasePosSubtable(attached, reduced, ids))
+    from upright_s import neck_seats
+    subtables.insert(0,neck_seats(font))
+    first_new = len(gpos.LookupList.Lookup)
     add_lookup(font, "GPOS", "mark", buildLookup(subtables))
-    # All base attachments precede mark-to-mark positioning. Otherwise the
+
+    # A ligature can be formed by GSUB or entered directly as one codepoint.
+    # Give each component its letter's own anchor along the italic slope.
+    # Keep the complete accent above or below the ligature's ink, including
+    # the arm of a preceding f. Use the measured right edge for wraparound
+    # marks. The two overlay marks have separate placement rules.
+    from fontTools.otlLib.builder import buildMarkLigPosSubtable
+
+    components = {
+        entry.LigGlyph: [first, *entry.Component]
+        for lookup in font["GSUB"].table.LookupList.Lookup
+        for st in lookup.SubTable
+        for first, entries in getattr(getattr(st, "ExtSubTable", st), "ligatures", {}).items()
+        for entry in entries
+    }
+    ligatures = {}
+    for name, cls in classes.items():
+        if cls != 2:
+            continue
+        letters = components[name]
+        pen = BoundsPen(None)
+        glyphs[name].draw(pen)
+        x0, y0, x1, y1 = pen.bounds
+        top, bottom = ceil(y1) + 53, floor(y0) - 56
+        widths = [font["hmtx"][c][0] for c in letters]
+        overlap = (sum(widths) - font["hmtx"][name][0]) / (len(letters) - 1)
+        parts = []
+        for j, c in enumerate(letters):
+            dx = sum(widths[:j]) - j * overlap
+            anchors = {}
+            for idx, y in enumerate((top, bottom)):
+                a = old_bases[c][idx]
+                x = round(dx + a.XCoordinate + lean * (y - a.YCoordinate))
+                anchors[idx] = buildAnchor(x, y)
+            edge = ceil(x1) if j + 1 == len(letters) else round(dx + widths[j])
+            anchors[3] = buildAnchor(edge - min(42, round(widths[j] / 5)), top)
+            anchors[4] = buildAnchor(ceil(x1) + 50, top)
+            parts.append(anchors)
+        ligatures[name] = parts
+    accents = {n: v for n, v in marks.items() if v[0] != 2}
+    ligature_marks = buildMarkLigPosSubtable(accents, ligatures, ids)
+    add_lookup(font, "GPOS", "mark", buildLookup([ligature_marks]))
+
+    # Both attachments precede mark-to-mark positioning. Otherwise the
     # second base lookup overwrites a stacked acute in Greek iota or upsilon.
     lookups = gpos.LookupList.Lookup
-    last = len(lookups) - 1
     stacking = {idx for rec in gpos.FeatureList.FeatureRecord
                 if rec.FeatureTag == "mkmk" for idx in rec.Feature.LookupListIndex}
     if stacking:
         start = min(stacking)
-        order = list(range(last))
-        order.insert(start, last)
+        order = list(range(first_new))
+        order[start:start] = range(first_new, len(lookups))
         remap = {index: pos for pos, index in enumerate(order)}
         gpos.LookupList.Lookup = [lookups[index] for index in order]
         for feature in gpos.FeatureList.FeatureRecord:
@@ -412,6 +555,8 @@ def layout(font, master):
         raise ValueError("Unreferenced kerning subtable")
 
     if (master / "math-bases.json").is_file():
+        from upright_s import place_anchors
+        place_anchors(font)
         text_symbols(font, master)
 
     if (master / "punctuation.json").is_file():
@@ -419,6 +564,7 @@ def layout(font, master):
 
     if (master / "mark-kerning.json").is_file():
         mark_kerning(font, master)
+        protect_entries(font)
 
     # The optical corrections are additive. Group identical rows and columns
     # so accented letters share a single value in the compiled font.
@@ -427,6 +573,8 @@ def layout(font, master):
 
         glyph_ids = font.getReverseGlyphMap()
         adjustments = read(master, "spacing")
+        from fit import install
+        install(font, adjustments)
         grouped = {}
         for left, values in adjustments.items():
             row = tuple(sorted((n, x) for n, x in values.items() if x))
@@ -507,7 +655,7 @@ def add_lookup(font, name, feature, lookup):
             rec.Feature.LookupCount = len(rec.Feature.LookupListIndex)
 
 
-def compile_face(master: Path, target: Path, *, math=False):
+def compile_face(master: Path, target: Path, *, math=False, version=None):
     cfg = read(master, "settings")
     glyphs = read(master, "glyphs")
     paths = {
@@ -515,6 +663,21 @@ def compile_face(master: Path, target: Path, *, math=False):
         for k, v in read(master, "contours" if math else "outlines").items()
     }
     hints = read(master, "hints")
+    from components import apply
+    apply(cfg["names"]["6"], glyphs, paths, hints)
+    from design import apply as refine
+    refine(cfg["names"]["6"], glyphs, paths)
+    from crossings import apply as compose
+    compose(cfg["names"]["6"], glyphs, paths, hints)
+    from family import apply as apply_family
+    apply_family(cfg["names"]["6"],glyphs,paths,hints)
+    from horns import remap
+    remap(glyphs,paths,hints,{int(k,16):v for k,v in read(master,"unicode" if math else "cmap").items()},cfg["names"]["6"])
+    if math:
+        import math_arrows
+        construction = read(master, "construction")
+        master_names = set(glyphs)
+        arrow_parts = math_arrows.apply(glyphs, paths, hints, construction) - master_names
     fb = FontBuilder(cfg["head"]["unitsPerEm"], isTTF=False)
     font = fb.font
     font.recalcTimestamp = False
@@ -552,14 +715,28 @@ def compile_face(master: Path, target: Path, *, math=False):
     fb.setupMaxp()
     layout(font, master)
     if math:
+        import math_accents
+        from combining_letters import position
+        position(font)
+        from weight_axes import metadata
+        accents, corners = read(master, "accents"), read(master, "corners")
+        metadata(accents, corners)
+        from upright_s import math_anchors
+        math_anchors(names[6], accents, corners)
+        math_accents.attach(font, math_accents.extents(glyphs, paths), accents, arrow_parts)
+    from clearance import attach
+    attach(font, names[6])
+    if math:
         buildMathTable(
             font,
             constants=read(master, "constants"),
             italicsCorrections=read(master, "italic"),
-            topAccentAttachments=read(master, "accents"),
-            mathKerns=read(master, "corners"),
-            **read(master, "construction"),
+            topAccentAttachments=accents,
+            mathKerns=corners,
+            **construction,
         )
+    # Version fields belong to the build, not to individual optical masters.
+    stamp(font, REFERENCE if version is None else version)
     target.parent.mkdir(parents=True, exist_ok=True)
     font.save(target)
     print(f"{target.name}: {len(glyphs)} glyphs")

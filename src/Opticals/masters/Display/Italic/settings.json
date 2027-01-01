@@ -1,0 +1,54 @@
+{
+  "names": {
+    "1": "Intreccio Display",
+    "4": "Intreccio Display Italic",
+    "6": "IntreccioDisplay-Italic"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 544,
+    "sxHeight": 412,
+    "sCapHeight": 675,
+    "usLowerOpticalPointSize": 20,
+    "usUpperOpticalPointSize": 3276.75
+  },
+  "cff": {
+    "FullName": "Intreccio Display Italic",
+    "FamilyName": "Intreccio Display"
+  },
+  "private": {
+    "BlueValues": [
+      -20,
+      0,
+      412,
+      431,
+      446,
+      466,
+      668,
+      688,
+      782,
+      801
+    ],
+    "OtherBlues": [
+      -295,
+      -279
+    ],
+    "BlueScale": 0.042,
+    "BlueShift": 7,
+    "StdHW": 30,
+    "StdVW": 68,
+    "StemSnapH": [
+      24,
+      30,
+      39
+    ],
+    "StemSnapV": [
+      68,
+      75,
+      89
+    ],
+    "defaultWidthX": 411,
+    "nominalWidthX": 427,
+    "BlueFuzz": 1
+  }
+}

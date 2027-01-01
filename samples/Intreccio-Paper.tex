@@ -1,14 +1,12 @@
 % Run lualatex Intreccio-Paper.tex in the extracted samples/tex/ directory.
 \documentclass[11pt]{article}
 \usepackage{amsmath,amsthm}
-% Use the bundled package and fonts when running from the ZIP.
-\makeatletter
-\IfFileExists{../../otf/intreccio.sty}{%
-  \def\input@path{{../../otf/}}%
-  \def\IntreccioFontPath{../../otf/}%
-}{}
-\makeatother
+% With installed fonts, omit the path. To keep a uniform cut, use [body].
+\def\IntreccioFontPath{../build/otf/}
 \usepackage{intreccio}
+\usepackage[hidelinks,unicode,setpagesize=false]{hyperref}
+\hypersetup{pdftitle={The best constant approximation},pdfsubject={Intreccio \IntreccioVersion}}
+\tracinglostchars=3
 
 \newtheorem{theorem}{Theorem}
 \title{The best constant approximation}
@@ -44,4 +42,7 @@ with equality precisely when $c=\mu$.
 
 For example, the best constant approximation to $f(x)=x^2$ is
 $1/3$, and the minimum squared error is $1/5-1/9=4/45$.
+\par\bigskip\hrule\smallskip
+{\fontsize{8}{10}\selectfont\noindent\textsc{Remark.} The same argument works with a positive
+weight $w$ of integral one. Replace $dx$ throughout by $w(x)\,dx$.\par}
 \end{document}

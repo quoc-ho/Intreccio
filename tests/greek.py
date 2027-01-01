@@ -29,7 +29,7 @@ def outline(gs, name):
     return pen.value
 
 
-def slant(gs, name, expected):
+def slant(gs, name, expected, min_height=200):
     """Estimate the body slant on long, straight stem edges."""
     angles = []
     first = last = None
@@ -40,7 +40,7 @@ def slant(gs, name, expected):
         point = first if cmd == "closePath" else points[-1]
         if cmd in ("lineTo", "closePath"):
             dx, dy = point[0] - last[0], point[1] - last[1]
-            if abs(dy) > 200:
+            if abs(dy) > min_height:
                 angle = degrees(atan(dx / dy))
                 if abs(angle - expected) < 5:
                     angles.append(angle)
@@ -59,23 +59,27 @@ def run(font, text, kern=True):
                  for i, p in zip(b.glyph_infos, b.glyph_positions))
 
 
-def check(root):
+def check(root, *, build=None, cut=""):
+    build = build or root / "build"
     order = json.loads((root / "src/MathText.json").read_text(encoding="utf8"))["greek"]
-    with TTFont(root / "build/otf/IntreccioMath-Regular.otf") as math:
+    with TTFont(build / "otf" / f"IntreccioMath{cut}-Regular.otf") as math:
         mc, mg = math.getBestCmap(), math.getGlyphSet()
         assert mc[ord("Ϋ")] != mc[ord("Ÿ")]
+        # The long vertical of regular beta is 202 units in Body and 194
+        # in Display. Scale the edge selector, keeping angle limits fixed.
+        threshold = 200 * math["OS/2"].sxHeight / 430 if cut else 200
         for style, start in STYLES.items():
             target = 10 if "Italic" in style else 0
             for suffix in ("", ".s", ".ss"):
                 angles = []
                 for ch in "ΓΠΦΨβηιμρϕψ":
                     name = mc[start + order.index(ch) if start else ord(ch)]
-                    angles.append(slant(mg, name + suffix, target))
+                    angles.append(slant(mg, name + suffix, target, 200 if suffix else threshold))
                 assert abs(median(angles) - target) < 0.3, (style, suffix, angles)
                 assert all(abs(a - target) < 1.5 for a in angles), (style, suffix)
             records = []
             for folder, suffix in (("otf", "otf"), ("web", "woff2")):
-                path = root / "build" / folder / f"Intreccio-{style}.{suffix}"
+                path = build / folder / f"Intreccio{cut}-{style}.{suffix}"
                 with TTFont(path) as face:
                     tc, gs = face.getBestCmap(), face.getGlyphSet()
                     assert tc[ord("Ϋ")] != tc[ord("Ÿ")]

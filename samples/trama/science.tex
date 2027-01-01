@@ -1,0 +1,96 @@
+\chaptermarkpdf{Popular science | The missing notes}
+\beginpage{popular science}{The missing notes}
+\locktitle{39}{The \textit{missing} notes}
+\vspace{11pt}
+{\sz{16.7}{19.6}\color{wine}\raggedright A guitar string can vibrate in hundreds of ways at once. Where you pluck it determines which of them you hear.\par}
+\vspace{17pt}
+{\sz{12}{16.3}\parindent=1.15em
+\noindent\textsc{Try this with a guitar.} Pluck an open string just above the twelfth fret, halfway between its two ends. Let the sound die away. Now pluck the same string close to the bridge. The first sound is round and rather hollow. The second has a bright, almost metallic edge. You can hear the change from across the room.\par
+Nothing about the length, the tension or the weight of the string has changed. Both times you hear the same pitch. So what has your finger done?\par
+It helps to imagine the string in slow motion. The simplest way for it to vibrate is to bow out in a single arc. Its ends stay fixed. The middle swings furthest, first towards you, then away. One complete swing takes the string back to its starting position.\par
+There is another way. The two halves can swing in opposite directions, leaving the very centre still. Each half is only half as long, so the whole pattern repeats twice as fast. In a third pattern, three sections take turns bowing out on alternate sides of the line.\par
+There is a simple way to see why the rhythm quickens. A disturbance travels along the string at a speed set by its tension and its mass per unit length. On a section half as long it can make the round trip in half the time. Divide the length by three and the frequency triples.\par}
+\vfill
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \path[use as bounding box] (0,0) rectangle (139,39);
+  \foreach \m/\y/\name in {1/33/Fundamental,2/20/Second harmonic,3/7/Third harmonic}{
+    \node[anchor=west,inner sep=0pt,text=plum,font=\sz{10.6}{12}] at (0,\y) {\name};
+    \draw[rulec,line width=.45pt] (37,\y)--(139,\y);
+    \foreach \j in {-1,-.75,-.5,-.25,.25,.5,.75,1}{
+      \draw[wine,opacity={.19+.75*abs(\j)},line width=.52pt] plot[domain=0:1,samples=81] ({37+102*\x},{\y+5.1*\j*sin(180*\m*\x)});
+    }
+    \foreach \q in {0,...,\m} \fill[plum] ({37+102*\q/\m},\y) circle (.52mm);
+  }
+\end{tikzpicture}\par
+\vspace{6pt}
+{\sz{8.2}{10.7}\color{muted}\textbf{Three ways to move.}\enspace Each set of curves shows one mode at several moments in its cycle. The dots mark nodes, points that remain still throughout that motion.\par}
+\finishpage
+
+\beginpage{popular science}{The missing notes}
+\headline{What a finger can silence}
+{\sz{12}{16.2}\parindent=1.12em
+\noindent The remarkable thing about a string is that it can make all three motions at once, along with many more. Each contributes a different frequency to the sound. If the slowest motion repeats 110 times a second, the others repeat 220, 330, 440 times a second and so on. We call these frequencies \emph{harmonics}.\par
+Just before you let go, your finger holds the string in a shallow triangle. Imagine trying to build that shape by stacking smooth waves of different heights. The sharp corner at your fingertip is the tricky part. It takes a great many little ripples to make a convincing corner.\par
+Pluck the string at its centre and the triangle is symmetrical. Now look back at the second harmonic. Whatever it adds on one side, it takes away on the other. There is no place for it in the symmetrical shape. The same argument rules out every even harmonic.\par}
+\vspace{14pt}\hair\vspace{8pt}
+{\sz{11.75}{17}\tabnums
+\noindent\hbox to\linewidth{\smalltag{pluck position}\hfill\smalltag{frequency in hertz}}\par\vspace{5pt}
+\newcommand{\freqrow}[7]{\hbox to\linewidth{\makebox[43mm][l]{#1}\hfil
+\makebox[14mm][r]{#2}\hfil\makebox[14mm][r]{#3}\hfil\makebox[14mm][r]{#4}\hfil\makebox[14mm][r]{#5}\hfil\makebox[14mm][r]{#6}\hfil\makebox[14mm][r]{#7}}}
+\newcommand{\absent}{{\color{wine}—}}
+\freqrow{One half}{110}{\absent}{330}{\absent}{550}{\absent}
+\freqrow{One third}{110}{220}{\absent}{440}{550}{\absent}
+\freqrow{One quarter}{110}{220}{330}{\absent}{550}{660}
+}
+\vspace{6pt}\hair\vspace{6pt}
+{\color{muted}\sz{8.15}{10}\textbf{The first six harmonics.}\enspace A dash marks a frequency absent from an ideal string released from rest. The distances are measured from either end.\par}
+\vspace{14pt}
+{\sz{12}{16.2}\parindent=1.12em
+\noindent Move your finger to a third of the way along the string and a different family goes quiet. Every third harmonic has a node under your finger. You can’t set that mode moving by pulling on it there.\par
+Try the reverse experiment. Rest a finger very lightly at the midpoint and pluck near the bridge with your other hand. The touch damps the modes that need to move at the centre. The second harmonic can now ring out, an octave above the open string.\par
+Near the bridge, many of the higher harmonics gain strength relative to the fundamental. A real fingertip has width, and a wooden guitar body picks out some frequencies better than others. Even so, listen as you walk your finger back towards the middle. You can hear the sound grow round again.\par}
+\sourcefoot{https://musicweb.ucsd.edu/~trsmyth/dwg/Plucked_String.html}{Further reading\enspace ·\enspace Tamara Smyth, \textit{The Plucked String}, University of California San Diego.}
+\finishpage
+
+\chaptermarkpdf{Recipe | Cardamom shortbread}
+\beginpage{recipe}{Cardamom shortbread}
+\locktitle{36}{Cardamom \textit{shortbread}}
+\vspace{13pt}
+{\sz{14.8}{18.8}\itshape\color{wine}\raggedright Crush the seeds just before you make the dough. The scent that escapes the mortar is the one you want to catch in the butter.\par}
+\vspace{18pt}\hair\vspace{8pt}
+{\sz{11.6}{13.3}\tabnums\hbox to\linewidth{\smalltag{makes}\enspace 20 biscuits\hfil\smalltag{prep}\enspace 15 min\hfil\smalltag{chill}\enspace 20 min\hfil\smalltag{bake}\enspace 35–40 min}}
+\vspace{8pt}\hair\vspace{20pt}
+\hbox to\linewidth{%
+\begin{minipage}[t]{43mm}
+\sz{11.1}{14.2}
+\raggedright
+{\sz{17.5}{19}\color{plum}Ingredients\par}
+\vspace{12pt}
+\textbf{200 g} unsalted butter, softened\par\vspace{8pt}
+\textbf{100 g} caster sugar, plus a little to finish\par\vspace{8pt}
+\textbf{1 tsp} freshly ground cardamom seeds\par\vspace{8pt}
+\textbf{½ tsp} fine sea salt\par\vspace{8pt}
+\textbf{250 g} plain flour\par\vspace{8pt}
+\textbf{50 g} rice flour\par
+\vspace{22pt}
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \foreach \i in {0,...,4} \foreach \j in {0,...,3}{
+  \begin{scope}[shift={({7.9*\i},{9.8*\j})}]
+    \draw[copper,fill=peach,line width=.38pt,rounded corners=.6pt](0,0) rectangle (7.12,9.04);
+    \foreach \x in {2.34,4.78} \foreach \y in {2.1,4.52,6.94} \fill[copper] (\x,\y) circle (.26);
+  \end{scope}
+ }
+\end{tikzpicture}\par\vspace{3pt}
+{\sz{8.15}{10}\color{muted}Cut the square into five strips, then divide each strip into four.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{88.5mm}
+\sz{11.75}{15.35}
+{\sz{17.5}{19}\color{plum}Method\par}\vspace{12pt}
+\newcommand{\step}[2]{\noindent\hangindent=16pt\hangafter=1\makebox[16pt][l]{\color{wine}\bfseries #1}#2\par\vspace{9pt}}
+\step{1}{\textbf{Line the tin.} Butter a 20 cm square tin. Lay a wide strip of baking paper across the base and up two sides, leaving enough overhang to lift out the shortbread.}
+\step{2}{\textbf{Flavour the butter.} Rub the sugar, cardamom and salt together with your fingertips. Beat the mixture into the butter with a wooden spoon until smooth. Stop before it turns fluffy.}
+\step{3}{\textbf{Make the dough.} Stir the two flours together. Fold them into the butter until the crumbs hold when pressed. Tip them into the tin and level the surface with the back of a spoon.}
+\step{4}{\textbf{Chill and score.} Chill for 20 minutes while the oven heats to 160\,°C, or 140\,°C fan. Score the cold dough into 20 biscuits. Prick each one with a fork.}
+\step{5}{\textbf{Bake.} Give the shortbread 35–40 minutes, until the edges are pale gold. Sprinkle with sugar and cut through the score marks while still warm. Cool in the tin before lifting out.}
+\end{minipage}}
+\finishpage

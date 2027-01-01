@@ -1,0 +1,56 @@
+{
+  "names": {
+    "1": "Intreccio Subhead",
+    "4": "Intreccio Subhead Regular",
+    "6": "IntreccioSubhead-Regular"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 572,
+    "sxHeight": 422,
+    "sCapHeight": 673,
+    "usLowerOpticalPointSize": 13,
+    "usUpperOpticalPointSize": 20
+  },
+  "cff": {
+    "FullName": "Intreccio Subhead Regular",
+    "FamilyName": "Intreccio Subhead"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      422,
+      444,
+      452,
+      470,
+      673,
+      695,
+      754,
+      770
+    ],
+    "OtherBlues": [
+      -292,
+      -273
+    ],
+    "BlueScale": 0.042,
+    "BlueShift": 7,
+    "StdHW": 29,
+    "StdVW": 78,
+    "StemSnapH": [
+      25,
+      29,
+      39,
+      50
+    ],
+    "StemSnapV": [
+      74,
+      78,
+      87,
+      96
+    ],
+    "defaultWidthX": 505,
+    "nominalWidthX": 458,
+    "BlueFuzz": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "names": {
+    "1": "Intreccio Display",
+    "4": "Intreccio Display Regular",
+    "6": "IntreccioDisplay-Regular"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 556,
+    "sxHeight": 412,
+    "sCapHeight": 675,
+    "usLowerOpticalPointSize": 20,
+    "usUpperOpticalPointSize": 3276.75
+  },
+  "cff": {
+    "FullName": "Intreccio Display Regular",
+    "FamilyName": "Intreccio Display"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      412,
+      434,
+      445,
+      463,
+      675,
+      697,
+      764,
+      780
+    ],
+    "OtherBlues": [
+      -300,
+      -281
+    ],
+    "BlueScale": 0.042,
+    "BlueShift": 7,
+    "StdHW": 25,
+    "StdVW": 75,
+    "StemSnapH": [
+      21,
+      25,
+      35,
+      46
+    ],
+    "StemSnapV": [
+      72,
+      75,
+      84,
+      93
+    ],
+    "defaultWidthX": 505,
+    "nominalWidthX": 458,
+    "BlueFuzz": 1
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "names": {
+    "1": "Intreccio Caption",
+    "4": "Intreccio Caption Italic",
+    "6": "IntreccioCaption-Italic"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 607,
+    "sxHeight": 453,
+    "usLowerOpticalPointSize": 0,
+    "usUpperOpticalPointSize": 8.5
+  },
+  "cff": {
+    "FullName": "Intreccio Caption Italic",
+    "FamilyName": "Intreccio Caption"
+  },
+  "private": {
+    "BlueValues": [
+      -20,
+      0,
+      453,
+      472,
+      476,
+      493,
+      665,
+      685,
+      761,
+      780
+    ],
+    "OtherBlues": [
+      -276,
+      -260
+    ],
+    "BlueScale": 0.032,
+    "BlueShift": 5,
+    "StdHW": 45,
+    "StdVW": 79,
+    "StemSnapH": [
+      39,
+      45,
+      54
+    ],
+    "StemSnapV": [
+      79,
+      86,
+      102
+    ],
+    "defaultWidthX": 411,
+    "nominalWidthX": 427,
+    "BlueFuzz": 1
+  }
+}

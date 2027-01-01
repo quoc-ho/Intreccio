@@ -1,0 +1,72 @@
+\heading{7}{Labelled arrows and vectors}
+Put \verb|\usepackage{mathtools}| before \verb|\usepackage{intreccio}|.
+The optional label goes below the arrow and the required label goes above.
+The longer one sets the width.\par\smallskip
+{\renewcommand{\arraystretch}{1.62}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{}}
+\caps{input in math mode} & \caps{result}\\[-3pt]
+\verb|X\xrightarrow[g]{f}Y| & $X\xrightarrow[g]{f}Y$\\
+\verb|ur\xRightarrow{\eta_g ur}sgur| & $ur\xRightarrow{\eta_g ur}sgur$\\
+\verb|x\xmapsto{\varphi}\varphi(x)| & $x\xmapsto{\varphi}\varphi(x)$\\
+\verb|A\xhookrightarrow{\iota}B| & $A\xhookrightarrow{\iota}B$\\
+\verb|K\xrightleftharpoons[g]{f}L| & $K\xrightleftharpoons[g]{f}L$\\
+\end{tabular*}\par}
+\subhead{How a double arrow stretches}
+\verb|\xRightarrow{\ \eta_g ur\ }|
+\pair{standard fill}{plain}{8}
+The standard fill overlaps equals signs. With the package, LuaTeX selects
+a one-piece double arrow from the font. The shaft and head then copy as
+one symbol. All four cuts offer one-piece variants through \ArrowLimit\,em
+and extensible parts for longer arrows.
+\subhead{Arrows above and below a formula}
+\verb|\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}|
+\par\medskip
+\centerline{\large$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}
+\qquad \overleftrightarrow{PQRS}\qquad \underleftarrow{X_1X_2X_3}$}
+\par\medskip
+The font supplies these accents even without the package. LuaTeX
+selects their width from the expression.
+\note{\textbf{Using unicode-math directly}\quad In LuaLaTeX, request a stretching map from math family 0.\par\smallskip
+\texttt{\string\mathrel\{\string\Uoverdelimiter\ 0 "21A6 \{\string\;\string\varphi\string\;\}\}}
+\quad $\mathrel{\Uoverdelimiter 0 "21A6 {\;\varphi\;}}$\par\smallskip
+The legacy \texttt{\string\xmapsto} fill can show a 7 in place of the bar.
+Defining \texttt{\string\IntreccioSkipArrows} before loading the package restores the legacy fills.}
+\newpage
+\heading{8}{Operators, fences and primes}
+The same letter can need different spacing inside a function name, next
+to a bracket or beneath a prime. These comparisons use Body at 10\,pt.
+The left column loads \texttt{unicode-math} and \texttt{mathtools} alone.
+
+\subhead{Where a function meets a fence}
+\verb|\exp(t)\;\inf[t]|
+\pair{standard spacing}{plain}{6}
+Look at the right edge of $p$ and the projecting tip of the upright $f$.
+The package uses pair kerning within a named operator. It also checks
+which opening sign comes next. The flat top of a bracket faces the tip
+of the $f$ more directly than a small round parenthesis does.
+\par\medskip
+\centerline{\large$\displaystyle
+  \exp\bigl(-t(1-\lambda)\bigr)\qquad
+  \exp\left(\frac{1}{t}\right)\qquad
+  \inf_{t\in I} f(t)\qquad [\mathbf Q]$}
+\par\medskip
+Write the fence at the size the expression needs. An explicit spacing
+command such as \verb|\!| interrupts the automatic fit at that boundary.
+The switch below disables the automatic fit for operators and fences.
+
+\subhead{A prime above a short or tall letter}
+\verb|f' \quad \gamma' \quad \gamma_i'|
+\pair{standard spacing}{plain}{7}
+Follow the height of the prime over the ascending $f$ and the shorter
+$\gamma$. When a prime occupies the superscript on its own, the package
+fits it to the height and slope of the base. With a lower index present,
+it keeps room between the two scripts.
+\par\medskip
+\verb|\IntreccioSkipSubscriptSpacing| leaves this prime adjustment active.
+To inspect the initial positions of both scripts, use
+\verb|\IntreccioSkipAccentSpacing|.
+
+\note{\textbf{Testing a single adjustment}\quad Compile once with the defaults. Then add the following line before loading the package and compile again.\par\smallskip
+\texttt{\string\def\string\IntreccioSkipOperatorSpacing\{\}}\par\smallskip
+Compare the gap in \texttt{\string\exp(t)}. The prime positions should stay the same.}
+\newpage

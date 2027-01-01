@@ -1368,6 +1368,7 @@
           <Substitution in="gbreve" out="gbreve.sc"/>
           <Substitution in="gcircumflex" out="gcircumflex.sc"/>
           <Substitution in="gdotaccent" out="gdotaccent.sc"/>
+          <Substitution in="germandbls" out="germandbls.sc"/>
           <Substitution in="germandbls.ss02" out="germandbls.sc.ss02"/>
           <Substitution in="hcircumflex" out="hcircumflex.sc"/>
           <Substitution in="iacute" out="iacute.sc"/>

@@ -1816,7 +1816,7 @@
           <Substitution in="uni0230" out="uni0231.sc"/>
           <Substitution in="uni0232" out="uni0233.sc"/>
           <Substitution in="uni1E9E" out="uni1E9E.c2sc"/>
-          <Substitution in="uni1E9E.ss02" out="uni1E9E.c2sc"/>
+          <Substitution in="uni1E9E.ss02" out="germandbls.sc.ss02"/>
           <Substitution in="uni1EA0" out="uni1EA1.sc"/>
           <Substitution in="uni1EA2" out="uni1EA3.sc"/>
           <Substitution in="uni1EA4" out="uni1EA5.sc"/>

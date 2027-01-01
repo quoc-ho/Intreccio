@@ -1,0 +1,56 @@
+{
+  "names": {
+    "1": "Intreccio Display",
+    "4": "Intreccio Display Bold",
+    "6": "IntreccioDisplay-Bold"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 561,
+    "sxHeight": 412,
+    "sCapHeight": 675,
+    "usLowerOpticalPointSize": 20,
+    "usUpperOpticalPointSize": 3276.75
+  },
+  "cff": {
+    "FullName": "Intreccio Display Bold",
+    "FamilyName": "Intreccio Display"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      415,
+      441,
+      452,
+      473,
+      677,
+      699,
+      764,
+      782
+    ],
+    "OtherBlues": [
+      -300,
+      -281
+    ],
+    "BlueScale": 0.036,
+    "BlueShift": 7,
+    "StdHW": 33,
+    "StdVW": 113,
+    "StemSnapH": [
+      33,
+      40,
+      50,
+      63
+    ],
+    "StemSnapV": [
+      106,
+      113,
+      124,
+      133
+    ],
+    "defaultWidthX": 551,
+    "nominalWidthX": 439,
+    "BlueFuzz": 1
+  }
+}

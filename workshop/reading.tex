@@ -1,0 +1,97 @@
+% Compile twice in a copy of build/otf, beside intreccio.sty.
+\documentclass[10pt]{amsart}
+\usepackage{intreccio}
+\tracinglostchars=3
+\newtheorem{lemma}{Lemma}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\K}{\mathbb K}
+\title{A trace formula for exterior powers}
+\author{Intreccio}
+\begin{document}
+\begin{abstract}
+For an endomorphism of a finite dimensional vector space, the traces
+of its exterior powers can be recovered from the traces of its iterates.
+We give the first two terms and a convenient recursion.
+\end{abstract}
+\maketitle
+\typeout{TEXTFACE/\fontname\font}
+\section{Traces and coefficients}
+Let $V$ be an $n$-dimensional vector space over a field $\K$ of characteristic
+zero. Write $A\colon V\to V$ for a linear transformation and let
+$p_k=\operatorname{tr}(A^k)$. We work in $\K[\![t]\!]$, using formal
+power series throughout. Consider the polynomial
+\begin{equation}\typeout{MATHFACE/\fontname\textfont0}
+ D(t)=\det(I+tA)=\sum_{j=0}^n e_j t^j,
+ \qquad e_j=\operatorname{tr}\bigl(\Lambda^j A\bigr).
+\end{equation}
+Indeed, after extending scalars we can use an upper triangular matrix.
+The diagonal entries on the $j$th exterior power are the products of
+$j$ distinct indexed diagonal entries of that matrix.
+\begin{lemma}
+For every $1\leq j\leq n$, the following recursion holds with $e_0=1$.
+\begin{equation}
+ j e_j=\sum_{k=1}^{j}(-1)^{k-1}p_k e_{j-k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\lambda_1,\ldots,\lambda_n$ for the roots of the characteristic
+polynomial with multiplicity. In the splitting field, taking the logarithm
+of $\prod_{i=1}^n(1+t\lambda_i)$ and expanding term by term gives
+\begin{equation}
+ D(t)=\exp\biggl(\sum_{k=1}^{\infty}(-1)^{k-1}\frac{p_k}{k}t^k\biggr).
+\end{equation}
+Now $tD'(t)=D(t)\sum_{k\geq 1}(-1)^{k-1}p_k t^k$. Compare the
+coefficients of $t^j$ on both sides.
+\end{proof}
+\section{Two examples}
+In degree two the coefficient is $(p_1^2-p_2)/2$. For the diagonal
+matrix with entries $a,b$ this is $ab$, as one sees directly from
+\[
+ \det\left(\begin{array}{cc}
+ 1+ta&0\\0&1+tb
+ \end{array}\right)
+ =\left(1+ta\right)\left(1+tb\right).
+\]
+For $A=I$, the coefficients are the dimensions of the exterior powers,
+so that $e_j=\binom nj$. The signed sum is then independent of the
+chosen basis.
+\clearpage
+\pagestyle{empty}
+\noindent\textsc{Intreccio}\hfill Optical sizes\par\medskip
+\newcommand{\run}[2]{\par\begingroup\fontsize{#1}{#2}\selectfont
+\typeout{PROOF/#1/\fontname\font}%
+\noindent #1\enspace Weave\enspace\textit{Why}\enspace\textbf{Việt}\enspace\textbf{\textit{Quý}}\par\endgroup}
+\run{7.5}{11}\run{8.49}{11}\run{8.5}{11}\run{10}{13}
+\run{12.99}{16}\run{13}{16}\run{16}{19}\run{19.99}{24}\run{20}{24}\run{28}{34}
+\bigskip
+\noindent Ở Huế, những hàng chữ trên giấy vẫn còn ướt.
+\textit{Đường Nguyễn Huệ.}\\
+\textbf{Ước mơ} \quad \textbf{\textit{Hưởng ứng}} \quad
+\textsc{người thợ in} \quad Ήλιος, άνοιξη, φως.\par
+\smallskip
+\noindent Wave, ivy, way, wry. \textit{A few flowers, half a loaf.}
+\textbf{Open work.} \textbf{\textit{At the arch.}}\\
+\addfontfeatures{VerticalPosition=Superior}%
+B C E J K M N O P R S T U V W X Y Z \quad b h m n ñ p r u v w x y z\par
+\normalfont
+\medskip
+\noindent\textsc{Scripts and accents}\par
+\[
+ \exp(t)\quad \exp\bigl(-t(1-\lambda_k)\bigr)\quad
+ \inf_{i=1}^n[t_i]\quad \liminf_{j\to\infty} x_j
+\]
+\[
+ f'(x_{i_j}^{n^2})\quad \gamma''_{\alpha_1}\quad
+ \hat x\quad \check y\quad \widetilde{PQ}\quad
+ \widehat{f\circ g}\quad \sqrt[3]{1+\sqrt{1+x^2}}
+\]
+\[
+ \symbfscr{HMNkm}\quad \symbb{AQZ}\quad
+ \symfrak{agh}\quad \symbfit{UWQ}\quad
+ \left\{\begin{aligned}
+ a&=\sum_{i=1}^n x_i\\
+ b&=\prod_{i=1}^n x_i
+ \end{aligned}\right.
+ \quad\int_{-1}^1 \frac{dt}{1+t^2}
+\]
+\end{document}

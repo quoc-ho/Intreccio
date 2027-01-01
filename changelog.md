@@ -1,5 +1,39 @@
 # Intreccio and Intreccio Math
 
+## 2.0 · 1 January 2027
+
+Intreccio now has four optical sizes for text and mathematics. Caption opens up small type, Body carries long passages, and Subhead and Display give headings finer detail. The release includes 16 text OTFs, four Math OTFs and 16 text WOFF2s.
+
+### Upgrading from 1.x
+
+- Install the new `intreccio.sty` together with all 20 OTFs for automatic optical selection. Text changes cut at 8.5, 13 and 20 TeX points. Mathematics uses the document’s base size to select a face and keeps that face for the document.
+- For a five-font installation, use `\usepackage[body]{intreccio}`. The Body families keep the names Intreccio and Intreccio Math. Review line and page breaks in existing documents, particularly where the optical size or kerning changes.
+- The web stylesheet defines four static families. The interactive specimen lets you compare them at the same size.
+
+### Text and spacing
+
+- Redrew upright *s* in Regular and Bold across all four sizes. A broader crown and lower turn bring *bus* and *bass* into balance. The same construction informs accented, raised, phonetic, ligated, enclosed and mathematical forms. Updated mark positions, script placement and CFF hints.
+- Lowered the turn of *t* in Subhead and Display and refined its rising stroke and cut. The change extends to related ligatures, accented letters, reduced forms and mathematical letters. Caption retains its original turn.
+- Refined the entry, stem and return of italic *i*, *j* and *t*, balanced italic *s* and adjusted the capitals and lining *1*. Carried the stem direction through accents, ligatures, small caps and mathematical alphabets. Lightened the bridge of *Th* in all 16 text faces.
+- Adjusted upright *Tr*, the endings of *city* and *twenty*, and related pairs. Opened selected italic quotation and capital *R* pairs and protected separately typed accents.
+- Unified proportional and tabular old-style figures. Refined *3*, *5* and *7* and their reduced, enclosed and mathematical forms. The bold lining *1* shares its drawing with its mathematical counterparts.
+- Fitted circled letters and their reverses to their frames. Reused the *O* and *U* constructions in Vietnamese letters with horns. Refined Eng, Greek letters, reduced capitals and serifs, barred letters, lower marks, abbreviations, swashes and punctuation. Aligned small-cap thorn hints in Bold Italic with its serifs and bowl.
+- Added combining *l* and *z*, duration signs for angles and a centred dot for measurements.
+
+### Mathematics
+
+- Moved horizontal arrow construction into all four Math fonts. Shafts align with minus and equals. One-piece MATH variants extend through 16 em, with assemblies for longer spans. The ten arrow accents keep their own ends. A short LuaLaTeX adapter positions AMS labels on native arrows.
+- Restored upright kerning in LuaLaTeX operator names and adjusted clearance around fences, including the opening parenthesis in `\exp(x)` and the closing bracket in `[\mathbf{Q}]`.
+- Repaired both turns of bold script *m* and its smaller forms. Refined script loops, alternate weights, raised and lowered operators, primes, fraction spacing and script attachments.
+- Matched the shoulders of parallel arrows, rebuilt horizontal brace connections and levelled the joins of wide hats and carons. Improved single-mark placement in plain Unicode text while retaining MATH placement for formula accents.
+
+### Specimens, sources and verification
+
+- Added the 18-page Trama specimen, A3 poster and a common glyph index. The Vietnamese memoir *Tên một màu xanh* follows *The blue thread* on page 5. The LuaLaTeX guide demonstrates arrows, operators, fences and primes using measurements from the built fonts.
+- Separated visual relationships from build dependencies in the construction catalogue. Added curved spans, landmarks, transforms, contour ancestry and propagation tests, including all 22 upright *s* profiles.
+- Added two offline review tools with comparison views and individual glyph proofs. The enlarged reader keeps zoom by family, shows metric guides and records comments at precise coordinates.
+- Unified the build across optical sizes. GitHub Actions uses the exact tag or full commit hash. Local builds accept `--version` and otherwise use UTC. The same label appears in the fonts, package and documentation. The 2.0 reference covers all 36 font files.
+
 ## 1.5.2 · 24 December 2026
 
 - Matched the straight stems of italic *i*, *l* and *u* at 10° in both weights. Smoothed the turns into the ascenders and the join at the top of *ffl*. Adjusted hinting for dotted and accented forms.

@@ -1,0 +1,6 @@
+-r ../tools/requirements.txt
+shapely==2.2.0
+freetype-py==2.5.1
+numpy==2.3.5
+scipy==1.17.0
+cairocffi==1.7.1

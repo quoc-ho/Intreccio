@@ -1,0 +1,61 @@
+{
+  "names": {
+    "1": "Intreccio Math Subhead",
+    "4": "Intreccio Math Subhead Regular",
+    "6": "IntreccioMathSubhead-Regular"
+  },
+  "os2": {
+    "version": 5,
+    "xAvgCharWidth": 764,
+    "sxHeight": 422,
+    "sCapHeight": 673,
+    "usLowerOpticalPointSize": 13,
+    "usUpperOpticalPointSize": 20
+  },
+  "cff": {
+    "FullName": "Intreccio Math Subhead Regular",
+    "FamilyName": "Intreccio Math Subhead"
+  },
+  "private": {
+    "BlueValues": [
+      -21,
+      0,
+      422,
+      443,
+      669,
+      691,
+      765,
+      787
+    ],
+    "OtherBlues": [
+      -286,
+      -271,
+      -214,
+      -194
+    ],
+    "BlueScale": 0.043478,
+    "BlueShift": 7,
+    "BlueFuzz": 1,
+    "StdHW": 44,
+    "StdVW": 78,
+    "StemSnapH": [
+      24,
+      30,
+      36,
+      44,
+      54
+    ],
+    "StemSnapV": [
+      43,
+      55,
+      70,
+      78,
+      88,
+      97,
+      114,
+      129
+    ],
+    "defaultWidthX": 678,
+    "nominalWidthX": 496
+  }
+}

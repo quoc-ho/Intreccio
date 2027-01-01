@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Intreccio · Drawing review</title>
+<style>/*CSS*/</style>
+<body>
+<!-- source-only -->
+<style>
+body{background:#fcf8ee;color:#103d3f;margin:0}
+body>:not(article){display:none!important}
+article{margin:12vh auto;padding:0 5vw;max-width:42rem;font:1.2rem/1.5 Georgia,serif}
+h1{border-top:2px solid;padding-top:.38em;font:normal clamp(2rem,6vw,3.6rem)/1.15 Georgia,serif}
+pre{background:#0b383a;color:#fff5dc;font-size:.89rem;padding:1.4rem;overflow:auto}
+a{color:#90402d}
+</style>
+<article>
+  <h1>Intreccio <i>drawing review</i></h1>
+  <p><a href="../work/Review.html">Open the generated reader</a> if you have already built the catalogue.</p>
+  <p>This file is the source template. To generate an offline reader for the current masters, run these commands from the repository root on Linux with Python 3.12 and g++.</p>
+  <pre>python -m pip install -r workshop/requirements.txt
+python build.py
+python tools/review.py</pre>
+  <p>For a comparison, add <code>--before ../previous</code> to the last command. See the <a href="README.md">review guide</a> for the directory structure and CSV format.</p>
+</article>
+<!-- /source-only -->
+<header>
+ <button id="browse" aria-label="Show or hide glyph index" title="Glyph index ☰">☰</button>
+ <strong>Intreccio</strong><small class="wide">Drawing review</small>
+ <div class="progress"><span id="totals"></span><progress id="progress"></progress></div>
+ <span id="saving" role="status">Reading outlines…</span>
+ <button id="conflicts" hidden>Conflicts</button>
+ <button id="help">Guide</button>
+ <button id="reset">Reset</button>
+ <input type="file" id="file" accept=".csv,text/csv" hidden>
+ <button id="import">Import CSV</button><button id="export" class="solid">Export CSV</button>
+</header>
+<div id="workspace">
+ <aside>
+  <label for="query">GLYPH INDEX</label><span id="matches"></span>
+  <input id="query" type="search" placeholder="Glyph, U+, part, source…" autocomplete="off">
+  <div class="filters">
+   <select id="change" aria-label="Filter changes"><option value="">All drawings</option><option value="changed">All changes</option><option value="outline">Ink changes</option><option value="anchors">Mark anchors</option><option value="unchanged">Unchanged</option></select>
+   <select id="status" aria-label="Filter decisions"><option value="">Any status</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="flagged">Flagged</option><option value="retained">Retained</option><option value="commented">Commented</option><option value="findings">With findings</option><option value="conflict">Conflicting</option></select>
+   <select id="face" aria-label="Filter by face"><option value="">All faces</option><option value="@Math">Math only</option><option value="@Text">Text only</option></select>
+  </div>
+  <div id="selection"></div>
+  <div id="list" aria-label="Matching glyphs"></div>
+  <button id="bulk">Confirm selection</button>
+ </aside>
+ <main id="main">
+  <div id="bar">
+   <div class="line">
+    <button id="back" title="Return to last linked page">↩ Back</button>
+    <button id="prev" title="Previous glyph [">[ ‹</button>
+    <button id="next" title="Next glyph ]">› ]</button>
+    <span id="position"></span>
+    <h1 id="name">Opening proof…</h1>
+    <small id="code"></small><button id="baseForm" class="action" hidden></button><span class="grow"></span>
+    <button id="changedOnly" aria-pressed="false" title="Toggle the changed filter (C)">Changed only <kbd>C</kbd></button>
+    <span class="hint" id="keys">1–4 then R I B O</span>
+    <button id="confirm" class="solid">Confirm page</button>
+   </div>
+   <div class="line tools" id="tools">
+    <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+    <select id="mode" aria-label="Overlay mode"><option value="boost">Highlight</option><option value="diff">Exact overlay</option><option value="b">Before only</option><option value="a">After only</option><option value="outline">Outlines</option></select>
+    <button data-flip title="Hold to swap After with Before (F)">Hold to flip <kbd>F</kbd></button>
+    <select id="alignment" aria-label="Align drawings"><option value="native">Native origin</option><option value="landmark">Align ink minima</option></select>
+    <span class="legend"><i></i>Removed <i></i>Added <i></i>Part</span>
+    <button id="catalogue">Parts</button><button id="related">Related ↓</button>
+    <span class="grow"></span><small id="pageCount"></small>
+   </div>
+  </div>
+  <div id="paper"></div>
+ </main>
+</div>
+<dialog id="modal"><div class="modalhead"><h2 id="title"></h2><button id="close">Close ×</button></div><div id="inside"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<svg width="0" height="0" aria-hidden="true" style="position:fixed;left:-100px"><path id="measure"/></svg>
+<script id="data" type="application/octet-stream">PAYLOAD</script>
+<script>/*JS*/</script>
+</body></html>

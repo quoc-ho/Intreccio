@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intreccio · Construction atlas</title>
+<style>
+*{box-sizing:border-box}body{--ink:#212825;--green:#00664e;--line:#d7dbd3;--paper:#fafaf7;--brick:#ae3e21;--gold:#91611a;font:14px/1.44 system-ui,sans-serif;color:var(--ink);margin:0;background:var(--paper)}
+body,main,article,aside{min-height:0}body{height:100dvh;display:flex;flex-direction:column}header,nav,.row,footer{display:flex;align-items:center;gap:12px}header{padding:16px 26px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1,h2{font:normal 28px/1.1 Georgia,serif}h1{letter-spacing:-1px}header span{border-left:1px solid #9eaaa3;padding-left:14px}small,.caps,summary{font-size:11px;text-transform:uppercase;letter-spacing:1.35px;font-weight:600;color:#506159}.push{margin-left:auto}
+nav{padding:12px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}select,button,input{border:1px solid #c8cfc8;background:#fff;color:inherit;font:inherit;border-radius:4px;padding:7px 10px;max-width:100%}select{appearance:none;-webkit-appearance:none;font:14px/20px Arial,sans-serif;min-height:36px;padding:6px 28px 6px 9px;background-image:linear-gradient(45deg,transparent 50%,#496259 50%),linear-gradient(135deg,#496259 50%,transparent 50%);background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-size:5px 5px;background-repeat:no-repeat}button,select,summary{cursor:pointer}button:hover{border-color:var(--green)}input:focus,button:focus-visible,select:focus{outline:2px solid var(--green)}#search{width:260px}main{flex:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(385px,1fr)}article{padding:25px;display:flex;flex-direction:column;gap:13px;border-right:1px solid var(--line)}article svg{width:100%;height:100%;min-height:130px;flex:1}#sub{font-size:13px;color:#55625d;overflow-wrap:anywhere}#note{font:18px/1.4 Georgia,serif;max-width:62ch}#plate{min-height:120px;flex:1;display:flex}
+aside{display:flex;flex-direction:column;background:#fff}aside>nav{padding:15px 18px 12px;gap:6px}aside>nav button{background:none;border:0;color:#5c665e}aside>nav button.on{background:#194f40;color:white}#list,#detail{overflow:auto;min-height:0}#list{flex:1;padding:0 18px}#list button{display:flex;align-items:center;text-align:left;gap:6px;width:100%;background:none;border:0;border-bottom:1px solid #e2e5df;border-radius:0;padding:11px 8px}#list button:hover,#list button.sel{background:#eef4ed}#list button.sel{box-shadow:inset 3px 0 var(--green)}#list button span:first-child{overflow-wrap:anywhere}#list .tag{margin-left:auto}.tag{font-size:11px;font-weight:650;white-space:nowrap;color:var(--green)}.unresolved{color:var(--gold)}.rejected{color:var(--brick)}.intentionally{color:#665395}
+#detail{background:#f5f6f2;border-top:1px solid var(--line);max-height:44%;padding:18px 25px;overflow-wrap:anywhere}#detail p{margin:6px 0}code{font:12px/1.45 ui-monospace,monospace;color:#385646}details p{margin:3px 0}summary{margin:9px 0}#detail button{margin:4px 3px 0 0;padding:3px 6px;font-size:12px}.muted{color:#66746b;font-size:12px}footer{padding:9px 26px;border-top:1px solid var(--line);font-size:12px;color:#536258}#error{color:var(--brick)}#queue{max-width:188px}#name{overflow-wrap:anywhere}
+@media(max-width:810px){body{height:auto}main{display:block}header,nav,article{padding:12px}article{height:56dvh}aside{height:78dvh}#search{width:190px}footer{flex-wrap:wrap}header small{display:none}h1,h2{font-size:24px}}
+</style>
+<header><h1>Intreccio</h1><span>Construction atlas</span><small class="push" id="inventory">Reading the catalogue…</small></header>
+<nav><select id="face" aria-label="Face"></select><input aria-label="Glyph name or character" list="choices" id="search" autocomplete="off" placeholder="Glyph, occurrence or group ID" title="Search by glyph, Unicode, face/glyph@occurrence or contour group ID"><datalist id="choices"></datalist><button id="go">Find</button><span id="error" role="status"></span><select class="push" id="queue" aria-label="Browsing scope"><option>All glyphs</option><option>Open questions</option><option>428 prior groups</option></select><button id="prev" aria-label="Previous glyph">←</button><button id="next" aria-label="Next glyph">→</button></nav>
+<main>
+<article><div class="row"><h2 id="name">Intreccio</h2><small id="slot" class="push"></small></div><div id="sub"></div>
+<div id="plate"><svg viewBox="0 0 900 820" id="drawing" aria-label="Native outline and highlighted occurrence" role="img"></svg></div>
+<div id="note"></div><div class="muted" id="caption"></div></article>
+<aside>
+<nav><button class="on" id="ink">Anatomy</button><button id="rel">Constituents</button><select class="push" id="state" aria-label="Decision"><option value="">All decisions</option><option>unresolved</option><option>confirmed</option><option>rejected</option><option>intentionally independent</option></select></nav>
+<div id="list"></div><div id="detail" aria-live="polite"></div>
+</aside></main>
+<footer><span>Contour indices start at 0. Edges start at 1. Paste a group ID or occurrence in Find to jump to it.</span><span class="push">Local file · Use ← and → to browse</span></footer>
+<script id="compressed" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s, node=(tag,s,cls='')=>{const t=document.createElement(tag);t.textContent=s;t.className=cls;return t};
+const [idx64,src64,blocks,groups64]=JSON.parse($('compressed').textContent);
+async function unpack(s){const bytes=Uint8Array.from(atob(s),a=>a.charCodeAt(0));let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));return await new Response(stream).json()}
+let locations,indices,sources,current,face,entry,mode=0,gid=0,seq=0,last=-1,block,chosen=-1;
+const colors={confirmed:'#00745a',rejected:'#b13923','intentionally independent':'#7459a4',unresolved:'#b07312'};
+function commands(z){return z.map((r,j)=>(j===0?'M':r.length===6?'C':'L')+r.join(' ')).join('')+'Z'}
+function seg(i,k){const z=entry[4][i];if(k===0)return commands(z);const v=z[k%z.length];return 'M'+z[k-1].slice(-2).join(' ')+(v.length===6?'C':'L')+v.join(' ')}
+function render(loc=[],state='confirmed'){
+ const z=entry[4],points=z.flat(),xx=points.flatMap(p=>p.filter((_,i)=>!(i%2))),yy=points.flatMap(p=>p.filter((_,i)=>i%2));
+ let l=Math.min(...xx),w=Math.max(...xx)-l,t=Math.max(...yy),h=t-Math.min(...yy);
+ if(!z.length){l=0;w=Math.max(100,entry[3]);h=t=700}
+ const pad=Math.max(16,.11*Math.max(h,w)),stroke=Math.max(h,w)/148,color=colors[state];
+ const art=$('drawing');art.setAttribute('viewBox',[l-pad,-t-pad,w+2*pad,h+2*pad].join(' '));
+ const path=z.map(commands).join(''),mark=loc.map(v=>seg(...v)).join('');
+ art.innerHTML='<g transform="scale(1 -1)"><path stroke="#c7cfca" stroke-width="'+stroke*.22+'" d="M'+(l-pad)+' 0h'+(w+pad*2)+'"/><path fill="'+(mark?'#343d39':'#181e1c')+'" fill-rule="nonzero" d="'+path+'"/><path d="'+mark+'" fill="none" stroke="'+color+'" stroke-width="'+stroke*1.7+'" stroke-linejoin="round" stroke-linecap="round"/></g>';
+}
+function link(rid){const b=node('button',rid);b.onclick=()=>{$('search').value=rid;find()};return b}
+function details(root,label,items){if(!items||!items.length)return;const box=node('details','');box.append(node('summary',label+' · '+items.length));box.ontoggle=()=>{if(box.open&&box.children.length===1)for(const k of items)box.append(link(k))};root.append(box)}
+function choose(j){
+ chosen=j;const d=$('detail');d.replaceChildren();for(const b of $('list').querySelectorAll('button'))b.classList.toggle('sel',+b.dataset.i===j);
+ if(j<0){render();d.append(node('p','No matching claims for this glyph.'));if(mode)details(d,'Contained in',entry[7]);return}
+ const r=entry[mode?6:5][j], [title,status,why]=r;
+ const loc=mode?r[3].map(k=>[k,0]):r[4];
+ render(loc,status);d.append(node('span',status,'tag '+status),node('p',why));
+ if(mode){d.append(node('code',r[4]),node('br',''),link(title));details(d,'Containing glyphs',entry[7]);return}
+ const key=r[3];if(r[8])d.append(node('p','Earlier label · '+r[8],'muted'));
+ if(r[7])d.append(node('p',r[7],'muted'));d.append(node('code',current+'@'+r[6]),node('br',''),node('code',key));
+ if(loc.length)d.append(node('p','Contour and edge · '+loc.map(a=>a.join('.')).join('   '),'muted'));
+ const [nominal,actual,groups]=sources[key]||[[],null,null];
+ if(groups)for(const [id,rel,owner,stimulus,action,former]of groups){
+   d.append(node('p',(former?'Prior group ':'Equal contour ')+id+' · '+rel),node('code',owner),node('p','Shape probe · '+action+' on '+stimulus,'muted'));details(d,'All placements in group',locations[id])}
+ details(d,'Potential users',nominal);if(actual===null)d.append(node('p','No separate intervention at this level. Follow the owner in the build graph.','muted'));
+ else if(actual.length)details(d,'Observed users',actual);else d.append(node('p','No visible response in the recorded probes.','muted'));
+ d.scrollTop=0;
+}
+function listing(preferred=''){
+ $('ink').className=mode?'':'on';$('rel').className=mode?'on':'';
+ const list=$('list');list.replaceChildren();let first=-1,best=-1;
+ entry[mode?6:5].forEach((r,i)=>{if($('state').value&&$('state').value!==r[1])return;
+ const b=node('button','');b.dataset.i=i;b.append(node('span',r[0]),node('span',r[1],'tag '+r[1]));b.onclick=()=>choose(i);list.append(b);
+ if(first<0)first=i;if(preferred&&r[6]===preferred)best=i;
+ if(!preferred&&!mode&&$('queue').selectedIndex===2&&sources[r[3]]?.[2]?.some(x=>x[5])&&best<0)best=i;
+ });
+ if(first===-1)list.append(node('p','No matches here.','muted'));if(preferred&&best<0)put('error','Occurrence missing in this drawing');choose(best<0?first:best);
+ const el=list.querySelector('.sel');list.scrollTop=el?el.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop-8:0;
+}
+async function load(f,i,preferred=''){
+ if(!indices[f]||i<0||i>=indices[f].length)return;
+ const n=++seq;const [g,code,nopen,marked,id]=indices[f][i];
+ let data=id===last?block:await unpack(blocks[id]);if(n!==seq)return;last=id;block=data;
+ if(f!==face){const opts=indices[f].map(x=>node('option',x[0]));$('choices').replaceChildren(...opts)}
+ face=f;gid=i;current=f+'/'+g;entry=block[current];$('face').value=f;$('search').value=g;put('error','');put('name',g);
+ put('slot','GID '+i+' / '+(indices[f].length-1));put('sub',[code||'Unencoded',entry[0],entry[1]].join('  ·  '));
+ put('note',entry[2]);put('caption','Advance '+entry[3]+' units  ·  '+entry[4].length+' contours  ·  '+nopen+' open boundaries or junctions');
+ listing(preferred);
+}
+function browse(dir){const a=indices[face],q=$('queue').selectedIndex;for(let j=1;j<=a.length;j++){const i=(gid+j*dir+a.length)%a.length;if(!q||a[i][q+1])return load(face,i)}put('error','No matches in this face')}
+function find(){
+ const key=$('search').value.trim(), [v,part]=(Object.hasOwn(locations,key)?locations[key][0]:key).split('@');let [f,g]=v.includes('/')?v.split('/'):[face,v];
+ if(!Object.hasOwn(indices,f))return put('error','Unknown face');
+ let i=indices[f].findIndex(a=>a[0]===g);if(i<0){const c=g.startsWith('U+')?g.toUpperCase():[...g].length===1?'U+'+g.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'):'';if(c)i=indices[f].findIndex(a=>a[1].split(' ').includes(c))}
+ if(i<0)return put('error','No match in this face');
+ $('state').value='';$('queue').selectedIndex=0;if(part)mode=0;load(f,i,part)
+}
+(async()=>{
+ indices=await unpack(idx64);sources=await unpack(src64);locations=await unpack(groups64);const fs=Object.keys(indices);for(const f of fs)$('face').append(node('option',f));
+ put('inventory',fs.length+' faces · '+fs.reduce((s,f)=>s+indices[f].length,0).toLocaleString('en-US')+' glyph slots');
+ $('face').onchange=()=>{$('queue').selectedIndex=0;$('state').value='';let f=$('face').value,i=indices[f].findIndex(a=>a[0]===current.split('/')[1]);load(f,i<0?0:i)};
+ $('queue').onchange=()=>{mode=0;$('state').value=$('queue').selectedIndex===1?'unresolved':'';browse(1)};
+ $('prev').onclick=()=>browse(-1);$('next').onclick=()=>browse(1);$('go').onclick=find;
+ $('state').onchange=()=>listing();$('ink').onclick=()=>{mode=0;listing()};$('rel').onclick=()=>{mode=1;listing()};
+ $('search').onkeydown=e=>{if(e.key==='Enter')find()};
+ document.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowLeft')browse(-1);if(e.key==='ArrowRight')browse(1)});
+ const f='Intreccio-Regular';await load(f,indices[f].findIndex(a=>a[0]==='dollar.superior'))
+})().catch(e=>put('error',String(e)));
+</script>
+</html>

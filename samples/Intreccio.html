@@ -1,95 +1,104 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intreccio · Interactive specimen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intreccio · Four optical sizes</title>
 <link rel="stylesheet" href="../build/web/Intreccio.css">
 <style>
-:root { --ink:#1e2523; --green:#123f3c; --brown:#914622; --rule:#d4cbbd; --paper:#fdfbf6; }
+:root{--ink:#000000;--rust:#7A324C;--line:#CEB8BF;--paper:#fff}
 *{box-sizing:border-box}
-body { margin:0; color:var(--ink); background:var(--paper);font:20px/1.42 Intreccio,serif;
-font-synthesis:none;font-kerning:normal;font-variant-ligatures:common-ligatures; }
-main { width:min(100% - 10vw,1090px);margin:0 auto;padding:4vh 0 }
-header,footer,.sampletop,.options,.controls { display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6em 1.3em }
-header,footer{color:var(--green);font-size:1rem}
-header,.sampletop{border-bottom:1px solid var(--rule);padding-bottom:10px}
-footer{border-top:1px solid var(--rule);padding-top:18px;margin-top:45px}
-h1,h2,p{margin:0;font-weight:400}
-h1{color:var(--green);font-size:clamp(3.6rem,11vw,8rem);line-height:1.06;letter-spacing:-.02em;margin:.23em 0}
-h2,.sub,.link,.tag{font-size:1.04rem;letter-spacing:.09em;font-variant-caps:all-small-caps;color:var(--brown)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
-.controls { margin:1.2rem 0 .5rem;align-items:center }
-.controls label{display:inline-flex;align-items:center;gap:.35em}
-button,select{font:inherit;background:none;color:var(--green);border:1px solid var(--rule);border-radius:2px;padding:.18em .62em}
-input,button,select {cursor:pointer;accent-color:var(--green)}
-button:hover,select:hover {background-color:#efebe0}
-input[type=range]{width:clamp(110px,16vw,240px)}
-output{min-width:3.6em;font-variant-numeric:lining-nums tabular-nums}
-.options{margin-bottom:.6rem;justify-content:flex-start;align-items:baseline}
-.options label,.controls{font-size:1.05rem}
-#specimen{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.25em 0 .35em;
-font-weight:700;line-height:1.22;font-size:clamp(2rem,6.4vw,4.8rem);overflow-wrap:anywhere;white-space:pre-wrap}
-#specimen:focus{outline:1px solid var(--brown);outline-offset:.08em}
-.guide {display:block;color:var(--green);font-size:1rem;margin-top:.44em}
-#load{font-style:italic}
-.samples{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 4.5%;margin-top:3rem}
-.samples article{min-width:0}.samples article p{margin-top:.65rem}
-.samples .sampletop{font-size:1.02rem;color:var(--green)}
-@media(max-width:670px){.samples{grid-template-columns:1fr;gap:2rem}.controls{justify-content:flex-start}
-main{width:88vw}.options{gap:.5em .8em}.sub{font-size:.88rem}}
-@media print{body{background:white;font-size:11pt}h1{font-size:44pt}.controls,.options,.guide,footer a{display:none}article{break-inside:avoid}.samples{gap:20pt;grid-template-columns:1fr 1fr}main{width:auto;padding:0}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.44 Intreccio,serif}
+header{background:#392033;color:#FFFAEF;padding:2em 0}
+.wrap{width:min(94%,68rem);margin:0 auto}
+.edition{font-variant-caps:normal;letter-spacing:normal;overflow-wrap:anywhere}.edition:empty{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:1em;justify-content:space-between;align-items:baseline;font-variant-caps:small-caps;letter-spacing:.077em}
+h1{font:normal clamp(4rem,13vw,10rem)/1.02 "Intreccio Display",serif;margin:.2em 0 .1em;letter-spacing:-.014em}
+header i{color:#F3C88F;font:italic clamp(1.4rem,3.6vw,2.5rem)/1 "Intreccio Display",serif}
+label,button,select,textarea{font:inherit;color:inherit}
+form{display:flex;gap:.75em 1.4em;flex-wrap:wrap;align-items:center;padding:1.3em 0}
+textarea,select,button{background:transparent;border:1px solid var(--line);padding:.36em .6em;border-radius:3px}
+textarea{width:100%;font-size:1.27em;resize:vertical;min-height:3em}
+button{cursor:pointer}button:hover{color:#fff;background:var(--ink)}
+input{accent-color:var(--rust);vertical-align:middle}input[type=range]{width:min(26vw,12em)}
+output{font-variant-numeric:tabular-nums;display:inline-block;min-width:3em}
+.row{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.5em;border-top:1px solid var(--line);padding:1.2em 0}
+h2{font:normal 1.35rem/1.2 "Intreccio Subhead",serif;margin:.2em 0}
+small{font:normal .92rem/1.45 "Intreccio Caption",serif;color:var(--rust)}
+.proof{line-height:1.21;white-space:pre-wrap;overflow-wrap:anywhere}
+.active h2{color:var(--rust)}
+#reading{border-top:2px solid var(--ink);padding:2.2em 0;display:grid;grid-template-columns:1fr 1fr;gap:2em}
+#reading h2{font:normal 2.25em/1.1 "Intreccio Display",serif}
+#reading p{margin:.65em 0}
+#reading div+div{border-left:1px solid var(--line);padding-left:2em}
+footer{border-top:1px solid var(--line);padding:1em 0 2em}
+@media(max-width:680px){.row,#reading{grid-template-columns:1fr}#reading div+div{border:none;padding:0}.wrap{width:90%}.meta{font-size:.85em}h2{display:inline;margin-right:.5em}}
 </style>
-<main>
-<header><span class="sub">Intreccio &nbsp; / &nbsp; Text specimen</span><span id="load" role="status">Loading the four faces…</span></header>
-<h1>Intreccio</h1>
-<div class="controls">
-<label>Face <select id="face"><option value="r">Regular</option><option value="i">Italic</option><option value="b" selected>Bold</option><option value="bi">Bold Italic</option></select></label>
-<label>Size <input id="size" type="range" min="7" max="160" value="72" step="1"><output for="size" id="value">72 px</output></label>
-<button id="reset">Reset sample</button>
-</div>
-<div class="options">
-<label><input type="checkbox" id="kern" checked>Kerning</label>
-<label><input type="checkbox" id="liga" checked>Ligatures</label>
-<label><input type="checkbox" id="smcp">Small capitals</label>
-<label><input type="checkbox" id="swsh">Swash Q</label>
-<label><input type="checkbox" id="onum">Oldstyle figures</label>
-</div>
-<div id="specimen" role="textbox" aria-label="Sample text" aria-multiline="true" aria-describedby="help" contenteditable="plaintext-only" spellcheck="false">A C G S  ·  Clarity &amp; Grace
-The top of the common arch.
-Th   os   so   om   top   cosmos
-Quốc ngữ   0123456789
-ℓ-adic   ℓ(ω)   αβγ   ℂ ℚ ℝ</div>
-<p id="help" class="guide"><i>Click the sample to edit it.</i> The reading samples below keep their original settings.</p>
-<section class="samples" aria-label="Reading samples">
-<article><div class="sampletop"><h2>Regular</h2><span>20 px</span></div><p>A curve may look perfectly smooth on the drawing board and still leave a dark spot on the printed page. The eye catches it in a word long before it can name the letter at fault.</p></article>
-<article><div class="sampletop"><h2>Italic</h2><span>20 px</span></div><p lang="vi"><i>Khi nắng vừa lên, ánh sáng qua cửa sổ rọi nghiêng trên mặt bàn. Những hàng chữ nhỏ hiện rõ dần. Ở cuối trang, một nét mực mảnh uốn quanh chữ cái đầu tiên của tên người viết.</i></p></article>
-<article><div class="sampletop"><h2>Bold</h2><span>20 px</span></div><p><b>Above the city, a white crescent. The clock strikes twelve. A flock of swifts crosses the river and disappears into the evening sky.</b></p></article>
-<article><div class="sampletop"><h2>Bold italic</h2><span>20 px</span></div><p lang="vi"><b><i>Giữa những nét đậm và thanh, khoảng trắng cũng có hình dáng riêng. Thử đọc chậm một dòng rồi nhìn lại cả trang.</i></b></p></article>
+</head>
+<body>
+<header><div class="wrap">
+<div class="meta"><span>intreccio · type specimen</span><span class="edition"><!-- build-version --></span><span>quoc ho · 2026</span></div>
+<h1>Intreccio</h1><i>Four optical sizes for the printed page</i>
+</div></header>
+<main class="wrap">
+<form id="control">
+<textarea aria-label="Text to compare" id="copy" rows="2" maxlength="800" spellcheck="false">The office of Quảng Bình · 1847</textarea>
+<label>Size <input type="range" min="6" max="120" step=".5" value="28" id="size"> <output id="value" for="size"></output></label>
+<label>Style <select id="style"><option>Regular</option><option>Italic</option><option>Bold</option><option>Bold Italic</option></select></label>
+<label>View <select id="mode"><option>Compare all</option><option>Automatic</option><option>Body only</option></select></label>
+<label><input type="checkbox" id="kern" checked> Kerning</label>
+<label><input type="checkbox" id="swsh"> Swash Q</label>
+<label><input type="checkbox" id="caps"> Small caps</label>
+<label><input type="checkbox" id="old"> Old-style figures</label>
+<label><input type="checkbox" id="liga" checked> Ligatures</label>
+<button type="reset">Reset</button>
+</form>
+<div id="rows"></div>
+<section id="reading">
+<div><small>Body · Vietnamese</small>
+<h2 lang="vi">Bên kia sông</h2>
+<p lang="vi">Chị tôi trải tấm bản đồ lên chiếc ghế gỗ. Gió thổi từ bến phà làm mép giấy cứ cong lên. Tôi đặt hai bàn tay xuống, giữ cho con sông nằm yên.</p>
+<p lang="vi"><i>“Em thử đoán xem mình đang ở đâu?”</i></p></div>
+<div><small>Body · Greek</small>
+<h2 lang="el">Στην άλλη όχθη</h2>
+<p lang="el">Η αδελφή μου άπλωσε τον χάρτη πάνω στο ξύλινο κάθισμα. Ο άνεμος από την αποβάθρα σήκωνε τις άκρες του χαρτιού. Έβαλα τα χέρια μου πάνω στο ποτάμι για να το κρατήσω ακίνητο.</p>
+<p lang="el"><i>«Μπορείς να μαντέψεις πού είμαστε;»</i></p></div>
 </section>
-<footer><span>Intreccio 1.5.2 &nbsp; · &nbsp; Quoc Ho, 2026</span><a href="https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf#page=14">Script ell, page 14</a><a href="https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-Specimen.pdf#page=20">The integral family, page 20</a></footer>
 </main>
+<footer class="wrap meta"><span>four cuts · sixteen text faces</span><span>sil open font license 1.1</span></footer>
 <script>
-const get=id=>document.getElementById(id), sample=get('specimen'), original=sample.textContent;
-const enabled=id=>get(id).checked?1:0;
+const get=id=>document.getElementById(id);
+const cuts=['Caption','Body','Subhead','Display'];
+const labels=['Below 8.5 pt','8.5 to under 13 pt','13 to under 20 pt','20 pt and above'];
+const rows=cuts.map((name,i)=>{
+  const row=document.createElement('section');
+  row.className='row';
+  row.innerHTML='<div><h2>'+name+'</h2><small>'+labels[i]+'</small></div><div class="proof" dir="auto"></div>';
+  get('rows').appendChild(row);
+  row.lastChild.style.fontFamily='"Intreccio'+(i===1?'':' '+name)+'",serif';
+  return row;
+});
 function render(){
- const face=get('face').value, size=get('size').value;
- sample.style.fontStyle=face.includes('i')?'italic':'normal';
- sample.style.fontWeight=face.includes('b')?'700':'400';
- sample.style.fontSize=size+'px';get('value').value=size+' px';
- sample.style.fontKerning=enabled('kern')?'normal':'none';
- sample.style.fontFeatureSettings=['kern','liga','smcp','onum','swsh'].map(id=>'"'+id+'" '+enabled(id)).join(',')+',"c2sc" '+enabled('smcp');
+  const pt=Number(get('size').value), style=get('style').value, mode=get('mode').selectedIndex;
+  const active=mode===2?1:pt<8.5?0:pt<13?1:pt<20?2:3;
+  get('value').value=pt+' pt';
+  rows.forEach((row,i)=>{
+    row.style.display=mode===0||i===active?'grid':'none';
+    row.classList.toggle('active',i===active);
+    const sample=row.lastChild;
+    sample.textContent=get('copy').value;
+    Object.assign(sample.style,{fontSize:pt+'pt',fontWeight:style.includes('Bold')?'700':'400',
+      fontStyle:style.includes('Italic')?'italic':'normal',
+      fontKerning:get('kern').checked?'normal':'none',
+      fontFeatureSettings:get('swsh').checked?'"swsh" 1':'normal',
+      fontVariantCaps:get('caps').checked?'small-caps':'normal',
+      fontVariantNumeric:get('old').checked?'oldstyle-nums proportional-nums':'lining-nums',
+      fontVariantLigatures:get('liga').checked?'common-ligatures':'none'});
+  });
 }
-function reset(){
- sample.textContent=original;get('face').value='b';
- get('size').value=Math.min(76,Math.max(27,Math.floor(document.querySelector('main').clientWidth/12)));
- for (const name of ['kern','liga','smcp','swsh','onum']) get(name).checked= ['kern','liga'].includes(name);
- render();
-}
-get('reset').addEventListener('click',reset);
-for(const control of document.querySelectorAll('select,input'))control.addEventListener('input',render);
-reset();
-Promise.all(['400','italic 400','700','italic 700'].map(style=>document.fonts.load(style+' 20px Intreccio'))).then(results=>{
- get('load').textContent=results.every(r=>r.length)?'Four faces loaded':'Check the web font folder';
-}).catch(()=>{get('load').textContent='Check the web font folder';});
+get('control').addEventListener('input',render);
+get('control').addEventListener('reset',()=>requestAnimationFrame(render));
+get('control').addEventListener('submit',e=>e.preventDefault());
+render();
 </script>
-</html>
+</body></html>

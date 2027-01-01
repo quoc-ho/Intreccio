@@ -1,720 +1,152 @@
-% The differential uses a local 1.5 mu space. All other thin spaces keep their normal width.
-% Run lualatex Intreccio-Specimen.tex twice from samples/ for the linked contents.
+% The linked specimen. Compile twice with LuaLaTeX. 
 \documentclass[11pt]{article}
-\usepackage[paperwidth=177mm,paperheight=239mm,left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
-\usepackage{xcolor,amsmath,unicode-math}
-\setmainfont{Intreccio}[Path=../build/otf/,Extension=.otf,UprightFont=*-Regular,
-  ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Renderer=HarfBuzz]
-\usepackage[manual]{intreccio}
-\setmathfont[Path=../build/otf/]{IntreccioMath-Regular.otf}
-\definecolor{ink}{HTML}{000000}
-\definecolor{green}{HTML}{7A324C}
-\definecolor{bronze}{HTML}{915029}
-\definecolor{hair}{HTML}{CEB8BF}
-\pagestyle{empty}\parindent=0pt
-\tracinglostchars=3
-\setlength{\parskip}{0pt}
-\newcommand{\captext}[1]{{\addfontfeatures{LetterSpace=7}\scshape #1}}
-\newcommand{\tinyhead}[1]{{\color{green}\fontsize{10}{12}\selectfont\captext{#1}}}
-\newcommand{\tagline}[1]{{\color{bronze}\fontsize{10}{12}\selectfont\captext{#1}}\par\nobreak\vspace{4pt}}
-\newcommand{\pagehead}[2]{\noindent\tinyhead{intreccio math}\hfill\tinyhead{#1}\par\vspace{4pt}
-  {\color{hair}\hrule height .48pt}\vspace{14pt}
-  {\fontsize{25}{27}\selectfont #2\par}\vspace{14pt}}
-\newcommand{\foot}[1]{\vfill{\color{hair}\hrule height .48pt}\vspace{5pt}
-  {\color{green}\fontsize{9.5}{11}\selectfont #1\hfill\textit{Intreccio Math}\enspace /\enspace \thepage\par}}
-\newcommand{\newpart}[1]{\vfill\tagline{#1}}
-\newcommand{\showline}[1]{\par\noindent\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}\par}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\tr}{tr}
-
-\usepackage[hidelinks,unicode,pdfdisplaydoctitle=true]{hyperref}
+\usepackage[paperwidth=177mm,paperheight=250.3mm,left=18.5mm,right=18.5mm,top=26mm,bottom=24mm]{geometry}
+\usepackage{amsmath,mathtools,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\def\IntreccioFontPath{../build/otf/}
+\usepackage{intreccio}
+\usepackage[hidelinks,hypertexnames=false,unicode,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Intreccio and Intreccio Math 1.5.2},pdfauthor={Quoc Ho},pdfproducer={LuaLaTeX},
-  pdfsubject={A specimen of the text family and its mathematical companion}}
-\definecolor{cover}{HTML}{392033}
-\definecolor{gold}{HTML}{F3C88F}
-\definecolor{paper}{HTML}{FFFAEF}
-\definecolor{sea}{HTML}{E5C5BD}
-\definecolor{quiet}{HTML}{52444B}
-\emergencystretch=1em
-% Text settings and the printed guide
-\newcommand{\tline}[3]{{\fontsize{#1}{#2}\selectfont #3\par}}
-\newcommand{\quietline}{\par{\color{hair}\hrule height .45pt}}
-\newcommand{\textpage}[2]{\tinyhead{intreccio}\hfill\tinyhead{#1}\par\vspace{4pt}
-  \quietline\vspace{14pt}\tline{25}{27}{#2}\vspace{14pt}}
-\newcommand{\textfoot}[1]{\vfill\quietline\vspace{5pt}
-  {\color{green}\fontsize{9.5}{11}\selectfont #1\hfill\textit{Intreccio}\enspace /\enspace \thepage\par}}
-\newcommand{\oldnums}{\addfontfeatures{Numbers={OldStyle,Proportional}}}
-\newcommand{\guide}[3]{\par\noindent\hyperlink{page.#1}{\makebox[\linewidth][l]{%
-  \makebox[10mm][l]{\color{green}\textit{#1}}\makebox[49mm][l]{\textbf{#2}}%
-  {\color{quiet}#3}}}\par}
-\newcommand{\face}[2]{\tagline{#1}
-   {\begingroup #2\fontsize{23}{27}\selectfont
-    A bridge in the morning light\par
-    \vspace{3pt}\fontsize{11.5}{15}\selectfont
-    Over the water a single arch joins the two banks. \quad 0123456789\par\endgroup}}
-\newcommand{\numline}[1]{{\fontsize{23}{29}\selectfont #1%
-    0123456789\hfill 1847\hfill 93,605.28\par}}
-\newcommand{\textsizepassage}{From the middle of the footbridge you can see three islands.
-The nearest is almost level with the water. At high tide only a fringe of grass
-remains, and the white birds that gather there seem to be standing on the sea.}
-\newcommand{\eqsize}[2]{{\fontsize{#1}{#1}\selectfont\showline{#2}}}
+\hypersetup{pdftitle={Intreccio \& Intreccio Math | Specimen \IntreccioVersion},
+ pdfauthor={},pdfsubject={for literary and scientific works},pdfproducer={LuaLaTeX},
+ pdfstartview=Fit,bookmarksopen=true}
+\definecolor{wine}{HTML}{80344F}
+\definecolor{plum}{HTML}{392033}
+\definecolor{ink}{HTML}{161116}
+\definecolor{muted}{HTML}{624D59}
+\definecolor{copper}{HTML}{995332}
+\definecolor{rulec}{HTML}{CDBAC0}
+\definecolor{pink}{HTML}{F0DADD}
+\definecolor{peach}{HTML}{F9E6D4}
+\pagestyle{empty}\tracinglostchars=3
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\hyphenpenalty=210
+\exhyphenpenalty=80
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\caps}[1]{{\addfontfeatures{LetterSpace=9}\scshape #1}}
+\newcommand{\smalltag}[1]{{\sz{10.3}{12}\color{wine}\caps{#1}}}
+\newcommand{\textold}{\addfontfeatures{Numbers={OldStyle,Proportional}}}
+\newcommand{\tabnums}{\addfontfeatures{Numbers={Lining,Monospaced}}}
+\newcommand{\hair}{\par{\color{rulec}\hrule height .48pt}}
+\newcommand{\locktitle}[2]{\par{\color{plum}\sz{#1}{#1}\selectfont #2\par}}
+\newcommand{\headline}[1]{\par{\color{plum}\sz{29}{31}\selectfont #1\par}\vspace{12pt}}
+\newcommand{\deck}[1]{\par{\color{wine}\sz{14}{17.5}\itshape\raggedright #1\par}\vspace{13pt}}
+\newcommand{\breaktitle}[1]{\par\vspace{10pt}\noindent{\sz{16}{19}\color{wine}#1\par}\vspace{5pt}\noindent\ignorespaces}
+\newcommand{\labeltext}[1]{{\color{wine}\bfseries #1}\enspace}
+\newcommand{\headat}[3]{\put(#1,-#2){\makebox[0pt][l]{#3}}}
+\newcommand{\pagefurniture}[2]{%
+ \setlength{\unitlength}{1mm}%
+ \headat{18.5}{15.1}{\makebox[140mm][l]{%
+ \hyperlink{page.2}{\smalltag{intreccio}}\hfill\smalltag{#1}}}%
+ \headat{18.5}{18.75}{\color{rulec}\rule{140mm}{.45pt}}%
+ \headat{18.5}{236.4}{\makebox[140mm][l]{{\color{muted}\sz{9.8}{12}\itshape #2}\hfill
+ \color{wine}\sz{11.6}{12}\hyperlink{page.2}{\thepage}}}%
+}
+\newbox\spbox
+\newcommand{\beginpage}[2]{%
+ \AddToHookNext{shipout/foreground}{\pagefurniture{#1}{#2}}%
+ \setbox\spbox=\vbox\bgroup
+ \color{ink}\normalfont\sz{11.5}{15.5}\parindent=0pt\parskip=0pt
+ \abovedisplayskip=7.6pt plus 1pt minus 2pt
+ \belowdisplayskip=7.6pt plus 1pt minus 2pt
+ \abovedisplayshortskip=4.6pt plus 1pt minus 1pt
+ \belowdisplayshortskip=6.4pt plus 1pt minus 1pt
+ \ignorespaces}
+\newcommand{\finishpage}{\par\egroup
+ \typeout{PAGE \thepage: spare = \the\dimexpr\textheight-\ht\spbox-\dp\spbox\relax}
+ \nointerlineskip\vbox to\textheight{\unvbox\spbox\vfil}\clearpage}
+\newcommand{\chaptermarkpdf}[1]{\bookmark[page=\thepage,level=0]{#1}}
+\newcommand{\sourcefoot}[2]{\par\vfill\vspace{9pt}\hair\vspace{6pt}%
+ {\sz{8.15}{10.2}\color{muted}\noindent\href{#1}{#2}\par}}
+\newcommand{\colwidth}{66.2mm}
+\newcommand{\cols}[2]{\par\noindent\hbox to\linewidth{%
+ \begin{minipage}[t]{\colwidth}#1\end{minipage}\hfil
+ \begin{minipage}[t]{\colwidth}#2\end{minipage}}\par}
+\newcommand{\prose}{\sz{12.75}{18.65}\textold\leftskip=6.5mm\rightskip=6.5mm\parindent=1.15em\noindent\ignorespaces}
+\newcommand{\opinion}{\sz{11.6}{15.1}\parindent=1.04em\emergencystretch=1.2em\noindent\ignorespaces}
+\newcommand{\mathbody}{\sz{11.85}{15.65}\relpenalty=8500\binoppenalty=8500\parindent=1.15em\noindent\ignorespaces}
+\newcommand{\thm}[2]{\par\vspace{7pt}\noindent\labeltext{#1}\textit{#2}\par\vspace{6pt}\noindent\ignorespaces}
+\newcommand{\qedsign}{\unskip\nobreak\hfill\hbox{\color{wine}\rule{4.5pt}{4.5pt}}}
 
-\DeclareMathOperator{\len}{\ell}
 
-% Each page supplies its own PDF bookmark and entry in the printed guide.
-\makeatletter
-\newcommand{\printguide}{\begingroup\fontsize{11}{15}\selectfont
-  \@starttoc{toc}\endgroup}
-\makeatother
-\newcommand{\guidepart}[2]{%
-  \bookmark[page=\thepage,level=0]{#2}%
-  \addtocontents{toc}{\protect\newpart{#1 \protect\enspace #2}}}
-\newcommand{\entry}[2]{%
-  \bookmark[page=\thepage,level=1]{#1}%
-  \addtocontents{toc}{\protect\guide{\thepage}{#1}{#2}}}
+\providecommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\providecommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\IC}{IC}
 
-% Show individual OpenType designs at the same point size, outside a formula.
-\newcommand{\mathsample}[2]{%
-  {\fontspec{IntreccioMath-Regular.otf}[Path=../build/otf/,Renderer=HarfBuzz,Script=Math,#1]#2}}
-\newcommand{\twocol}[2]{\hbox to\linewidth{%
-  \makebox[.5\linewidth]{#1}\makebox[.5\linewidth]{#2}}}
-\newcommand{\threecol}[3]{\hbox to\linewidth{\makebox[.33\linewidth]{#1}\hfil
-  \makebox[.33\linewidth]{#2}\hfil\makebox[.33\linewidth]{#3}}}
-\newcommand{\comparison}[4]{%
-  \twocol{\tinyhead{#1}}{\tinyhead{#2}}\vspace{6pt}
-  {\fontsize{28}{34}\selectfont\twocol{#3}{#4}}}
-
+\newcommand{\tocrow}[3]{%
+ \par\noindent\hyperlink{page.#1}{\makebox[\linewidth][l]{%
+ \makebox[56mm][l]{{\sz{11}{13.5}\color{wine}#2}}%
+ {\sz{12.2}{15}#3}\hfill\sz{11.5}{14}#1}}\par}
+\newcommand{\tocpair}[4]{%
+ \par\noindent\hyperlink{page.#1}{\makebox[\linewidth][l]{%
+ \makebox[56mm][l]{{\sz{10.8}{14}\color{wine}#3}}%
+ {\sz{12.25}{15}#4}\hfill\sz{11.5}{14}#1\textendash#2}}\par}
 \begin{document}
-\bookmark[page=1,level=0]{Intreccio and Intreccio Math 1.5.2}
-\bookmark[page=2,level=0]{Contents}
-\pagecolor{cover}\color{paper}
-\fontsize{11}{15}\selectfont
-{\addfontfeatures{LetterSpace=9}\scshape a type specimen\hfill edition 1.5.2\par}
-\vspace{9pt}{\color{sea}\hrule height .6pt}
-\vspace{52pt}
-{\fontsize{89}{104}\selectfont Intreccio\par}
-\vspace{2pt}
-{\fontsize{92}{96}\selectfont\itshape{\color{gold}\&}\kern.15em Math\par}
-\vfill
-{\color{sea}\hrule height .45pt}
+\chaptermarkpdf{Intreccio \IntreccioVersion}
+% The artwork is version-independent. Keep the original baseline for short
+% labels. Give a full commit hash its own line below the subtitle.
+\newsavebox{\editionbox}
+\sbox{\editionbox}{{\sz{10.5}{12}\color[HTML]{E5C5BD}%
+  {\addfontfeatures{LetterSpace=12}\scshape version}\enspace
+  {\addfontfeatures{RawFeature={-liga,-tlig}}\IntreccioVersion}}}
+\AddToHookNext{shipout/foreground}{%
+  \setlength{\unitlength}{1bp}%
+  \ifdim\wd\editionbox>151bp
+    \put(465.1,-693){\makebox[0pt][r]{%
+      \ifdim\wd\editionbox>430bp\resizebox{430bp}{!}{\usebox{\editionbox}}%
+      \else\usebox{\editionbox}\fi}}%
+  \else
+    \put(465.1,-673.33){\makebox[0pt][r]{\usebox{\editionbox}}}%
+  \fi}
+\AddToHookNext{shipout/background}{\put(0,0){\raisebox{-\paperheight}{\includegraphics{trama/Cover-I.pdf}}}}
+\null\clearpage
+\chaptermarkpdf{The family and contents}
+\beginpage{the family}{\sbox{\editionbox}{Version \IntreccioVersion}%
+  \ifdim\wd\editionbox>125mm\resizebox{125mm}{!}{\usebox{\editionbox}}%
+  \else\usebox{\editionbox}\fi}
+\locktitle{35}{Intreccio \textit{\color{wine}\&} Intreccio Math}
 \vspace{16pt}
-{\fontsize{38}{44}\selectfont
-\hbox to\linewidth{Q\hfil\textit{g}\hfil ế\hfil$\xi$\hfil
-{\color{gold}$\mathcal F$}\hfil$\symbfit W$\hfil$\displaystyle\int_a^b$}}
-\vspace{18pt}{\color{sea}\hrule height .45pt}
+{\sz{12.2}{16.6}Quoc Ho developed Intreccio from ETbb and ET Bembo. He adapted the same letters for use in prose and in formulas, drawing on Garamond-Math and Euler Math for the mathematical companion. He gave the double-struck letters from STIX Two Math a little more weight on their downstrokes.\par}
+\vspace{9pt}
+{\sz{12.2}{16.6}Four optical sizes take the family from footnotes to headlines. The open counters of Caption make room for ink at small sizes. Body carries the longer passages. In Subhead and Display, the serifs grow finer and the spacing draws in.\par}
 \vfill
-{\fontsize{15}{19}\selectfont Intreccio \textit{and} Intreccio Math\par}
-\vspace{6pt}
-{\color{sea}\fontsize{11.5}{14}\selectfont Four text styles\enspace ·\enspace OpenType mathematics\hfill © 2026 Quoc Ho\par}
-
-\newpage
-\nopagecolor\color{ink}
-\textpage{contents}{Intreccio \textit{\&} Intreccio Math}
-\tline{15}{20}{From a line of book type to a page of mathematics.}
-\printguide
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (0,-7) rectangle (140,7);
+\foreach \i in {0,...,16}{
+\pgfmathsetmacro{\a}{(\i-8)/8}
+\draw[wine!62!white,line width=.24pt] (0,{1.3*\a}) .. controls (27,{20*\a}) and (47,{-14*\a}) .. (70,0) .. controls (93,{14*\a}) and (113,{-20*\a}) .. (140,{-1.3*\a});
+}
+\end{tikzpicture}\par
 \vfill
-{\fontsize{9.5}{12.5}\selectfont\color{quiet}\raggedright Quoc Ho based Intreccio on ETbb and ET Bembo. Intreccio Math shares the text family’s letterforms\\
-and draws on Garamond-Math, Euler Math and STIX Two Math.\par}
-\textfoot{Quoc Ho\enspace ·\enspace 2026}
-
-\newpage
-% I. The text family
-\guidepart{I}{The text family}
-\entry{Four voices}{Two weights and their italics}
-\textpage{the family}{Four voices}
-\face{regular}{\normalfont}
-\vfill\face{italic}{\itshape}
-\vfill\face{bold}{\bfseries}
-\vfill\face{bold italic}{\bfseries\itshape}
-\textfoot{Intreccio\enspace ·\enspace 23 and 11.5 points}
-
-\newpage
-\entry{A river crossing}{Prose and a notebook entry}
-\tinyhead{intreccio}\hfill\tinyhead{running text}\par\vspace{4pt}\quietline
-\vspace{23pt}
-{\color{bronze}\fontsize{12}{14}\selectfont\captext{chapter one}\par}
-\vspace{8pt}\tline{33}{36}{A river \textit{crossing}}
-\vspace{16pt}
-\begingroup\fontsize{12}{17}\selectfont\oldnums
-\setlength{\parindent}{1.2em}
-\noindent\textsc{On the last morning} of the summer we took the ferry across the river.
-The boatman had already untied the stern rope when he saw us running down
-the steps. He threw a loop over the iron ring and waited. My sister was
-carrying a long cardboard tube under one arm. I had the tickets.\par
-Inside the tube was a map of the town, drawn in 1886 and printed in two
-colours. The streets were black. The water was a pale blue that had faded
-almost to the colour of the paper. Halfway across we unrolled it on the
-bench, holding the corners down with our elbows.\par
-“Where do you think we are?” she asked.\par
-I put a finger on the dotted line between the two landings. She shook
-her head. At the far end of the line a row of warehouses stood where we
-could see, quite plainly, the broad steps of a public garden.\par
-\bigskip
-\noindent\hfill\textit{From the notebook}\quad{\color{bronze}17 September}\par
-\smallskip
-\begin{list}{}{\leftmargin=18pt\rightmargin=18pt\topsep=0pt\parsep=0pt}
-\item\relax\itshape We went back by the bridge at dusk. In the middle of the span
-we stopped to watch the ferry. Seen from above, its wake made a fine
-white curve, with the current carrying the point of the curve downstream.
-\end{list}
-\bigskip
-\noindent When we reached home, my sister took a pencil and marked the
-route on a sheet of tracing paper. She laid it over the old map. Only
-the river, which we had thought of as the one fixed thing in town,
-had changed its course.\par
-\endgroup
-\textfoot{Regular and Italic\enspace ·\enspace 12 on 17 points\enspace ·\enspace Proportional old-style figures}
-
-\newpage
-\entry{Reading sizes}{Eight to eighteen points}
-\textpage{scale}{Reading sizes}
-\tagline{8 on 11 points}
-\tline{8}{11}{\textsizepassage}
-\newpart{10 on 14 points}
-\tline{10}{14}{\textsizepassage}
-\newpart{12 on 16 points}
-\tline{12}{16}{\raggedright\textsizepassage}
-\newpart{14 on 19 points}
-\tline{14}{19}{\raggedright\textsizepassage}
-\newpart{18 on 23 points}
-\tline{18}{23}{\raggedright\textsizepassage}
-\textfoot{One paragraph in five settings\enspace ·\enspace Regular}
-
-\newpage
-\entry{The italic hand}{Rhythm, ampersand and swash Q}
-\textpage{capitals and the ampersand}{The italic hand}
-{\fontsize{55}{64}\selectfont\itshape
-\hbox to\linewidth{Gg\hfil Kk\hfil\color{green}\&\hfil\color{ink}Qq\hfil Ww}}
-\newpart{The tail of Q}
-\comparison{default}{swsh}{Quay}{\addfontfeatures{RawFeature=+swsh}Quay}
-\medskip
-{\fontsize{21}{30}\selectfont\itshape\twocol{Quảng Nam}{\addfontfeatures{RawFeature=+swsh}Quảng Nam}}
-\newpart{Ovals and arches}
-\tline{25}{31}{\itshape Almost home, the oarsman paused.}
-\tline{25}{31}{\bfseries\itshape Almost home, the oarsman paused.}
-\medskip
-\tline{17}{23}{\itshape bosco\hfill costa\hfill posto\hfill rosso\hfill sottovoce}
-\tline{17}{23}{\bfseries\itshape bosco\hfill costa\hfill posto\hfill rosso\hfill sottovoce}
-\newpart{A note in the margin}
-\tline{9}{12}{\itshape\textsizepassage}
-\textfoot{Italic rhythm\enspace ·\enspace The ampersand and the optional swash Q}
-
-\newpage
-\entry{The printed word}{Small capitals and ligatures}
-\textpage{typographic detail}{The printed word}
-\tagline{small capitals}
-\tline{27}{33}{\textsc{The book of hours}}
-\tline{16}{23}{\scshape An introduction to the art of printing}
-\medskip
-\tline{12}{18}{\textsc{A small press} once stood in the narrow room above the shop.
-The engraver worked there by the window, with a little square of glass to
-catch the afternoon light.}
-\newpart{A joined T and h in four styles}
-{\fontsize{36}{42}\selectfont
-\hbox to\linewidth{The\hfil\textit{The}\hfil\textbf{The}\hfil\textbf{\textit{The}}}}
-\newpart{Standard ligatures}
-\tline{23}{30}{ff\quad fi\quad fl\quad ffi\quad ffl\qquad ft\quad fk\quad fb\quad fh\quad fj}
-\tline{23}{30}{\itshape ff\quad fi\quad fl\quad ffi\quad ffl\qquad ft\quad fk\quad fb\quad fh\quad fj}
-\medskip
-\tline{20}{28}{ffb\quad ffh\quad ffj\quad ffk\quad fft\hfill\textit{ffb\quad ffh\quad ffj\quad ffk\quad fft}}
-\newpart{Separate letters}
-\tline{19}{26}{\addfontfeatures{RawFeature=-liga}The office staff filled five flat files.}
-\tline{19}{26}{\itshape\addfontfeatures{RawFeature=-liga}The raft drifted across the fjord.}
-\newpart{With ligatures}
-\tline{19}{26}{The office staff filled five flat files.}
-\tline{19}{26}{\itshape The raft drifted across the fjord.}
-\textfoot{Small capitals\enspace ·\enspace Standard ligatures}
-
-\newpage
-\entry{Numbers on the page}{Four figure styles and a ledger}
-\textpage{numerals}{Numbers on the page}
-\tagline{tabular lining}
-\numline{}
-\newpart{proportional lining}
-\numline{\addfontfeatures{Numbers=Proportional}}
-\newpart{tabular old-style}
-\numline{\addfontfeatures{Numbers=OldStyle}}
-\newpart{proportional old-style}
-\numline{\oldnums}
-\newpart{a printer’s ledger}
-{\fontsize{12}{16}\selectfont\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\textit{Item}&\textit{Quantity}&\textit{Unit price}&\textit{Amount}\\[2pt]
-Paper, per ream&24&18.75&450.00\\
-Binding cloth, per metre&16&11.50&184.00\\
-Brass type, per set&3&124.80&374.40\\[2pt]
-\textbf{Total}&&&\textbf{1,008.40}
-\end{tabular*}\par}
-\newpart{fractions and currency}
-\tline{19}{28}{¼\quad ½\quad ¾\hfill £27.50\hfill €128,40\hfill 125.000\,₫}
-\textfoot{Lining figures with equal advances are the default.}
-
-\newpage
-% II. Languages
-\guidepart{II}{Languages}
-\entry{Latin alphabets}{Letters from the harbour}
-\textpage{latin alphabets}{Letters from the harbour}
-\tagline{french}
-\tline{19}{24}{À l’ombre des platanes}
-\tline{12}{17}{«\,Où mène cette allée\,?\,» demanda-t-elle. Le libraire leva les yeux
-de son journal. «\,Au port, si vous tournez à gauche après l’école.\,»}
-\newpart{german}
-\tline{19}{24}{\itshape Grüße aus der Altstadt}
-\tline{12}{17}{\itshape Über den Dächern kreisten Möwen. Die schmale Straße führte
-an einer Bäckerei vorbei und über eine kleine Brücke zum Fluss.}
-\newpart{polish}
-\tline{19}{24}{\bfseries Łódź na Wiśle}
-\tline{12}{17}{Przy brzegu stała mała łódź. Kiedy mgła się podniosła, po drugiej
-stronie rzeki ujrzeliśmy światła domów i wieżę kościoła.}
-\newpart{czech and romanian}
-\tline{15}{22}{\bfseries\itshape Příští zastávka je nábřeží.}
-\tline{15}{22}{\bfseries\itshape În zori, bărcile se întorc la țărm.}
-\newpart{names and places}
-\tline{14}{21}{Tórshavn\quad Reykjavík\quad Ærø\quad Tromsø\quad Ålesund}
-\tline{14}{21}{\itshape İzmir\quad Łódź\quad Dvořák\quad Œuvres\quad São Tomé}
-\textfoot{Accents, digraphs, quotation marks and apostrophes}
-
-\newpage
-\entry{Vietnamese}{Six tones and stacked accents}
-\textpage{vietnamese}{Bên kia sông}
-{\color{green}\fontsize{33}{44}\selectfont\itshape
-Những chuyến đò sớm\par}
-\vspace{12pt}
-\tline{13}{19}{Trời vừa hửng sáng, bà đã ra bến. Chiếc đò còn buộc dưới gốc
-đa, mũi hơi chếch về phía thượng nguồn. Bà gỡ sợi dây thừng, xếp gọn
-vào lòng thuyền rồi lấy mái chèo khẽ đẩy. Mặt nước đang yên bỗng
-gợn lên những vòng sóng nhỏ.}
-\medskip
-\tline{13}{19}{\itshape Ở bên kia sông, mấy đứa trẻ đang đứng chờ. Đứa lớn
-nhất lấy hai bàn tay khum lại, gọi thật to. Tiếng nó vọng qua mặt nước
-trước cả khi bà nhìn rõ màu áo.}
-\newpart{six tones}
-{\fontsize{18}{25}\selectfont
-\hbox to\linewidth{a à á ả ã ạ\hfil ă ằ ắ ẳ ẵ ặ\hfil â ầ ấ ẩ ẫ ậ}
-\hbox to\linewidth{e è é ẻ ẽ ẹ\hfil ê ề ế ể ễ ệ\hfil i ì í ỉ ĩ ị}
-\hbox to\linewidth{o ò ó ỏ õ ọ\hfil ô ồ ố ổ ỗ ộ\hfil ơ ờ ớ ở ỡ ợ}
-\hbox to\linewidth{u ù ú ủ ũ ụ\hfil ư ừ ứ ử ữ ự\hfil y ỳ ý ỷ ỹ ỵ}}
-\newpart{capitals and small capitals}
-\tline{17}{25}{ĐÀ NẴNG\quad HUẾ\quad HẢI PHÒNG}
-\tline{17}{25}{\scshape Đà Nẵng\quad Huế\quad Hải Phòng}
-\newpart{paired vowels}
-\tline{16}{23}{\bfseries Nước nguồn\quad người xưa\quad vườn bưởi}
-\tline{16}{23}{\bfseries\itshape Nước nguồn\quad người xưa\quad vườn bưởi}
-\textfoot{Vietnamese\enspace ·\enspace Tone marks and stacked accents}
-
-\newpage
-\entry{Modern Greek}{Words, accents and rotations}
-\textpage{modern greek}{Συμμετρίες του κύκλου}
-\tagline{regular}
-\tline{15}{20}{Μια περιστροφή αλλάζει τη θέση κάθε σημείου του κύκλου.\hfil\break Η απόσταση ανάμεσα σε δύο σημεία παραμένει ίδια.}
-\newpart{italic}
-\tline{15}{20}{\textit{Αν περιστρέψουμε τον κύκλο κατά μισή στροφή,\hfil\break κάθε σημείο μεταφέρεται στο αντιδιαμετρικό του.}}
-\newpart{bold and bold italic}
-\tline{17}{24}{\textbf{Γεωμετρία και άλγεβρα}}
-\tline{17}{24}{\textbf{\textit{Ομάδες και μετασχηματισμοί}}}
-\newpart{Vowels and accents}
-\tline{17}{27}{Άνοιξη \quad Έτος \quad Ήλιος \quad Ίχνος \quad Όριο \quad Ύψος \quad Ώρα}
-\tline{17}{25}{Μαΐου \quad αϋπνία \quad ποίημα \quad ευφυΐα \quad προϋπόθεση}
-\tline{16}{24}{\textit{Ά Έ Ή Ί Ό Ύ Ώ \quad ά έ ή ί ό ύ ώ \quad Ϊ Ϋ ϊ ϋ ΐ ΰ}}
-\newpart{Two rotations}
-\tline{12}{17}{Έστω $R_\theta$ η περιστροφή γύρω από την αρχή των αξόνων κατά γωνία~$\theta$.\hfil\break Η σύνθεση δύο τέτοιων περιστροφών είναι πάλι περιστροφή.}
-\vspace{10pt}
-\eqsize{16}{R_\alpha\circ R_\beta = R_{\alpha+\beta}\qquad
-R_\theta =
-\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}}
-\textfoot{Greek text and mathematical notation}
-
-\newpage
-\entry{Mathematical Greek}{Related forms and variants}
-\pagehead{matched forms}{Greek in Intreccio}
-\tagline{Weight and inclination}
-{\fontsize{23}{33}\selectfont
-\makebox[29mm][l]{\tinyhead{roman}}$\symup{οωαθφξχψ}\quad\symup{ΓΘΛΞΨΩ}$\par
-\makebox[29mm][l]{\tinyhead{italic}}$\symit{οωαθφξχψ}\quad\symit{ΓΘΛΞΨΩ}$\par
-\makebox[29mm][l]{\tinyhead{bold}}$\symbfup{οωαθφξχψ}\quad\symbfup{ΓΘΛΞΨΩ}$\par
-\makebox[29mm][l]{\tinyhead{bold italic}}$\symbfit{οωαθφξχψ}\quad\symbfit{ΓΘΛΞΨΩ}$\par}
-\newpart{Counters and diagonals}
-{\fontsize{17}{24}\selectfont
-\showline{\omega o\omega\quad\nu\upsilon v\quad \chi x\chi\quad
-   \xi\zeta\xi\quad\epsilon\varepsilon\epsilon\quad\theta\vartheta\theta}
-\vspace{8pt}
-\showline{\symbfit{ωoω}\quad\symbfit{νυv}\quad\symbfit{χxχ}\quad
- \symbfit{ξζξ}\quad\symbfit{ϵεϵ}\quad\symbfit{θϑθ}}}
-\newpart{Identifying adjacent letters}
-{\fontsize{13}{19}\selectfont
-\showline{\chi_{\lambda+\mu}(\xi)\qquad
- \psi_{\gamma}^{\nu}(\zeta)\qquad
- \theta^\vee_\alpha\qquad
- \varepsilon_{ijk}\varepsilon^{imn}\qquad
- \widehat{\varphi}\,(\eta)}
-\vspace{8pt}
-\showline{\Gamma_{\lambda,\mu}^{\nu}\qquad
- \Xi_{i_\alpha}^{j_\beta}\qquad
- \Omega^\bullet_{X/S}\qquad
- \Theta_{\psi}^{-1}\qquad
- \Delta_{\chi\otimes\psi}}}
-\newpart{Two levels of indices}
-{\fontsize{15}{21}\selectfont
-\showline{x^{\symit{ϑ}_{Τ}}\quad x^{\symbfit{ϑ}_{Τ}}\quad
- x^{\symit{Ρ}_{Τ}}\quad x_{\symup{Σ}^{\rho}}\quad
- x_{\symbfup{Ζ}^{\rho}}\quad
- y^{\phi_{\lambda_\nu}}}}
-\foot{Mathematical Greek\enspace ·\enspace Counters, diagonals and indices}
-
-\newpage
-% III. Mathematical letterforms
-\guidepart{III}{Mathematical letterforms}
-\entry{Shared letterforms}{Latin letters, figures and bold weights}
-\pagehead{shared letterforms}{From text to mathematics}
-\tagline{The same letters in two settings}
-{\fontsize{23}{33}\selectfont
-\hbox to\linewidth{\makebox[29mm][l]{}\makebox[53mm][l]{\tinyhead{text}}\makebox[53mm][l]{\tinyhead{math}}\hfil}
-\newcommand{\pairrow}[3]{\hbox to\linewidth{\makebox[29mm][l]{\tinyhead{#1}}%
-  \makebox[53mm][l]{#2}\makebox[53mm][l]{$#3$}\hfil}}
-\pairrow{roman}{A G R f g y}{\symup{A\,G\,R\,f\,g\,y}}
-\pairrow{italic}{\textit{A G R f g y}}{A\,G\,R\,f\,g\,y}
-\pairrow{bold}{\textbf{A G R f g y}}{\symbfup{A\,G\,R\,f\,g\,y}}
-\pairrow{bold italic}{\textbf{\textit{A G R f g y}}}{\symbfit{A\,G\,R\,f\,g\,y}}
-\pairrow{figures}{0123456789}{0123456789}}
-\newpart{Close relatives}
-\eqsize{22}{a\,\alpha\quad v\,\nu\,\upsilon\quad w\,\omega\quad y\,\gamma\quad
- x\,\chi\,\times\quad l\,\ell\,1\,I\quad O\,0\,\emptyset}
-\newpart{Three weights for bold symbols}
-{\fontsize{21}{28}\selectfont
-\threecol{\tinyhead{semibold · ss04}}{\tinyhead{bold · default}}{\tinyhead{extra bold · ss05}}
-\vspace{6pt}
-\threecol{\mathsample{RawFeature=+ss04}{𝐀𝐆𝐑𝛂𝛘𝟐}}{\mathsample{}{𝐀𝐆𝐑𝛂𝛘𝟐}}%
-  {\mathsample{RawFeature=+ss05}{𝐀𝐆𝐑𝛂𝛘𝟐}}}
-\newpart{Characters of a finite group}
-Let $V$ and $W$ be complex representations of a finite group $G$.
-The inner product of their characters gives the dimension of the space
-of intertwining maps.
-\vspace{9pt}
-\eqsize{14}{\dim\Hom_G(V,W)=\frac1{|G|}\sum_{g\in G}\overline{\chi_V(g)}\,\chi_W(g).}
-\foot{Intreccio and Intreccio Math\enspace ·\enspace Shared Latin forms and figures}
-
-\newpage
-\entry{Script ell}{Four text styles and a length function}
-\pagehead{letters in mathematics}{Script ell in text and mathematics}
-\tagline{Regular, italic, bold and bold italic}
-{\fontsize{42}{47}\selectfont
-\hbox to\linewidth{lℓ1\hfil\textit{lℓ1}\hfil\textbf{lℓ1}\hfil\textbf{\textit{lℓ1}}}}
-\newpart{Letters and accents}
-\newcommand{\ellrow}{\hbox to\linewidth{ℓ-adic sheaves\hfil ℓ(ω)\hfil αβγ\hfil ℓ̂\enspace ℓ́\enspace ℓ̣\hfil ℂ ℚ ℝ ℤ}}
-{\fontsize{16}{26}\selectfont
-\ellrow{\itshape\ellrow}{\bfseries\ellrow}{\bfseries\itshape\ellrow}}
-\newpart{The length function}
-Let $W$ be a finite Weyl group with a choice of positive roots $\Phi^+$.
-The length of $w\in W$ counts the positive roots that $w$ sends to negative roots.
-\vspace{9pt}
-\eqsize{15}{\len(w)=\#\{\alpha\in\Phi^+\mid w(\alpha)\in-\Phi^+\}.}
-\vspace{9pt}
-For the longest element $w_0$, we have $\len(w_0w)=\len(w_0)-\len(w)$.
-\newpart{Operators, indices and mathematical accents}
-\eqsize{19}{\ell\quad\len(w)\quad\mathrm{GL}_{\ell}\quad
-  \overline{\mathbb{Q}}_{\ell}\quad \ell_i^2\quad
-  \hat{\ell}\quad\widetilde{\ell}\quad X_{Y_\ell}}
-\newpart{Three forms of the letter l}
-{\fontsize{13}{19}\selectfont
-\hbox to\linewidth{Italic $l$\hfil Script ell $\ell$\hfil Calligraphic $\symscr{l}$}}
-\foot{The length function and the letter ℓ}
-
-\newpage
-\entry{Euler Script}{Capitals and alternate alphabets}
-\pagehead{mathematical alphabets}{Euler Script}
-\tagline{regular}
-{\fontsize{24}{30}\selectfont
-\showline{\symcal{ABCDEFGHIJKLM}}\vspace{10pt}
-\showline{\symcal{NOPQRSTUVWXYZ}}}
-\newpart{bold}
-{\fontsize{23}{30}\selectfont
-\showline{\symbfscr{ABCDEFGHIJKLM}}\vspace{10pt}
-\showline{\symbfscr{NOPQRSTUVWXYZ}}}
-\newpart{Three drawings of the same capitals}
-{\fontsize{26}{35}\selectfont
-\newcommand{\scriptrow}[2]{\hbox to\linewidth{\makebox[28mm][l]{\tinyhead{#1}}%
-  \mathsample{#2}{𝒜 ℬ ℱ ℋ ℒ ℳ 𝒫 𝒮 𝒯}\hfil}}
-\scriptrow{default}{}
-\scriptrow{ss03}{RawFeature=+ss03}
-\scriptrow{ss08}{RawFeature=+ss08}}
-\newpart{Lowercase script}
-\comparison{default}{ss08}{\mathsample{}{𝒶𝒷𝒸𝒹ℯ𝒻ℊ}}{\mathsample{RawFeature=+ss08}{𝒶𝒷𝒸𝒹ℯ𝒻ℊ}}
-\newpart{a short exact sequence}
-{\fontsize{15}{21}\selectfont
-\showline{0\longrightarrow\mathcal I_Z\longrightarrow\mathcal O_X
-\longrightarrow i_*\mathcal O_Z\longrightarrow 0}}
-\foot{Euler Script\enspace ·\enspace Regular and bold capitals with alternate forms}
-
-\newpage
-\entry{Double-struck}{Probability and expectation}
-\pagehead{mathematical alphabets}{Double-struck}
-\tagline{capitals and lowercase}
-{\fontsize{19}{26}\selectfont
-\showline{\symbb{ABCDEFGHIJKLM}\qquad\symbb{NOPQRSTUVWXYZ}}
-\vspace{9pt}
-\showline{\symbb{abcdefghijklm}\qquad\symbb{nopqrstuvwxyz}}}
-\newpart{figures and letterlike symbols}
-{\fontsize{17}{22}\selectfont
-\showline{\symbb{0123456789}\qquad\mathbb{N}\quad\mathbb{Z}\quad\mathbb{Q}\quad\mathbb{R}\quad\mathbb{C}}}
+{\sz{24}{26}\color{plum}Contents\par}
+\vspace{8pt}\hair\vspace{8pt}
+{\sz{12}{26.4}
+\tocpair{3}{4}{Memoir}{The blue thread}
+\tocrow{5}{Hồi ký}{Tên một màu xanh}
+\tocpair{6}{7}{Editorial}{The Last Bus Home}
+\tocpair{8}{9}{Popular science}{The missing notes}
+\tocrow{10}{Recipe}{Cardamom shortbread}
+}
+\vspace{10pt}\hair\vspace{8pt}
+{\sz{12}{26.4}
+\tocpair{11}{12}{Analysis}{Heat on a circle}
+\tocpair{13}{14}{Number theory}{A circle through sixteen points}
+\tocpair{15}{16}{Higher category theory}{Turning a square}
+\tocpair{17}{18}{Geometric representation theory}{The fibre over zero}
+}
 \vfill
-\comparison{default}{ss01}{\mathsample{}{ℂℝℤ𝕒𝕪𝟙}}{\mathsample{RawFeature=+ss01}{ℂℝℤ𝕒𝕪𝟙}}
-\newpart{Probability and expectation}
-For a random variable $X$ on a finite probability space, write $S$ for
-its set of values. The mean is a weighted sum.
-\vspace{9pt}
-\eqsize{16}{\mathbb E[X]=\sum_{x\in S}x\,\mathbb P(X=x)\qquad
-\sum_{x\in S}\mathbb P(X=x)=1}
-\newpart{The indicator of an event}
-The indicator $\symbb{1}_A$ is $1$ on $A$ and $0$ elsewhere. Its mean is the probability of $A$.
-\vspace{9pt}
-\eqsize{16}{\mathbb E[\symbb{1}_A]=\mathbb P(A)\qquad
-\mathbb E[\symbb{1}_A X]=\sum_{x\in S}x\,\mathbb P(A\cap\{X=x\})}
-\foot{STIX Two Math forms with strengthened downstrokes}
-
-\newpage
-\entry{Fraktur}{Three optical sizes}
-\pagehead{mathematical alphabets}{Fraktur}
-\tagline{regular}
-{\fontsize{18}{24}\selectfont
-\showline{\symfrak{ABCDEFGHIJKLM}\qquad\symfrak{NOPQRSTUVWXYZ}}
-\vspace{6pt}
-\showline{\symfrak{abcdefghijklm}\qquad\symfrak{nopqrstuvwxyz}}}
-\newpart{bold}
-{\fontsize{18}{24}\selectfont
-\showline{\symbffrak{ABCDEFGHIJKLM}\qquad\symbffrak{NOPQRSTUVWXYZ}}
-\vspace{6pt}
-\showline{\symbffrak{abcdefghijklm}\qquad\symbffrak{nopqrstuvwxyz}}}
-\newpart{Three optical sizes shown at the same point size}
-% LuaLaTeX numbers the two ssty alternates from zero.
-\threecol{\tinyhead{body}}{\tinyhead{script}}{\tinyhead{nested script}}
-\vspace{7pt}
-{\fontsize{32}{38}\selectfont
-\threecol{\mathsample{}{𝔐𝔞𝔪𝔭}}{\mathsample{RawFeature={+ssty=0}}{𝔐𝔞𝔪𝔭}}%
-  {\mathsample{RawFeature={+ssty=1}}{𝔐𝔞𝔪𝔭}}}
-\medskip
-In smaller indices the letters grow wider in proportion to their height.
-Compare the arches of $\mathfrak m$ across the three sizes.
-\newpart{Localization at a prime}
-Let $\mathfrak p$ be a prime ideal of a commutative ring $A$. The local ring
-$A_{\mathfrak p}$ has maximal ideal $\mathfrak p A_{\mathfrak p}$ and residue field
-$\kappa(\mathfrak p)$.
-\vspace{10pt}
-\eqsize{17}{\mathfrak m_{A_{\mathfrak p}}=\mathfrak p A_{\mathfrak p}
-   \qquad\kappa(\mathfrak p)=A_{\mathfrak p}/\mathfrak m_{A_{\mathfrak p}}}
-\newpart{The fiber of a module}
-\eqsize{17}{M\otimes_A\kappa(\mathfrak p)\;\cong\;
-  M_{\mathfrak p}\big/\mathfrak m_{A_{\mathfrak p}} M_{\mathfrak p}}
-\foot{Regular Fraktur\enspace ·\enspace Optical variants for two levels of indices}
-
-\newpage
-\entry{Indices and accents}{Spacing, dots and spanning marks}
-\pagehead{positioning}{Indices and accents}
-\tagline{Fitting the index to the letter}
-\eqsize{27}{T_i\quad V_i\quad f_i\quad g_i\quad x_j\quad y_j\quad
- \mathbf{y}_j\quad\mathbb{y}_j}
-\vspace{12pt}
-\eqsize{20}{T_i^2\quad V_i^2\quad f_i^2\quad g_i^2\quad x_j^2\quad y_j^2\quad
- \mathbf{y}_j^2\quad\mathbb{y}_j^2}
-\newpart{Two levels of indices}
-\eqsize{17}{x_{i_j}^{n_k}\qquad T^{p,q}_{i_1\ldots i_r}\qquad
- A_{\alpha_{i_j}}^{\beta^{n+1}}\qquad
- \sum_{0\leq i_1<\cdots<i_r\leq n}a_{i_1}\cdots a_{i_r}}
-\newpart{Accents over the curve of f}
-\eqsize{21}{\hat f\qquad\hat{\symbfit f}\qquad\hat{\symup f}\qquad
- \hat{\symbfup f}\qquad \hat f_i'\qquad X_{\hat f}\qquad X_{i_{\hat f}}}
-\newpart{The dot gives way to the accent}
-\eqsize{22}{i\;\hat i\;\bar i\;\tilde i\qquad j\;\hat j\;\bar j\;\tilde j
- \qquad\hat{\symfrak i}\;\tilde{\symfrak j}\qquad\hat{\symbb i}\;\tilde{\symbb j}}
-\newpart{Spanning marks}
-\eqsize{17}{\widehat{XYZ}\qquad\widetilde{f\circ g}\qquad
- \overrightarrow{AB}\qquad\overline{\mathbb Q}_\ell}
-\vspace{12pt}
-\eqsize{15}{\overbrace{a_1+\cdots+a_m}^{m\text{ terms}}\; +\;
- \underbrace{b_1+\cdots+b_n}_{n\text{ terms}}}
-\foot{Intreccio Math with the intreccio package\enspace ·\enspace Script spacing and accent placement}
-
-\newpage
-% IV. Operators and scalable symbols
-\guidepart{IV}{Operators and scalable symbols}
-\entry{Letters and operators}{From capitals to sums and products}
-\pagehead{forms and scales}{Letters and operators}
-\tagline{Capitals and their companions}
-{\fontsize{32}{37}\selectfont
-\hbox to\linewidth{H\hfil I\hfil Π\hfil $\prod$\hfil $\coprod$\hfil Z\hfil Σ\hfil $\sum$\hfil \textit{f}\hfil $\int$}}
-\newpart{Type on the line}
-For a finite family of vector spaces $V_i$, the canonical map
-$\bigoplus_{i\in I} V_i\to\prod_{i\in I} V_i$ is an isomorphism.
-If the $V_i$ are finite dimensional, then
-$\dim\bigl(\bigoplus_i V_i\bigr)=\sum_i\dim V_i$.\par
-\newpart{Larger operators}
-\eqsize{15}{\bigoplus_{i=1}^n V_i \qquad \bigotimes_{i=1}^n V_i
-   \qquad\prod_{i=1}^n X_i \qquad \coprod_{i=1}^n X_i}
-\vspace{13pt}
-\eqsize{15}{\bigcap_{\alpha\in A} U_\alpha \qquad
- \bigcup_{\alpha\in A} U_\alpha \qquad
- \bigwedge_{j\in J}p_j \qquad \bigvee_{j\in J}p_j}
-\newpart{A graded tensor product}
-For graded vector spaces $V$ and $W$, taking the degree $n$ component gives
-\vspace{7pt}
-\eqsize{15}{(V\otimes W)_n=\bigoplus_{i+j=n} V_i\otimes W_j.}
-\newpart{Indices within indices}
-\eqsize{16}{q^{\sum_i a_i}\qquad
-  U_{\bigcap_j S_j}\qquad
-  f_{\prod_i n_i}^{\sum_j m_j}\qquad
-  \bigl(X_{\alpha_i}\bigr)_{i\in I}}
-\foot{Capital letters, sums and products}
-
-\newpage
-\entry{The integral family}{Contours, terminals and limits}
-\pagehead{analysis}{The integral family}
-\tagline{Simple and multiple integrals}
-\eqsize{23}{\int\enspace\iint\enspace\iiint\enspace\iiiint\quad\oint\enspace\oiint\enspace\oiiint}
-\vfill
-\comparison{default}{round ends · ss07}%
-  {\mathsample{}{∫ ∬ ∮ ∯}}{\mathsample{RawFeature=+ss07}{∫ ∬ ∮ ∯}}
-\newpart{An integral in the text}
-Let $f$ be continuous on $[a,b]$. If $F(x)=\int_a^x f(t)\mkern1.5mu dt$,
-then $F'(x)=f(x)$ for every $x$ in the open interval $(a,b)$.
-\newpart{Side limits and stacked limits}
-\eqsize{16}{\int_a^b f(t)\mkern1.5mu dt\qquad\int\limits_a^b f(t)\mkern1.5mu dt
-  \qquad\oint_\gamma \omega\qquad\oint\limits_{\partial D}\omega}
-\newpart{A family of contours}
-For the positively oriented circle $C_r$ of radius $r>0$ about the origin
-and any integer $n$, the residue theorem gives
-\vspace{7pt}
-\eqsize{16}{\frac{1}{2\pi i}\oint_{C_r} z^n\mkern1.5mu dz=
-  \begin{cases}1 & n=-1,\\0& n\ne-1.\end{cases}}
-\newpart{Specialized notation}
-\eqsize{22}{\intbar\quad\intBar\quad\fint\quad\cirfnint
-\quad\ointctrclockwise\quad\varointclockwise\quad\sumint}
-\foot{Integration along paths, on surfaces and in higher dimensions}
-
-\newpage
-\entry{Signs and delimiters}{Relations, arrows and nested fences}
-\pagehead{structures}{Signs and delimiters}
-\tagline{the math axis}
-\showline{a+b\quad a-b\quad a\pm b\quad a\mp b\quad a\times b\quad a\div b\quad a\cdot b\quad a\circ b}
-\par\vspace{7pt}
-\showline{x=y\quad x\neq y\quad x\sim y\quad x\simeq y\quad x\equiv y\quad x\approx y\quad x\le y\quad x\ge y}
-\par\vspace{7pt}
-\showline{A\cap B\quad A\cup B\quad A\subseteq B\quad x\notin A\quad A\oplus B\quad A\otimes B\quad A\odot B}
-\vfill
-\comparison{default}{larger signs · ss11}%
-  {\mathsample{}{+ × = ≤ ∈}}{\mathsample{RawFeature=+ss11}{+ × = ≤ ∈}}
-\newpart{nested fences}
-\showline{\bigl(x\bigr)\quad\Bigl(x\Bigr)\quad\biggl(\frac{a}{b}\biggr)\quad
- \Biggl(\frac{a_i^2}{b_j^2}\Biggr)\qquad
- \left\langle\begin{bmatrix}a&b\\ c&d\end{bmatrix},
- \begin{bmatrix}w&x\\ y&z\end{bmatrix}\right\rangle}
-\par\vspace{9pt}
-\showline{\left\{\frac{p}{q}\;\middle|\;p,q\in\symbf Z,\ q\ne0\right\}\quad
-  \left\lfloor\frac{n}{2}\right\rfloor+
-  \left\lceil\frac{n}{2}\right\rceil=n\quad(n\in\symbf Z)}
-\newpart{paths and exact sequences}
-\showline{A\hookrightarrow B\twoheadrightarrow C\quad
- x\mapsto x^2\quad X\longleftrightarrow Y\quad P\implies Q\quad P\iff Q}
-\par\vspace{9pt}
-\showline{\cdots\longrightarrow H^i(X)\xrightarrow{f^*}H^i(Y)
- \xrightarrow{\partial}H^{i+1}(X,Y)\longrightarrow\cdots}
-\newpart{The parallelogram identity}
-\eqsize{14}{\left\|\frac{u+v}{2}\right\|^2+
-           \left\|\frac{u-v}{2}\right\|^2
-     =\frac{\|u\|^2+\|v\|^2}{2}}
-\foot{Binary operators, relations, arrows and variable-height fences}
-
-\newpage
-\entry{Radicals}{From a letter to a determinant}
-\pagehead{radicals}{From a letter to a determinant}
-\tagline{Reading size}
-The cube root $\sqrt[3]{t}$ and the $n$th root $\sqrt[n]{t}$ agree at $t=1$. For $x>0$ the composition $\sqrt[p]{\sqrt[q]{x}}$ is $\sqrt[pq]{x}$, with $p,q$ positive integers.
-\newpart{Power means}
-For positive $a_1,\ldots,a_n$ the geometric, arithmetic and quadratic means satisfy
-\par\vspace{6pt}
-\showline{\sqrt[n]{\prod_{i=1}^n a_i}
-  \le \frac1n\sum_{i=1}^n a_i
-  \le \sqrt{\frac1n\sum_{i=1}^n a_i^2}.}
-\newpart{Weighted means}
-For $w_i>0$ and positive integers $p<q$ the corresponding inequality is
-\par\vspace{7pt}
-\showline{\sqrt[p]{\dfrac{\sum\limits_{i=1}^n w_i a_i^{p}}{\sum\limits_{i=1}^n w_i}}
- \;\le\; \sqrt[q]{\dfrac{\sum\limits_{i=1}^n w_i a_i^{q}}{\sum\limits_{i=1}^n w_i}}
- \;\le\;\max_{1\le i\le n}a_i.}
-\newpart{A stretched radical}
-For a positive definite matrix $A$ of order five the geometric mean of its eigenvalues is bounded by their arithmetic mean.
-\par\vspace{6pt}
-\showline{\sqrt[5]{\det\!\begin{pmatrix}
- a_{11}&a_{12}&a_{13}&a_{14}&a_{15}\\
- a_{21}&a_{22}&a_{23}&a_{24}&a_{25}\\
- a_{31}&a_{32}&a_{33}&a_{34}&a_{35}\\
- a_{41}&a_{42}&a_{43}&a_{44}&a_{45}\\
- a_{51}&a_{52}&a_{53}&a_{54}&a_{55}
- \end{pmatrix}}\;\le\;\frac15\,\tr(A).}
-\foot{A fifth root over a determinant \enspace ·\enspace OpenType MATH}
-
-\newpage
-% V. Mathematics in print
-\guidepart{V}{Mathematics in print}
-\entry{Fourier series}{Coefficients on the circle}
-\pagehead{analysis}{Fourier series on the circle}
-\tagline{One turn around the circle}
-\tline{12}{17}{Measure angles in turns, so that $x$ and $x+1$ mark the same
-point. A smooth function $f$ on the circle then gives a periodic function
-on the line. Its $k$th Fourier coefficient is}
-\vspace{10pt}
-{\color{green}\eqsize{17}{\widehat f(k)=\int_0^1 f(x)e^{-2\pi ikx}\mkern1.5mu dx.}}
-\newpart{Decay of the coefficients}
-\textbf{Proposition.}\enspace\textit{The Fourier series of a smooth function on
-the circle converges absolutely and uniformly to the function.}
-\par\medskip
-\textbf{\textit{Proof.}}\enspace Integration by parts gives $\widehat{f'}(k)=2\pi ik\widehat f(k)$.
-The terms at the two endpoints cancel by periodicity. Repeating the
-argument gives, for $m\geq 1$ and $k\ne 0$,
-\par\vspace{8pt}
-\eqsize{14}{|\widehat f(k)|\le
- \frac{1}{(2\pi |k|)^m}\int_0^1\left|f^{(m)}(x)\right|\mkern1.5mu dx.}
-\par\medskip
-For $m=2$ the bound is summable over $k\ne0$, so the series converges
-absolutely and uniformly. Its sum has the same Fourier coefficients as
-$f$. By uniqueness,
-\par\vspace{8pt}
-\eqsize{14}{f(x)=\sum_{k\in\mathbb Z}\widehat f(k)e^{2\pi ikx}.\qquad\Umathchar 0 0 "25A1}
-\newpart{A subsequence}
-Suppose $k_0<k_1<\cdots$ are positive integers. Restricting the sum in
-Parseval’s identity gives
-\par\vspace{8pt}
-\eqsize{13}{\sum_{j=0}^{\infty}\left|\widehat f(k_j)\right|^2
- \le \sum_{k\in\mathbb Z}\left|\widehat f(k)\right|^2
- =\int_0^1|f(x)|^2\mkern1.5mu dx.}
-\foot{Proposition and proof\enspace ·\enspace Accents, primes and two levels of indices}
-
-\newpage
-\entry{A Gaussian on the circle}{The heat kernel and its trace}
-\pagehead{analysis}{A Gaussian on the circle}
-\tagline{Fourier coefficients}
-Wrap a Gaussian around the same circle. For $t>0$ and $x\in\mathbb R$, put
-\par\vspace{6pt}
-\showline{K_t(x)=\frac{1}{\sqrt{4\pi t}}\sum_{m\in\mathbb Z}
-       \exp\!\left(-\frac{(x+m)^2}{4t}\right).}
-\par\vspace{7pt}
-The Gaussian decays fast enough to integrate term by term. With $u=x+m$, the intervals $[m,m+1]$ fit together to cover the real line.
-\begin{align*}
- \widehat K_t(n)&=\int_0^1 K_t(x)e^{-2\pi inx}\mkern1.5mu dx\\
- &=\frac1{\sqrt{4\pi t}}\int_{\mathbb R}
-          e^{-u^2/(4t)}e^{-2\pi inu}\mkern1.5mu du
-  = e^{-4\pi^2 n^2t}.
-\end{align*}
-\newpart{The heat equation}
-For $t\geq\varepsilon>0$ the Fourier series and its differentiated series converge uniformly. This gives a smooth kernel satisfying
-\par\vspace{6pt}
-\showline{K_t(x)=1+2\sum_{n=1}^{\infty}e^{-4\pi^2n^2t}\cos(2\pi nx),
- \qquad \partial_t K_t=\partial_x^2 K_t.}
-\newpart{A trace identity}
-At $x=0$ the two expansions give
-\par\vspace{6pt}
-{\color{green}\eqsize{14}{\sum_{n\in\mathbb Z}e^{-4\pi^2n^2t}
-     =\frac{1}{\sqrt{4\pi t}}\sum_{m\in\mathbb Z}e^{-m^2/(4t)}.}}
-\par\vspace{8pt}
-Thus the trace of the heat operator on a circle of circumference one is asymptotic to $(4\pi t)^{-1/2}$ as $t\downarrow 0$.
-\foot{Nested powers, radicals, integrals and aligned equalities}
+{\sz{9.4}{12.2}\color{muted}\itshape Select a title to open it. Select Intreccio at the top of any example to return here.\par}
+\finishpage
+\input{trama/reading.tex}
+\input{trama/science.tex}
+\input{trama/mathematics.tex}
 \end{document}
