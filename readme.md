@@ -102,6 +102,10 @@ h1         { font: 3.2rem/1.08 "Intreccio Display", serif; }
 | `pnum`, `tnum` | Proportional or tabular figures |
 | `sups`, `sinf`, `dnom` | Superscript, scientific subscript or denominator digits |
 | `swsh` | Long-tailed *Q* with a shorter variant for tight spacing |
+| `ss02` | Alternate sharp S (ß and ẞ) |
+| `ss09` | Alternate question mark (?) |
+
+Text ligatures provide caret stops between the original letters. Applications can use them when placing the cursor or selecting part of a ligature. The two text stylistic sets work independently. For example, `font-feature-settings: "ss02" 1` leaves the question mark in *Straße?* unchanged. Math has its own stylistic sets.
 
 ### Intreccio Math
 
@@ -143,9 +147,9 @@ Intreccio Math draws on EB Garamond Math, [Garamond-Math](https://ctan.org/pkg/g
 
 ## Building from source
 
-**Version 2.0** · [Release notes and upgrade instructions](changelog.md)
+**Unreleased** · [Changes since 2.0](changelog.md)
 
-The release tag is `2.0`. To reproduce its fonts from this source use `python build.py --version=2.0`. For the complete release, including the PDFs, use the CI command below.
+This checkout contains the next development build. Use the [2.0 tag](https://github.com/quoc-ho/Intreccio/tree/2.0) to reproduce the published release. For the current font storage and comparison procedure, see [Verifying a structural change](workshop/Structural-audit.md).
 
 For outline work see [Editing a family of drawings](workshop/Constructions.md). The guide covers the two relationship maps, shared profiles, partial-curve illustrations and the independent drawing tests.
 
@@ -164,10 +168,10 @@ For a release install LuaLaTeX with the packages in [the workflow](.github/workf
 
 ```sh
 python -m pip install -r tools/requirements.txt
-bash tools/ci.sh --version=2.0
+bash tools/ci.sh
 ```
 
-The release job compiles from scratch, checks the fonts, runs layout and optical selection tests, then typesets the bundled examples, guide, specimen and glyph index. It writes `dist/Intreccio-Fonts.zip` and the three public PDFs. A push of the tag `2.0` publishes the verified assets on GitHub with the label `2.0`. Branch builds and manual runs leave releases untouched. A manual workflow run also packages both offline readers in the separate `Intreccio-Review` artifact.
+The release job compiles from scratch, checks the fonts, runs layout and optical selection tests, then typesets the bundled examples, guide, specimen and glyph index. It writes `dist/Intreccio-Fonts.zip` and the three public PDFs. Pushing a release tag publishes the verified assets on GitHub under that tag. Branch builds and manual runs leave releases untouched. A manual workflow run also packages both offline readers in the separate `Intreccio-Review` artifact.
 
 ### Build versions
 
@@ -177,7 +181,7 @@ Both `python build.py` and `bash tools/ci.sh` accept `--version`. Each invocatio
 |---|---|
 | GitHub Actions on a tag | Exact tag name from `GITHUB_REF_NAME`, including any leading `v` |
 | Other GitHub Actions runs | Full commit SHA from `GITHUB_SHA`. On a pull request this identifies the merge commit tested by the workflow. |
-| Either command with `--version` | The supplied text, for example `2.0` |
+| Either command with `--version` | The supplied text, for example `proof-january` |
 | Either command without `--version` | Current UTC date and time, for example `2027-01-01T03:04:05Z` |
 
 The workflow passes the value explicitly. Local builds use the UTC default even inside a Git checkout. No Git executable or repository is needed to build a downloaded source archive. `SOURCE_DATE_EPOCH` controls reproducible file timestamps independently of the version.
@@ -190,9 +194,9 @@ python build.py --version="$(git rev-parse HEAD)" --jobs 4
 bash tools/ci.sh --version="$(cat build/VERSION.txt)"
 ```
 
-Find the exact label in `VERSION.txt` at the root of the build or the extracted ZIP. For tag `2.0`, OpenType name ID 5 reads `Version 2.0`, CFF records `2.0` and the WOFF2 header records major 2 and minor 0. Other labels follow a numeric prefix in name ID 5. Name ID 3 identifies each version and face. The fixed-point `head.fontRevision` and integer WOFF2 header fields cannot store a hash or timestamp. Those builds use the design revision `2.000` in numeric fields. Numeric tags that fit the family’s existing convention also update these fields. For example, `v2.3.4` gives revision `2.304`. The text label stays intact for other tag formats.
+Find the exact label in `VERSION.txt`, OpenType name ID 3 and the documentation. Name ID 5 starts with a numeric version and includes the build label. The CFF version preserves ASCII labels and percent-encodes non-ASCII labels. Git hashes and UTC times have no release number. These builds use `0.000` as the numeric placeholder in name ID 5, the fixed-point `head.fontRevision` and the WOFF2 header. Numeric tags that fit the family’s convention supply the actual revision. For example, `v2.3.4` gives `2.304`. Use the development fonts by file path to avoid a conflict with an installed release.
 
-Verify the actual files with `sha256sum -c fonts.sha256` in the extracted ZIP or build directory. For tag `2.0` the checksums also match the [independent reference hashes](tests/fonts.sha256) directly. For other builds, CI validates the requested version on all 36 fonts, restores only the reference version fields on temporary copies and checks their hashes against that list. For a byte-for-byte comparison of two builds, pass the same explicit version and use the pinned tools.
+Verify the actual files with `sha256sum -c fonts.sha256` in the extracted ZIP or build directory. CI validates the requested version on all 36 fonts and restores only version fields on temporary copies before comparing them with the [independent reference hashes](tests/fonts.sha256). The internal comparison label is `unreleased`. To compare two builds byte for byte, use the same explicit version and the pinned tools.
 
 When changing a feature, update its [guide examples](doc/intreccio.tex) in the same change. The [guide checks](tests/readme.md#maintaining-the-illustrated-guide) compare the typeset pages with the fonts and package in the release.
 

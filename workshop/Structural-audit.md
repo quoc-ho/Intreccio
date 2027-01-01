@@ -2,7 +2,27 @@
 
 An approved family has 20 OpenType files and 16 web files. The independent acceptance list is [tests/fonts.sha256](../tests/fonts.sha256). Keep it outside any routine that generates new baselines. Use the same explicit [build version](../readme.md#build-versions) for both builds. With the reference version, a difference anywhere in these files, including layout, order or metadata, fails the check.
 
-For the 2.0 reference, run `python build.py --version=2.0` and then `(cd build && sha256sum -c ../tests/fonts.sha256)`. The [release checks](../tests/readme.md) cover the current sources.
+For the current development reference, run `python build.py --version=unreleased` and then `(cd build && sha256sum -c ../tests/fonts.sha256)`. The [release checks](../tests/readme.md) cover the current sources.
+
+## Checking the packed fonts
+
+Edit the usual masters and construction sources. The compiler packs their results in two places.
+
+- [compact.py](../src/compact.py) groups left glyphs by their adjustment rows. In each block, right glyphs can share a column only when every value agrees, including zero. The class tables have disjoint left coverage. Explicit exceptions keep precedence. Distinct initial glyphs can move to different blocks for contextual accents, while the rules for each initial glyph keep their order.
+- [compact_cff.py](../src/compact_cff.py) shares byte-identical runs of whole Type 2 drawing operations within a face. The caller retains the first operation, hints and masks. Local subroutines return with an empty operand stack and never call another subroutine. The text OTF and its WOFF2 use the same CFF programs.
+
+Run these checks from the repository root after building. Use a fresh temporary directory and only load a tree you generated yourself.
+
+```sh
+python tests/text_integrity.py build
+work=$(mktemp -d)
+python workshop/tree.py "$work/tree.pkl"
+python workshop/validate.py "$work/tree.pkl" build
+```
+
+The first check decodes every CFF width and verifies metrics, features and ligature carets. The other two independently reconstruct the editable contours, check every compiled path and advance, and compare the non-head tables of the web and desktop forms.
+
+For a new packing change, freeze a comparison build before changing the compiler. Compare the expanded CFF bytecode including hints. Compare explicit pairs in order and expand the class rows over the full right glyph set, preserving the distinction between zero adjustment and no match. Compare contextual rules by first glyph, including order and lookup references. Check all remaining layout data, shaping and rasterization before changing the reference list. A changed hash alone cannot establish equivalence.
 
 ## Scope of the stored evidence
 

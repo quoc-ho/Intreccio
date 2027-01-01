@@ -3,6 +3,8 @@
 from pathlib import Path
 import json
 from build_version import REFERENCE, stamp
+from compact import context_order, optical_tables, pack_class_tail
+from compact_cff import share
 from serifs import resolve
 
 from fontTools.cffLib.specializer import specializeProgram
@@ -287,10 +289,12 @@ def mark_kerning(font, master):
         lookups.append(buildLookup(buildSinglePos(records, glyph_ids)))
 
     # Keep the offsets inside each format 1 subtable within 16 bits.
-    # A first glyph belongs to just one block, so a triple can match only once.
+    # Each distinct rule and its offset use 18 bytes at most. Leave room
+    # for the header, coverage and rule sets. Each first glyph is in one block.
     groups, names, count = [], [], 0
-    for first, items in rules.items():
-        if names and count + len(items) > 2800:
+    for first in context_order(rules):
+        items = rules[first]
+        if names and count + len(items) > 3500:
             groups.append(names)
             names, count = [], 0
         names.append(first)
@@ -482,7 +486,7 @@ def text_symbols(font, master):
     # Keep the complete accent above or below the ligature's ink, including
     # the arm of a preceding f. Use the measured right edge for wraparound
     # marks. The two overlay marks have separate placement rules.
-    from fontTools.otlLib.builder import buildMarkLigPosSubtable
+    from fontTools.otlLib.builder import buildLigCaretList, buildMarkLigPosSubtable
 
     components = {
         entry.LigGlyph: [first, *entry.Component]
@@ -491,7 +495,7 @@ def text_symbols(font, master):
         for first, entries in getattr(getattr(st, "ExtSubTable", st), "ligatures", {}).items()
         for entry in entries
     }
-    ligatures = {}
+    ligatures, carets = {}, {}
     for name, cls in classes.items():
         if cls != 2:
             continue
@@ -503,8 +507,13 @@ def text_symbols(font, master):
         widths = [font["hmtx"][c][0] for c in letters]
         overlap = (sum(widths) - font["hmtx"][name][0]) / (len(letters) - 1)
         parts = []
+        carets[name] = []
         for j, c in enumerate(letters):
             dx = sum(widths[:j]) - j * overlap
+            # The component origin on the baseline also divides the
+            # adjacent stems. Keep fractional positions for mark attachment.
+            if j:
+                carets[name].append(round(dx))
             anchors = {}
             for idx, y in enumerate((top, bottom)):
                 a = old_bases[c][idx]
@@ -515,6 +524,9 @@ def text_symbols(font, master):
             anchors[4] = buildAnchor(ceil(x1) + 50, top)
             parts.append(anchors)
         ligatures[name] = parts
+    if getattr(getattr(font["GDEF"].table, "LigCaretList", None), "LigGlyphCount", 0):
+        raise ValueError("Resolve existing ligature carets before replacing them")
+    font["GDEF"].table.LigCaretList = buildLigCaretList(carets, {}, ids)
     accents = {n: v for n, v in marks.items() if v[0] != 2}
     ligature_marks = buildMarkLigPosSubtable(accents, ligatures, ids)
     add_lookup(font, "GPOS", "mark", buildLookup([ligature_marks]))
@@ -551,6 +563,7 @@ def layout(font, master):
                 class_pairs(sub, classes.pop(key))
             else:
                 individual_pairs(sub, pairs.pop(key), font.getReverseGlyphMap())
+        pack_class_tail(lookup, font.getReverseGlyphMap())
     if classes or pairs:
         raise ValueError("Unreferenced kerning subtable")
 
@@ -569,55 +582,13 @@ def layout(font, master):
     # The optical corrections are additive. Group identical rows and columns
     # so accented letters share a single value in the compiled font.
     if (master / "spacing.json").is_file():
-        from fontTools.otlLib.builder import buildPairPosClassesSubtable, buildLookup
+        from fontTools.otlLib.builder import buildLookup
 
         glyph_ids = font.getReverseGlyphMap()
         adjustments = read(master, "spacing")
         from fit import install
         install(font, adjustments)
-        grouped = {}
-        for left, values in adjustments.items():
-            row = tuple(sorted((n, x) for n, x in values.items() if x))
-            if row:
-                grouped.setdefault(row, []).append(left)
-        # Keep the broad right-hand coverage of math f out of sparse matrices.
-        # Left-side coverage is disjoint, so exactly one subtable can match.
-        math_master = (master / "corners.json").is_file()
-        blocks = list(grouped.items())
-        dense = [b for b in blocks if math_master and len(b[0]) > 80]
-        sparse = [b for b in blocks if not math_master or len(b[0]) <= 80]
-        batches = [dense[i:i + 8] for i in range(0, len(dense), 8)]
-        batches += [sparse[i:i + 56] for i in range(0, len(sparse), 56)]
-        if not math_master:
-            # Bound the class matrix size of each subtable. Group rows of
-            # similar density to avoid large, almost empty right-hand classes.
-            blocks.sort(key=lambda row: -len(row[0]))
-            batches, group, columns = [], [], set()
-            for row in blocks:
-                rhs = {name for name, value in row[0]}
-                if group and (len(group) >= 56 or
-                              (len(group) + 1) * len(columns | rhs) > 17300):
-                    batches.append(group)
-                    group, columns = [], set()
-                group.append(row)
-                columns.update(rhs)
-            if group:
-                batches.append(group)
-        subtables = []
-        for block in batches:
-            rows = [(dict(row), tuple(names)) for row, names in block]
-            cols = {}
-            for name in sorted({k for row, _ in rows for k in row}):
-                key = tuple(row.get(name, 0) for row, _ in rows)
-                cols.setdefault(key, []).append(name)
-            pairs = {}
-            for column, letters in cols.items():
-                for (_, left), value in zip(rows, column):
-                    if value:
-                        pairs[left, tuple(letters)] = (
-                            buildValue({"XAdvance": value}), None
-                        )
-            subtables.append(buildPairPosClassesSubtable(pairs, glyph_ids))
+        subtables = optical_tables(adjustments, glyph_ids)
         if subtables:
             add_lookup(font, "GPOS", "kern", buildLookup(subtables, flags=8))
 
@@ -714,6 +685,23 @@ def compile_face(master: Path, target: Path, *, math=False, version=None):
     fb.setupCFF(names[6], cfg["cff"], chars, cfg["private"])
     fb.setupMaxp()
     layout(font, master)
+    if not math:
+        # Each named optical family contains only WWS styles. Bit 8 is
+        # defined from OS/2 v4 onwards. Preserve the v5 optical ranges.
+        font["OS/2"].version = max(4, font["OS/2"].version)
+        font["OS/2"].fsSelection |= 1 << 8
+        # OS/2 v4 and v5 average all nonzero advances. Use integer
+        # division like Fontspector. The Math extension pieces are separate.
+        advances = [w for w, _ in font["hmtx"].metrics.values() if w]
+        font["OS/2"].xAvgCharWidth = sum(advances) // len(advances)
+        labels = {"ss02": "Alternate sharp S", "ss09": "Alternate question mark"}
+        for record in font["GSUB"].table.FeatureList.FeatureRecord:
+            if record.FeatureTag in labels:
+                params = ot.FeatureParamsStylisticSet()
+                params.Version = 0
+                params.UINameID = font["name"].addName(
+                    labels[record.FeatureTag], platforms=((3, 1, 0x409),))
+                record.Feature.FeatureParams = params
     if math:
         import math_accents
         from combining_letters import position
@@ -738,5 +726,6 @@ def compile_face(master: Path, target: Path, *, math=False, version=None):
     # Version fields belong to the build, not to individual optical masters.
     stamp(font, REFERENCE if version is None else version)
     target.parent.mkdir(parents=True, exist_ok=True)
+    share(font)
     font.save(target)
     print(f"{target.name}: {len(glyphs)} glyphs")

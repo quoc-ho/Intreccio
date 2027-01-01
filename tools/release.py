@@ -198,6 +198,7 @@ def main(work, version):
     otf = family / "otf"
     checks = [
         ("tests/versions.py",),
+        ("tests/text_integrity.py", family),
         ("src/verify.py", otf),
         ("tests/approved.py", family),
         ("tests/s_family.py", family),

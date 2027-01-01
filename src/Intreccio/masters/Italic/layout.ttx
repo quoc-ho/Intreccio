@@ -899,7 +899,7 @@
           </DefaultLangSys>
           <!-- LangSysCount=2 -->
           <LangSysRecord index="0">
-            <LangSysTag value=" MKD"/>
+            <LangSysTag value="MKD "/>
             <LangSys>
               <ReqFeatureIndex value="65535"/>
               <!-- FeatureCount=1 -->
@@ -907,7 +907,7 @@
             </LangSys>
           </LangSysRecord>
           <LangSysRecord index="1">
-            <LangSysTag value=" SRB"/>
+            <LangSysTag value="SRB "/>
             <LangSys>
               <ReqFeatureIndex value="65535"/>
               <!-- FeatureCount=1 -->

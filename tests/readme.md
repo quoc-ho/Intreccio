@@ -5,6 +5,7 @@ Run `bash tools/ci.sh` after installing `tools/requirements.txt` and LuaLaTeX. P
 | Command | Coverage |
 |---|---|
 | `(cd build && sha256sum -c fonts.sha256)` | Exact bytes of the versioned files in this build |
+| `python tests/text_integrity.py build` | Text feature labels, language tags, tabular pairs, WWS, ligature carets, Vietnamese small caps and decoded CFF advances in all 36 files |
 | `python tests/versions.py` | UTC fallback, exact tag and hash strings, safe TeX literals and the numeric WOFF2 header |
 | `python src/verify.py build/otf` | Body sources, generated outlines, OpenType tables, math layout, anchors and shared shapes |
 | `python tests/optical_sizes.py --web` | Optical mappings, math corner records and assemblies, shared forms, Greek and Vietnamese shaping and WOFF2 equivalence |
@@ -57,9 +58,9 @@ python workshop/math_ink.py build/otf work/alphabets
 
 ## Reference policy
 
-`tests/fonts.sha256` is the approved binary reference. A build with `python build.py --version=2.0` reproduces these hashes directly. For every other version, the release check validates the version in each font, restores the reference name IDs 3 and 5, CFF version, head revision and WOFF2 header in memory and compares with the same frozen hashes. The separate `build/fonts.sha256` records the actual files that ship. See [Build versions](../readme.md#build-versions).
+`tests/fonts.sha256` is the approved binary reference. A build with `python build.py --version=unreleased` reproduces these hashes directly. For every other version, the release check validates the version in each font, restores the reference name IDs 3 and 5, CFF version, head revision and WOFF2 header in memory and compares with the same frozen hashes. The separate `build/fonts.sha256` records the actual files that ship. See [Build versions](../readme.md#build-versions).
 
-For 2.0, the reference was derived from the last approved binaries by changing only version metadata. Restoring their previous metadata reproduced every original file byte for byte. The compiler takes its design revision from `REFERENCE` in [build_version.py](../src/build_version.py). Keep version fields out of individual master settings.
+The archived 2.0 tag has its own reference. The current list uses a fixed internal label, independent of any future public version. See the [packing checks](../workshop/Structural-audit.md) for the comparison with 2.0. Keep version fields out of individual master settings.
 
 The approved list belongs to the drawing review. Packaging changes should leave it untouched. For a deliberate design release, compare the candidate against an extracted approved build with `python tools/review.py --before ../approved`. Review the full lists of changed glyphs and component users and the effects on text, math and spacing. Update the reference only after accepting the font change. The build never updates it automatically.
 

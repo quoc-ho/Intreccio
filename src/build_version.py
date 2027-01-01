@@ -9,9 +9,8 @@ from urllib.parse import quote
 
 from fontTools.ttLib import TTFont
 
-# The design revision and exact tag used for tests/fonts.sha256.
-# The public build commands resolve their build label independently.
-REFERENCE = "2.0"
+# Internal comparison label only. Real builds use the CLI label or UTC.
+REFERENCE = "unreleased"
 
 
 def resolve(value=None):
@@ -29,7 +28,7 @@ def revision(version):
     if match and int(match[1]) <= 32767:
         return int(match[1]), 100 * int(match[2]) + int(match[3] or 0)
     # A source identifier has no numeric ordering. Never interpret a hash as a number.
-    return revision(REFERENCE)
+    return 0, 0  # An unnumbered development build, never a release claim.
 
 
 def fields(version, psname):
@@ -37,7 +36,8 @@ def fields(version, psname):
     numeric = f"{major}.{minor:03d}"
     # OpenType name 5 requires a numeric version. Retain every character of
     # the caller's label, including the leading v of a tag.
-    label = f"Version {version}" if version == REFERENCE else f"Version {numeric}; {version}"
+    plain_tag = version == f"{major}.{minor // 100}"
+    label = f"Version {version}" if plain_tag else f"Version {numeric}; {version}"
     unique = f"{version};INCH;{psname}"
     # CFF's String INDEX is byte based. The Windows names carry full Unicode.
     cff = version if version.isascii() else quote(version, safe="/+")

@@ -42,12 +42,14 @@ footer{border-top:1px solid var(--line);padding:1em 0 2em}
 </div></header>
 <main class="wrap">
 <form id="control">
-<textarea aria-label="Text to compare" id="copy" rows="2" maxlength="800" spellcheck="false">The office of Quảng Bình · 1847</textarea>
+<textarea aria-label="Text to compare" id="copy" rows="2" maxlength="800" spellcheck="false">The office of Quảng Bình · Straße? · 1847</textarea>
 <label>Size <input type="range" min="6" max="120" step=".5" value="28" id="size"> <output id="value" for="size"></output></label>
 <label>Style <select id="style"><option>Regular</option><option>Italic</option><option>Bold</option><option>Bold Italic</option></select></label>
 <label>View <select id="mode"><option>Compare all</option><option>Automatic</option><option>Body only</option></select></label>
 <label><input type="checkbox" id="kern" checked> Kerning</label>
 <label><input type="checkbox" id="swsh"> Swash Q</label>
+<label><input type="checkbox" id="ss02"> Alternate ß and ẞ</label>
+<label><input type="checkbox" id="ss09"> Alternate ?</label>
 <label><input type="checkbox" id="caps"> Small caps</label>
 <label><input type="checkbox" id="old"> Old-style figures</label>
 <label><input type="checkbox" id="liga" checked> Ligatures</label>
@@ -90,7 +92,8 @@ function render(){
     Object.assign(sample.style,{fontSize:pt+'pt',fontWeight:style.includes('Bold')?'700':'400',
       fontStyle:style.includes('Italic')?'italic':'normal',
       fontKerning:get('kern').checked?'normal':'none',
-      fontFeatureSettings:get('swsh').checked?'"swsh" 1':'normal',
+      fontFeatureSettings:['swsh','ss02','ss09'].filter(tag=>get(tag).checked)
+        .map(tag=>'"'+tag+'" 1').join(', ')||'normal',
       fontVariantCaps:get('caps').checked?'small-caps':'normal',
       fontVariantNumeric:get('old').checked?'oldstyle-nums proportional-nums':'lining-nums',
       fontVariantLigatures:get('liga').checked?'common-ligatures':'none'});

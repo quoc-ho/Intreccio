@@ -94,7 +94,7 @@
   "bar": [203,70,[["opt/Regular/bar.1",68,-21]]],
   "braceright": [480,93,[["opt/Regular/braceright.1",90,121]]],
   "asciitilde": [496,40,[["opt/Regular/asciitilde.1",38,319]]],
-  "uni00A0": [246,0,[]],
+  "uni00A0": [232,0,[]],
   "exclamdown": [235,59,[["opt/Regular/exclamdown.1",58,393],["opt/Regular/exclamdown.2",64,-227]]],
   "cent": [439,41,[["opt/Regular/cent.1",39,114],["opt/Regular/cent.2",121,414]]],
   "sterling": [840,53,[["opt/Regular/sterling.1",51,642]]],

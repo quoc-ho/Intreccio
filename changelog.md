@@ -1,5 +1,13 @@
 # Intreccio and Intreccio Math
 
+## Unreleased
+
+- Matched the four Regular nonbreaking spaces to their word spaces. Corrected Body Bold’s tabular eight and the Display Bold pairs *40* and *44*. Recheck columns and lines containing these combinations in existing documents.
+- Separated the sharp S and question mark alternates in Bold Italic. Named both text sets, corrected the Macedonian and Serbian language tags and declared the existing four-style menu families.
+- Added selection carets to the 16 text ligatures in each cut and style. Recomputed average width metadata from the finished text glyphs.
+- Shared repeated Type 2 drawing instructions and regrouped identical kerning data in text and Math. The outlines, hint choices, character coverage, proportional digits and mathematical constructions are preserved.
+- Kept GitHub tag, commit and UTC labels. Unnumbered development builds carry a neutral numeric placeholder.
+
 ## 2.0 · 1 January 2027
 
 Intreccio now has four optical sizes for text and mathematics. Caption opens up small type, Body carries long passages, and Subhead and Display give headings finer detail. The release includes 16 text OTFs, four Math OTFs and 16 text WOFF2s.

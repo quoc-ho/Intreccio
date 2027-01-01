@@ -893,7 +893,7 @@
           </DefaultLangSys>
           <!-- LangSysCount=2 -->
           <LangSysRecord index="0">
-            <LangSysTag value=" MKD"/>
+            <LangSysTag value="MKD "/>
             <LangSys>
               <ReqFeatureIndex value="65535"/>
               <!-- FeatureCount=1 -->
@@ -901,7 +901,7 @@
             </LangSys>
           </LangSysRecord>
           <LangSysRecord index="1">
-            <LangSysTag value=" SRB"/>
+            <LangSysTag value="SRB "/>
             <LangSys>
               <ReqFeatureIndex value="65535"/>
               <!-- FeatureCount=1 -->
@@ -1173,13 +1173,10 @@
       <Lookup index="2">
         <LookupType value="1"/>
         <LookupFlag value="0"/>
-        <!-- SubTableCount=2 -->
+        <!-- SubTableCount=1 -->
         <SingleSubst index="0">
           <Substitution in="germandbls" out="germandbls.ss02"/>
           <Substitution in="uni1E9E" out="uni1E9E.ss02"/>
-        </SingleSubst>
-        <SingleSubst index="1">
-          <Substitution in="question" out="question.alt"/>
         </SingleSubst>
       </Lookup>
       <Lookup index="3">

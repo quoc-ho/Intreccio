@@ -19,7 +19,8 @@ class BuildVersions(unittest.TestCase):
             clock.now.assert_called_once_with(timezone.utc)
 
     def test_release_identity(self):
-        self.assertEqual(versions.REFERENCE, "2.0")
+        self.assertEqual(versions.REFERENCE, "unreleased")
+        self.assertEqual(versions.revision(versions.REFERENCE), (0, 0))
         self.assertEqual(versions.fields("2.0", "Intreccio-Regular"),
                          ("Version 2.0", "2.0;INCH;Intreccio-Regular", "2.0", 2.0))
         stream = BytesIO(b"wOF2" + bytes(44))
@@ -28,11 +29,11 @@ class BuildVersions(unittest.TestCase):
 
     def test_font_identity(self):
         for value, numeric in [
-            ("0123456789abcdef" * 2 + "12345678", "2.000"),
-            ("2027-01-02T03:04:05Z", "2.000"),
+            ("0123456789abcdef" * 2 + "12345678", "0.000"),
+            ("2027-01-02T03:04:05Z", "0.000"),
             ("v2.0", "2.000"),
             ("v2.3.4-rc.1+test", "2.304"),
-            ("releases/v2.1", "2.000"),
+            ("releases/v2.1", "0.000"),
         ]:
             with self.subTest(value=value):
                 label, unique, cff, number = versions.fields(value, "Intreccio-Regular")
