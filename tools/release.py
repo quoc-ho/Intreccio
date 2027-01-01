@@ -36,7 +36,8 @@ def run(*cmd, cwd=ROOT):
     result = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     output = result.stdout.decode("utf-8", errors="replace")
     if result.returncode:
-        print(output[-3200:], flush=True)
+        # A nested TeX error can precede the Python traceback by many lines.
+        print("Failed", *cmd, "\n" + output, flush=True)
         result.check_returncode()
     return output
 
@@ -244,7 +245,7 @@ def main(work, version):
             result = future.result()
             if result:
                 for line in result.splitlines():
-                    if "outside the original target" in line or "selections," in line:
+                    if any(key in line for key in ("outside the original target", "selections,", "visible arrow signs")):
                         print(line, flush=True)
     documents(family)
     package(work, family)

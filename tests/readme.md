@@ -24,8 +24,10 @@ Run `bash tools/ci.sh` after installing `tools/requirements.txt` and LuaLaTeX. P
 | `python tests/modulation.py` | Optical progression of stems and bowls, including accented math bases |
 | `python tests/right_brackets.py` | Geometry at the right side of selected serifs |
 | `python tests/stroke_balance.py --web` | Weight through y and oldstyle four junctions |
-| `python tests/arrows.py build/otf` | Thirty-two MATH constructions in each cut, all one-piece widths and connector edges, sixteen standard and nineteen adapted commands at six label widths, ten wide accents in two styles, diagrams, scripts, fixed controls and PDF extraction |
+| `python tests/arrows.py build/otf` | Thirty-two MATH constructions per cut, all one-piece widths and connector edges, 16 standard and 19 adapted arrow cases at six label widths, ten wide accents in two styles, diagrams, scripts, fixed controls and PDF extraction |
 | `python tests/selection.py build/otf` | Actual text selection around every optical boundary, document math choice, overrides, Body-only installation and ink intersections on operator probes |
+
+The arrow proof uses `\xLongrightarrow` and `\xLongleftarrow` from mathtools 1.30 or later. On Ubuntu 24.04, mathtools 1.29 lacks both commands. In that case the proof asks LuaTeX for U+27F9 and U+27F8 directly with `\Uoverdelimiter`, sizing the arrow to the wider label. It checks the extracted symbols and widths in both loading modes. The CI log identifies which route ran. A missing command on 1.30 or later, or a partially available pair, fails the test. This compatibility code lives only in the test document.
 
 The release job typesets the examples using the paths the ZIP will contain. It checks the guide and specimen for missing characters, overfull boxes and unresolved references. It verifies the linked contents and extracts the cover as a vector A3 poster. It reopens the ZIP and checks its contents against the files it packaged.
 

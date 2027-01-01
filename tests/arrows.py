@@ -35,6 +35,24 @@ DOUBLE = set("⇐⇒⇔⟸⟹⟺")
 FIXED = set("←→↔⇐⇒⇔⟵⟶⟷⟸⟹⟺↼↽⇀⇁↤↦⟻⟼↩↪")
 LEGACY = {"xhookleftarrow","xhookrightarrow","xmapsto"}
 
+# mathtools 1.29 (Ubuntu 24.04) has the single long arrows but lacks both
+# long double arrows. Exercise the same MATH slots and six label cases there
+# using LuaTeX directly. A missing command in 1.30+ must still fail.
+LONG_MACROS = {"xLongrightarrow": "ProbeLongRight", "xLongleftarrow": "ProbeLongLeft"}
+LONG_DOUBLES = r"""
+\def\ProbeLongRight{\xLongrightarrow}
+\def\ProbeLongLeft{\xLongleftarrow}
+\IfPackageAtLeastTF{mathtools}{2024/03/11}{}{%
+  \ifdefined\xLongrightarrow\else\ifdefined\xLongleftarrow\else
+    \typeout{INTRECCIO-NATIVE-LONG-DOUBLES}%
+    \NewDocumentCommand\ProbeNative{m O{} m}{%
+      \mathrel{\mathop{\Uoverdelimiter 0 "#1\relax
+        {\hphantom{\substack{\;#2\;\\\;#3\;}}}}\limits_{#2}^{#3}}}%
+    \def\ProbeLongRight{\ProbeNative{27F9}}%
+    \def\ProbeLongLeft{\ProbeNative{27F8}}%
+  \fi\fi}
+"""
+
 
 def edges(gs, name):
     """Read flat spans from compiled CFF, including the closing line."""
@@ -194,13 +212,14 @@ def source(face, size, raw):
                   r"\setmathfont{IntreccioMath"+face+r"-Regular.otf}[Path=./]")
     rows = [r"\documentclass{article}",
             r"\usepackage[paperwidth=1800pt,paperheight=3450pt,margin=40pt]{geometry}",
-            r"\usepackage{xcolor}", r"\def\IntreccioFontPath{./}", *packages,
+            r"\usepackage{xcolor}", r"\def\IntreccioFontPath{./}", *packages, LONG_DOUBLES,
             r"\pagestyle{empty}\tracinglostchars=3\begin{document}",
             rf"\fontsize{{{size}}}{{{size*3.4}}}\selectfont"]
     for command in SYMBOLS:
         if raw and command in LEGACY:
             continue
-        row = [r"A\,\%s%s\,B" % (command, arg) for arg in CASES]
+        macro = LONG_MACROS.get(command, command)
+        row = [r"A\,\%s%s\,B" % (macro, arg) for arg in CASES]
         rows.append(r"\noindent$" + r"\quad ".join(row) + r"$\par")
     for command in ACCENTS:
         rows.append(r"\noindent$\%s{PQRS}\qquad X_{\%s{PQRSTUV}}$\par"
@@ -229,12 +248,12 @@ def probe(root, face, size, raw):
             for file in [*root.glob("*.otf"), root/"intreccio.sty"]:
                 shutil.copy(file, wd)
         (wd/"test.tex").write_text(source(face, size, raw))
-        result = subprocess.run(["lualatex", "-halt-on-error", "-interaction=nonstopmode",
+        result = subprocess.run(["lualatex", "-halt-on-error", "-file-line-error", "-interaction=nonstopmode",
                                  "test.tex"], cwd=wd, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True)
         if result.returncode:
-            print(result.stdout[-1900:])
-            result.check_returncode()
+            raise RuntimeError(f"{name} at {size} pt, {mode}, LuaLaTeX failed\n{result.stdout}")
+        native = "INTRECCIO-NATIVE-LONG-DOUBLES" in result.stdout
         for problem in ("Overfull","Missing character","Unknown AMS arrow format"):
             assert problem not in result.stdout
         with pdf.open(wd/"test.pdf") as book:
@@ -255,7 +274,7 @@ def probe(root, face, size, raw):
                 if raw:
                     symbols={"⇔":"⇐⇒","↔":"←→"}.get(symbols,symbols)
                 wanted+=symbols*len(CASES)
-                if not raw:
+                if not raw or (native and command in LONG_MACROS):
                     widths=[font["hmtx"][g][0] for _,g in
                             labels[at:at+len(CASES)*len(symbols):len(symbols)]]
                     assert widths[-1]>widths[3]>widths[2]>=widths[0], (command,widths)
@@ -273,7 +292,9 @@ def probe(root, face, size, raw):
                     assert ".w" in g
             if not raw:
                 assert not set("−=").intersection(text[:text.index(next(iter(ACCENTS.values())))])
-            print(face or "Body", size, "pt",mode,len(labels),"visible arrow signs",flush=True)
+            route = "native MATH" if native else "mathtools"
+            print(face or "Body", size, "pt",mode,len(labels),"visible arrow signs",
+                  f"(long doubles via {route})",flush=True)
 
 
 if __name__ == "__main__":
