@@ -74,7 +74,7 @@ def build(destination, jobs=2, web=True, version=None):
             (stage / location / "intreccio.sty").write_text(
                 sty.replace(marker, declaration), encoding="utf8")
         shutil.copyfile(samples / "tracked-labels.tex", stage / "samples/tex/tracked-labels.tex")
-        shutil.copytree(samples / "trama", stage / "samples/tex/trama")
+        shutil.copytree(samples / "specimen", stage / "samples/tex/specimen")
         # Only permanent sample documents belong in the distribution.
         for name in ("Specimen", "Glyphs", "Paper"):
             path = samples / f"Intreccio-{name}.tex"

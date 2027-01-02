@@ -29,6 +29,8 @@ DIST = ROOT / "dist"
 WORKERS = min(4, max(1, int(os.environ.get("JOBS", "3"))))
 EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", "1798502400"))
 FONT_LIST = ROOT / "tests/fonts.sha256"
+ARCHIVE = "Intreccio-Fonts.zip"
+DOWNLOAD = "https://github.com/quoc-ho/Intreccio/releases/latest/download/"
 ASSETS = ["Intreccio-Specimen.pdf", "Intreccio-Poster.pdf", "Intreccio-Glyphs.pdf"]
 
 
@@ -86,7 +88,7 @@ def documents(family):
     version = build_label(family)
     folder = family / "doc"
     with pdf.open(folder / ASSETS[0]) as book, pdf.open() as printfile:
-        # Trama has nine linked examples and a separate mathematics bookmark.
+        # The specimen has nine linked examples and a separate mathematics bookmark.
         starts = [3, 5, 6, 8, 10, 11, 13, 15, 17]
         assert len(book) == 18
         assert version in book.metadata["title"] and version in book.get_toc()[0][1]
@@ -107,7 +109,7 @@ def documents(family):
         for index in range(2, len(book)):
             page = book[index]
             assert sum(link.get("page") == 1 for link in page.get_links()) >= 2, index + 1
-            # Trama uses near-black #161116 for its running text.
+            # The specimen uses near-black #161116 for its running text.
             runs = page.get_texttrace()
             dark = sum(len(r["chars"]) for r in runs if max(r["color"]) < .12)
             assert dark > .70 * sum(len(r["chars"]) for r in runs), (index + 1, "body ink")
@@ -118,6 +120,10 @@ def documents(family):
         page.show_pdf_page(page.rect, book, 0, keep_proportion=False)
         printfile.set_metadata({"title": f"Intreccio | A3 poster {version}", "author": ""})
         printfile.save(folder / ASSETS[1], garbage=4, deflate=True, no_new_id=True)
+    with pdf.open(folder / "intreccio.pdf") as guide_pdf:
+        urls = {link.get("uri") for link in guide_pdf[0].get_links()}
+        for name in (ARCHIVE, *ASSETS):
+            assert DOWNLOAD + name in urls, ("Missing guide download", name)
     for path, minimum in (("intreccio.pdf", 11), (ASSETS[1], 1), (ASSETS[2], 20),
                           ("Intreccio-Paper.pdf", 1)):
         with pdf.open(folder / path) as doc:
@@ -162,18 +168,29 @@ def check_files(family, expected_version=None):
     print(f"Verified {version} and all 36 file hashes. Reference font hashes match.", flush=True)
 
 
+def release_readme(family):
+    """Keep the ZIP download live. Link the bundled PDFs and examples locally."""
+    source = (ROOT / "readme.md").read_text(encoding="utf8")
+    intro, marker, _ = source.partition("## Building from source")
+    assert marker and DOWNLOAD + ARCHIVE in intro
+    title, body = intro.rstrip().split("\n", 1)
+    for name in ASSETS:
+        assert DOWNLOAD + name in body, name
+        body = body.replace(DOWNLOAD + name, "doc/" + name)
+    body = body.replace("](samples/Intreccio-Paper.tex)", "](samples/tex/Intreccio-Paper.tex)")
+    for name in ("doc/intreccio.pdf", "samples/web/Intreccio.html"):
+        body = body.replace(f"`{name}`", f"[`{name}`]({name})")
+    for path in re.findall(r"\]\(([^)]+)\)", body):
+        if not path.startswith("https://"):
+            assert (family / path).is_file(), f"Missing release README target: {path}"
+    version = escape(build_label(family))
+    return f"{title}\n\nVersion <code>{version}</code>\n{body}\n"
+
+
 def package(work, family):
     shutil.copy(family / "otf/OFL.txt", family)
-    readme = (ROOT / "readme.md").read_text().split("## Building from source")[0].rstrip()
-    title, body = readme.split("\n", 1)
-    version = escape(build_label(family))
-    readme = f"{title}\n\nVersion <code>{version}</code>\n{body}"
-    readme = readme.replace("samples/Intreccio.html", "samples/web/Intreccio.html")
-    readme = readme.replace("samples/Intreccio-", "samples/tex/Intreccio-")
-    readme = readme.replace("samples/intreccio.sty", "otf/intreccio.sty")
-    readme = readme.replace("https://github.com/quoc-ho/Intreccio/releases/latest/download/", "doc/")
-    (family / "readme.md").write_text(readme+"\n")
-    archive = work / "Intreccio-Fonts.zip"
+    (family / "readme.md").write_text(release_readme(family), encoding="utf8")
+    archive = work / ARCHIVE
     with ZipFile(archive, "w") as out:
         for path in sorted(family.rglob("*")):
             if path.is_file():
@@ -202,6 +219,7 @@ def main(work, version):
     otf = family / "otf"
     checks = [
         ("tests/versions.py",),
+        ("tests/packing.py", otf),
         ("tests/text_integrity.py", family),
         ("src/verify.py", otf),
         ("tests/approved.py", family),

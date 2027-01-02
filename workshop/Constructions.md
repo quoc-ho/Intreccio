@@ -1,8 +1,10 @@
 # Editing a family of drawings
 
-Run the [reader build](../review/README.md) first. Work from the repository root. All coordinates here are font units, with positive y up. The identity is a PostScript face name followed by a slash and the exact glyph name. Preserve glyph order, including names without a Unicode mapping.
+[Generate the readers](../review/README.md) and run commands from the repository root. Address each instance as `PostScriptName/glyph`. Coordinates use font units with positive y up. Preserve glyph order, including unencoded names.
 
-For decisions on individual claims and tests of live consumers, follow the [structural audit](Structural-audit.md). A regular reader build records candidate relationships. The full audit retains those proposals and publishes its decisions separately.
+[Find users](#two-different-questions) · [Trace an edge](#trace-the-ink) · [Edit a source](#edit-the-right-source) · [Verify the result](#check-a-revision)
+
+The reader proposes relationships. The [structural audit](Structural-audit.md) records decisions and tested consumers separately.
 
 ## Upright lowercase s
 

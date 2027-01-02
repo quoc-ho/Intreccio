@@ -1,7 +1,8 @@
 """Lossless kerning storage. Preserve lookup order and precedence."""
 
 from collections import defaultdict
-from fontTools.otlLib.builder import buildPairPosClassesSubtable, buildValue
+from fontTools.otlLib.builder import buildValue
+from fontTools.ttLib.tables import otTables as ot
 
 
 def bitset(ids):
@@ -40,26 +41,24 @@ def ordered_rows(adjustments, ids):
     return order
 
 
-def partitions(rows, size, *, sparse=False):
+def partitions(rows, size):
     """Minimize estimated byte cost along the row order. No rounding or thresholds on values."""
     best = [0] + [float("inf")] * len(rows)
     prev = [None] * len(best)
     for i in range(len(rows)):
         # A shared explicit PairSet costs two bytes for the count and
         # four per record. Budget coverage and offsets per left glyph.
-        # The optional path is limited to the final text lookup.
-        if sparse:
-            values, names, _, _ = rows[i]
-            explicit = 2 + 4 * len(values) + 6 * len(names)
-            if best[i] + explicit < best[i + 1]:
-                best[i + 1], prev[i + 1] = best[i] + explicit, -1
+        values, names, _, _ = rows[i]
+        explicit = 2 + 4 * len(values) + 6 * len(names)
+        if best[i] + explicit < best[i + 1]:
+            best[i + 1], prev[i + 1] = best[i] + explicit, -1
         # Incrementally refine columns by their new row value. Entries
         # absent from this row keep their old class, possibly class zero.
         group = [0] * size
         counts = [size]
         columns = 1
         mask = changes = nleft = 0
-        for j in range(i, min(len(rows), i + 128)):
+        for j in range(i, min(len(rows), i + 48)):
             values, names, support, boundaries = rows[j]
             refined = {}
             for glyph, delta in values:
@@ -101,70 +100,151 @@ def partitions(rows, size, *, sparse=False):
     return singles[::-1], result[::-1]
 
 
-def sparse_rows(rows, glyphs, ids):
-    """Keep explicit matches first, including a zero fallback per covered row."""
-    from fontTools.otlLib.builder import buildCoverage, buildPairPosGlyphs
-    from fontTools.ttLib.tables import otTables as ot
-
-    if not rows:
-        return []
-    result, pairs, covered = [], {}, []
-    for values, names, _, _ in rows:
-        for left in names:
-            # Keep complete rows together. Leave ample offset space for
-            # Coverage, the PairSet offsets and the record counts.
-            if len(pairs) + len(values) > 11000:
-                result.extend(buildPairPosGlyphs(pairs, ids))
-                pairs = {}
-            a = glyphs[left]
-            covered.append(a)
-            for right, delta in values:
-                pairs[a, glyphs[right]] = (buildValue({"XAdvance": delta}), None)
-    result.extend(buildPairPosGlyphs(pairs, ids))
-
-    # A class matrix matches every second glyph, even at zero. Restore
-    # this behaviour for all omitted cells with a single 1 × 1 matrix.
-    zero = ot.PairPos()
-    zero.Format = 2
-    zero.Coverage = buildCoverage(covered, ids)
-    zero.ValueFormat1, zero.ValueFormat2 = 4, 0
-    zero.ClassDef1, zero.ClassDef2 = ot.ClassDef(), ot.ClassDef()
-    zero.ClassDef1.classDefs, zero.ClassDef2.classDefs = {}, {}
-    zero.Class1Count = zero.Class2Count = 1
-    row, cell = ot.Class1Record(), ot.Class2Record()
-    cell.Value1, cell.Value2 = buildValue({"XAdvance": 0}), None
-    row.Class2Record = [cell]
-    zero.Class1Record = [row]
-    return result + [zero]
+def class_pairs(sub, source):
+    """Class zero includes unlisted glyphs. Coverage limits the left side."""
+    sub.Coverage.glyphs = source["coverage"]
+    for attr, key in (("ClassDef1", "left"), ("ClassDef2", "right")):
+        classes = {}
+        for idx, members in enumerate(source[key]):
+            for name in members:
+                if name in classes:
+                    raise ValueError(f"{name}: duplicate {key} kerning class")
+                classes[name] = idx
+        setattr(sub, attr, ot.ClassDef())
+        getattr(sub, attr).classDefs = classes
+    sub.Class1Count = len(source["left"])
+    sub.Class2Count = len(source["right"])
+    if len(source["values"]) != sub.Class1Count:
+        raise ValueError("Horizontal kerning matrix has the wrong number of rows")
+    cells = {}
+    sub.Class1Record = []
+    for row in source["values"]:
+        if len(row) != sub.Class2Count:
+            raise ValueError(
+                "Horizontal kerning matrix has the wrong number of columns"
+            )
+        first = ot.Class1Record()
+        first.Class2Record = []
+        for advance in row:
+            if advance not in cells:
+                cell = cells[advance] = ot.Class2Record()
+                cell.Value1, cell.Value2 = buildValue({"XAdvance": advance}), None
+            first.Class2Record.append(cells[advance])
+        sub.Class1Record.append(first)
 
 
-def optical_tables(adjustments, ids, *, sparse=False):
-    """Disjoint left coverage preserves all matches, including zero adjustments."""
+def explicit_tables(rows, glyphs, ids):
+    """Split between first glyphs, keeping all their exceptions together."""
+    from fontTools.otlLib.builder import buildPairPosGlyphs
+
+    pairs = {}
+    for a in sorted(rows):
+        if len(pairs) + len(rows[a]) > 10000:
+            yield from buildPairPosGlyphs(pairs, ids)
+            pairs = {}
+        for b, value in rows[a].items():
+            pairs[glyphs[a], glyphs[b]] = (buildValue({"XAdvance": value}), None)
+    if pairs:
+        yield from buildPairPosGlyphs(pairs, ids)
+
+
+def columns(block, exceptions):
+    """Merge nearby columns only with exact, higher-priority overrides."""
+    n = len(block)
+    values = defaultdict(lambda: [0] * n)
+    for i, (row, *_) in enumerate(block):
+        for g, v in row:
+            values[g][i] = v
+    groups = defaultdict(list)
+    for g, column in values.items():
+        groups[tuple(column)].append(g)
+
+    # A distinct bit per (row, value). XOR counts each changed cell twice.
+    codes = {}
+    zero = (0,) * n
+    retained = {}
+    result = defaultdict(list)
+    for col, rights in [(zero, [])] + sorted(groups.items(), key=lambda item: -len(item[1])):
+        mask = bitset(codes.setdefault(key, len(codes)) for key in enumerate(col))
+        base = col
+        if n > 3 * len(rights) and retained:
+            distance, key = min(((mask ^ k).bit_count(), k) for k in retained)
+            # One column costs 2n bytes. Budget six per exception (four
+            # for the pair plus a share of the PairSet and coverage).
+            if 3 * distance * len(rights) < 2 * n:
+                base = retained[key]
+        if base == col:
+            retained[mask] = col
+        else:
+            for i, (actual, default) in enumerate(zip(col, base)):
+                if actual != default:
+                    for a in block[i][1]:
+                        for b in rights:
+                            exceptions[a][b] = actual  # zero also overrides
+        result[base].extend(rights)
+    # Unclassified seconds automatically select zero, including the tail
+    # represented entirely by exceptions. Similar columns compress together.
+    result[zero] = []
+    return [zero] + sorted(result.keys() - {zero}), result
+
+
+def optical_tables(adjustments, ids, prefix=()):
+    """Disjoint left domains. A sparse row still gets a class-zero fallback."""
     glyphs = sorted(ids, key=ids.__getitem__)
-    singles, blocks = partitions(ordered_rows(adjustments, ids), len(ids), sparse=sparse)
-    result = sparse_rows(singles, glyphs, ids)
+    singles, blocks = partitions(ordered_rows(adjustments, ids), len(ids))
+    explicit = defaultdict(dict)
+    matrices = []
     for block in blocks:
-        columns = defaultdict(list)
-        for i, (values, _, _, _) in enumerate(block):
-            for g, v in values:
-                columns[g].append((i, v))
-        groups = defaultdict(list)
-        for g, column in columns.items():
-            groups[tuple(column)].append(glyphs[g])
-        lefts = [tuple(glyphs[g] for g in names) for _, names, _, _ in block]
-        pairs = {}
-        for column, group in groups.items():
-            right = tuple(group)
-            for i, v in column:
-                pairs[lefts[i], right] = (buildValue({"XAdvance": v}), None)
-        result.append(buildPairPosClassesSubtable(pairs, ids))
-    return result
+        order, groups = columns(block, explicit)
+        left = [[glyphs[g] for g in names] for _, names, _, _ in block]
+        right = [[glyphs[g] for g in groups[col]] for col in order]
+        table = ot.PairPos()
+        table.Format, table.ValueFormat1, table.ValueFormat2 = 2, 4, 0
+        table.Coverage = ot.Coverage()
+        coverage = sorted((a for row in left for a in row), key=ids.get)
+        left[0] = []  # Coverage supplies implicit class zero.
+        class_pairs(table, dict(coverage=coverage, left=left, right=right,
+                                values=list(zip(*order))))
+        matrices.append(table)
+    # No two matrices can claim the same first glyph. Hit common Latin
+    # letters early without changing the order of any overlapping matches.
+    matrices.sort(key=lambda t: -sum(len(a) == 1 and a.isalpha() for a in t.Coverage.glyphs))
+    if singles:
+        for values, names, _, _ in singles:
+            for a in names:
+                explicit[a] = dict(values)
+        coverage = [glyphs[g] for g in sorted(g for _, names, _, _ in singles for g in names)]
+        fallback = ot.PairPos()
+        fallback.Format, fallback.ValueFormat1, fallback.ValueFormat2 = 2, 4, 0
+        fallback.Coverage = ot.Coverage()
+        class_pairs(fallback, dict(coverage=coverage, left=[[]], right=[[]], values=[[0]]))
+        matrices.append(fallback)
+    if prefix:
+        # Resolve authored exceptions against the actual stored fallback.
+        # Never emit a generated pair hidden behind an earlier explicit hit.
+        fallback = {a: t for t in matrices for a in t.Coverage.glyphs}
+        seen = set()
+        for t in prefix:
+            for a, pairs in zip(t.Coverage.glyphs, t.PairSet, strict=True):
+                base = fallback.get(a)
+                for r in pairs.PairValueRecord:
+                    b, value = r.SecondGlyph, r.Value1.XAdvance
+                    if (a, b) in seen:
+                        raise ValueError(f"Shadowed pair {a} {b}")
+                    seen.add((a, b))
+                    if base is not None:
+                        row = base.Class1Record[base.ClassDef1.classDefs.get(a, 0)]
+                        cell = row.Class2Record[base.ClassDef2.classDefs.get(b, 0)]
+                        if cell.Value1.XAdvance == value:
+                            explicit[ids[a]].pop(ids[b], None)
+                            continue
+                    explicit[ids[a]][ids[b]] = value
+    return [*explicit_tables(explicit, glyphs, ids), *matrices]
 
 
 def pack_class_tail(lookup, ids):
     """Keep explicit exceptions first. Repartition only disjoint class rows."""
     from fontTools.otlLib.builder import buildLookup
-    from fontTools.ttLib.tables import otTables as ot
 
     tables = [getattr(w, "ExtSubTable", w) for w in lookup.SubTable]
     if len(tables) < 3 or not all(isinstance(t, ot.PairPos) for t in tables):
@@ -188,7 +268,9 @@ def pack_class_tail(lookup, ids):
             if not values:
                 return
             adjustments[a] = values
-    packed = tables[:first] + optical_tables(adjustments, ids)
+    if any(t.ValueFormat1 != 4 or t.ValueFormat2 for t in tables[:first]):
+        return
+    packed = optical_tables(adjustments, ids, tables[:first])
     replacement = buildLookup(packed, table="GPOS", extension=lookup.LookupType == 9)
     lookup.SubTable = replacement.SubTable
     lookup.SubTableCount = len(lookup.SubTable)
@@ -209,3 +291,69 @@ def context_order(rules):
         yield key
         if masks:
             key = min(masks, key=lambda n: (mask ^ masks[n]).bit_count())
+
+
+def mark_tables(rules, references, ids, *, limit=3000):
+    """Split on first glyphs only. Preserve every call and its input position."""
+    block = {}
+    count = 0
+    for first in context_order(rules):
+        row = rules[first]
+        if not row or len({(b, c) for b, c, _ in row}) != len(row):
+            raise ValueError(f"Empty or repeated mark context for {first}")
+        # 18 bytes per rule including the rule offset. Reserve space for
+        # coverage and class maps in the same 16-bit domain.
+        if len(row) > 3000:
+            raise ValueError(f"Mark row exceeds subtable budget for {first}")
+        if block and count + len(row) > limit:
+            yield mark_block(block, references, ids)
+            block, count = {}, 0
+        block[first] = row
+        count += len(row)
+    if block:
+        yield mark_block(block, references, ids)
+
+
+def mark_block(rules, references, ids):
+    """Group only substitutable glyphs in both positions of the shared ClassDef."""
+    from fontTools.otlLib.builder import buildCoverage
+
+    roles = defaultdict(list)
+    for a, row in rules.items():
+        for b, c, value in row:
+            roles[b].append((0, a, c, value))
+            roles[c].append((1, a, b, value))
+    classes, ahead = {}, {}
+    for name in sorted(roles, key=ids.get):
+        # Lookahead zero is the complement. It must never match.
+        signature = tuple(sorted(roles[name]))
+        ahead[name] = classes.setdefault(signature, len(classes) + 1)
+
+    table = ot.ChainContextPos()
+    table.Format = 2
+    table.Coverage = buildCoverage(rules, ids)
+    table.BacktrackClassDef = None
+    table.InputClassDef, table.LookAheadClassDef = ot.ClassDef(), ot.ClassDef()
+    table.LookAheadClassDef.classDefs = ahead
+    groups, firsts = {}, {}
+    for a in table.Coverage.glyphs:
+        row = {(ahead[b], ahead[c], value) for b, c, value in rules[a]}
+        # Coverage restricts the first glyph, so input class zero is usable.
+        firsts[a] = groups.setdefault(tuple(sorted(row)), len(groups))
+    table.InputClassDef.classDefs = {a: i for a, i in firsts.items() if i}
+    table.ChainPosClassSet = []
+    for row in groups:
+        group = ot.ChainPosClassSet()
+        group.ChainPosClassRule = []
+        for b, c, value in row:
+            rule = ot.ChainPosClassRule()
+            rule.Input, rule.Backtrack, rule.LookAhead = [], [], [b, c]
+            rule.InputGlyphCount, rule.BacktrackGlyphCount, rule.LookAheadGlyphCount = 1, 0, 2
+            link = ot.PosLookupRecord()
+            link.SequenceIndex, link.LookupListIndex = 0, references[value]
+            rule.PosLookupRecord, rule.PosCount = [link], 1
+            group.ChainPosClassRule.append(rule)
+        group.ChainPosClassRuleCount = len(row)
+        table.ChainPosClassSet.append(group)
+    table.ChainPosClassSetCount = len(groups)
+    return table

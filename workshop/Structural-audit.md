@@ -1,8 +1,13 @@
 # Verifying a structural change
 
-An approved family has 20 OpenType files and 16 web files. The independent acceptance list is [tests/fonts.sha256](../tests/fonts.sha256). Keep it outside any routine that generates new baselines. Use the same explicit [build version](../readme.md#build-versions) for both builds. With the reference version, a difference anywhere in these files, including layout, order or metadata, fails the check.
+For a structural change, **all 20 OTFs and 16 WOFF2s must match** at the same [build version](../readme.md#build-versions). Run the [release checks](../tests/readme.md) or compare directly with the [approved hashes](../tests/fonts.sha256).
 
-For the fixed internal comparison label, run `python build.py --version=unreleased` and then `(cd build && sha256sum -c ../tests/fonts.sha256)`. The [release checks](../tests/readme.md) cover the current sources.
+```sh
+python build.py --version=unreleased
+(cd build && sha256sum -c ../tests/fonts.sha256)
+```
+
+The [archived audit](#scope-of-the-stored-evidence) covers an earlier inventory. Its propagation results apply only to those sources.
 
 ## Checking the packed fonts
 

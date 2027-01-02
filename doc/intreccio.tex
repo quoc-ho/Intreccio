@@ -45,10 +45,12 @@
 \geometry{paperwidth=178mm,paperheight=240mm,hmargin=18mm,vmargin=16mm}
 \usepackage[unicode,hidelinks,pdftitle={Intreccio \IntreccioVersion{} — Fonts and LuaLaTeX}]{hyperref}
 \usepackage{bookmark}
-\definecolor{wine}{HTML}{0B5857}
-\definecolor{ink}{HTML}{142F32}
-\definecolor{pine}{HTML}{AB422D}
-\definecolor{line}{HTML}{BACAC4}
+\definecolor{plum}{HTML}{392033}
+\definecolor{muted}{HTML}{624D59}
+\definecolor{wine}{HTML}{80344F}
+\definecolor{ink}{HTML}{161116}
+\definecolor{copper}{HTML}{995332}
+\definecolor{line}{HTML}{CDBAC0}
 \input{tracked-labels.tex}
 \newcommand{\caps}[1]{\TrackedLabel{8}{#1}}
 \newcommand{\ruleline}{{\color{line}\hrule height .5pt}}
@@ -61,29 +63,32 @@
   \pdfbookmark[0]{#2}{page#1}%
   {\color{wine}\caps{intreccio}\enspace \edition\hfill\caps{fonts and lualatex}\enspace / \enspace \ifnum#1<10 0\fi#1\par}
   \vskip 7pt\ruleline\vskip 16pt
-  {\fontsize{27}{30}\selectfont #2\par}\vskip 10pt}
+  {\color{plum}\fontsize{27}{30}\selectfont #2\par}\vskip 10pt}
 \newcommand{\subhead}[1]{\par\vskip 12pt{\color{wine}\fontsize{15}{18}\selectfont #1\par}\vskip 4pt}
-\newcommand{\note}[1]{\par\vskip 6pt plus 1fill\ruleline\vskip 6pt{\small #1\par}}
-\newcommand{\tagname}[1]{{\small\color{pine}\texttt{#1}}}
+\newcommand{\note}[1]{\par\vskip 6pt plus 1fill\ruleline\vskip 6pt{\color{muted}\small #1\par}}
+\newcommand{\tagname}[1]{{\small\color{copper}\texttt{#1}}}
 \newcommand{\face}[3]{#1 & \texttt{#2.otf} & #3\\}
 \newcommand{\pair}[3]{%
   \par\vskip 6pt
   \begin{minipage}{.485\linewidth}\centering
-    {\small\color{pine}\caps{#1}}\par
+    {\small\color{copper}\caps{#1}}\par
     \includegraphics[width=40mm,trim=0 3pt 0 3pt,page=#3]{#2.pdf}
   \end{minipage}\hfill
   \begin{minipage}{.485\linewidth}\centering
-    {\small\color{pine}\caps{package defaults}}\par
+    {\small\color{copper}\caps{package defaults}}\par
     \includegraphics[width=40mm,trim=0 3pt 0 3pt,page=#3]{default.pdf}
   \end{minipage}\par}
 \begin{document}
 \color{ink}\fontsize{11}{14}\selectfont
 \heading{1}{Intreccio \& Intreccio Math}
-Intreccio is a serif family for books and scholarly papers. Each cut’s four text faces
-cover Latin, Vietnamese and Modern Greek. Intreccio Math brings the same
-letterforms into equations, with mathematical alphabets, large operators
-and delimiters that grow with the expression.
-
+Intreccio pairs humanist text faces with a matching math font in four optical
+sizes. It supports Latin, including Vietnamese, and Modern Greek.
+\par\medskip
+\newcommand{\download}[2]{\href{https://github.com/quoc-ho/Intreccio/releases/latest/download/Intreccio-#1}{\textcolor{wine}{#2}}}
+\download{Fonts.zip}{\textbf{Latest release (ZIP)}}\quad
+\download{Specimen.pdf}{Specimen}\quad
+\download{Glyphs.pdf}{Glyph sheet}\quad
+\download{Poster.pdf}{A3 poster}\par
 \vskip 12pt
 {\color{wine}\fontsize{17}{22}\selectfont
 An affine map \quad \textit{Quốc ngữ} \quad Μαθηματικά\par}
@@ -101,8 +106,8 @@ $\displaystyle F(x)=\int_0^x f(t)\,dt \qquad
 \face{Math}{IntreccioMath-Regular}{\CountMath{}}
 \end{tabular*}\par}
 \vskip 5pt
-Each cut has \CountTotal{} glyphs. Body filenames appear above. All sixteen text
-faces also ship as WOFF2 with one stylesheet in \texttt{web/}.
+The table lists the Body files. Each optical size contains \CountTotal{} glyphs
+across five fonts. The web package includes all 16 text faces in WOFF2.
 \subhead{Text features}
 {\renewcommand{\arraystretch}{1.22}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
@@ -119,7 +124,10 @@ x{\addfontfeatures{RawFeature=+sups}23}\quad x{\addfontfeatures{RawFeature=+sinf
 \tagname{ss02, ss09} & Sharp S and question mark &
 ßẞ?\quad{\addfontfeatures{RawFeature=+ss02}ßẞ?}\quad{\addfontfeatures{RawFeature=+ss09}ßẞ?}\\
 \end{tabular*}\par}
-\par\medskip Compare both alternates in \texttt{samples/web/Intreccio.html}.
+\par\medskip
+{\color{wine}\hyperlink{page.3}{Install the fonts \enspace 03}\hfill
+\hyperlink{page.4}{Choose a size \enspace 04}\hfill
+\hyperlink{page.11}{Quick reference \enspace 11}\par}
 \note{\textbf{Design and license}\quad
 © 2026 Quoc Ho. The text faces build on Michael Sharpe’s ETbb and
 Dmitry Krasny’s ET Bembo for Edward Tufte, with contributions from
@@ -129,9 +137,7 @@ See \texttt{otf/OFL.txt} for credits and the SIL Open Font License 1.1.}
 \newpage
 
 \heading{2}{Intreccio Math features}
-Each row compares the same characters with one stylistic set off and on.
-The tags apply to Intreccio Math, independently of the text faces.
-
+Each row enables one set in Intreccio Math. Text fonts use their own sets.
 \newcommand{\mathsample}[2]{%
   {\fontsize{15}{18}\selectfont
    \fontspec{IntreccioMath-Regular.otf}[Path=./,Renderer=HarfBuzz,Script=Math,#1]#2}}
@@ -154,17 +160,16 @@ The tags apply to Intreccio Math, independently of the text faces.
 \setrow{ss11}{Larger operators and relations}{+×=≤∈}
 \end{tabular*}\par}
 \subhead{Choosing a set}
-For alternate double-struck letters and rounded integrals, replace the math
-line in the example on page 3.
+In the manual setup on page 3, replace the last line to combine alternate
+double-struck forms and round-ended integrals.
 {\small\begin{verbatim}
 \setmathfont[RawFeature={+ss01;+ss07}]{Intreccio Math}
 \end{verbatim}
 }
-Choose either \tagname{ss04} or \tagname{ss05} for bold Latin and Greek
-letters and bold digits. Both also adjust spacing at opening delimiters.
-The sets \tagname{ss03} and \tagname{ss08} overlap on regular script capitals.
-The \tagname{ss07} set changes inline and display integrals independently
-of the spacing on page 6.
+Use either \tagname{ss04} or \tagname{ss05} for bold Latin, Greek and digits.
+Both adjust spacing at opening delimiters. Sets \tagname{ss03} and \tagname{ss08}
+overlap on regular script capitals. Set \tagname{ss07} changes the ends of integrals
+independently of the spacing on page 6.
 \subhead{Figures, accents and spacing}
 \tagname{pnum}\quad Proportional widths for ordinary and bold digits.
 Compare \mathsample{}{1118} with \mathsample{RawFeature=+pnum}{1118}.\par
@@ -180,12 +185,10 @@ signs without any feature switches.}
 \newpage
 
 \heading{3}{Using the fonts in LuaLaTeX}
-In the extracted ZIP, open \texttt{samples/tex/} and run
-\texttt{lualatex Intreccio-Paper.tex}. The example uses the bundled package
-and fonts. No installation is needed.
+Try the fonts without installing them. From \texttt{samples/tex/} in the
+extracted ZIP, run \texttt{lualatex Intreccio-Paper.tex}.
 \subhead{Install once with TeX Live}
-Run these commands in the extracted \texttt{otf/} folder with a POSIX shell.
-They install the files for your account and refresh the font database.
+From \texttt{otf/}, run these commands in a POSIX shell for a per-user installation.
 {\small\begin{verbatim}
 tree="$(kpsewhich -var-value=TEXMFHOME)"
 mkdir -p "$tree/tex/latex/intreccio" "$tree/fonts/opentype/intreccio"
@@ -205,34 +208,34 @@ The mean of $f$ on $[0,1]$ is $\mu=\int_0^1 f(x)\,dx$.
 }
 \textit{Result}\quad The mean of $f$ on $[0,1]$ is $\mu=\int_0^1 f(x)\,dx$.
 \par\medskip
-Compile with LuaLaTeX. The package loads \texttt{unicode-math} and
-\texttt{luacode}. By default TeX looks up the font files by filename.
-\subhead{Choose a directory or select fonts yourself}
-To use a project folder, place \verb|\def\IntreccioFontPath{./fonts/}| before
-the package line. Keep the trailing slash. This setting locates the OTFs.
-TeX must still be able to find \texttt{intreccio.sty}.
-\par\medskip
-The \tagname{manual} option skips automatic font selection. Use it to choose
-features such as the round-ended integrals on page 2 while keeping the package adjustments.
-Load the package before selecting the math font.
+Compile with LuaLaTeX. The package loads \texttt{unicode-math} and \texttt{luacode}.
+\subhead{Keep the fonts with a project}
+Put \texttt{intreccio.sty} beside your document. For OTFs in a subfolder,
+set the path before loading the package. Keep the trailing slash.
+{\small\begin{verbatim}
+\def\IntreccioFontPath{./fonts/}
+\usepackage{intreccio}
+\end{verbatim}
+}
+\subhead{Select fonts manually}
+With installed fonts, use \tagname{manual} to select features yourself while
+retaining the package’s math adjustments. This example uses rounded integrals.
 {\small\begin{verbatim}
 \usepackage[manual]{intreccio}
 \setmainfont{Intreccio}
 \setmathfont[RawFeature={+ss07}]{Intreccio Math}
 \end{verbatim}
 }
-\note{For Body Math alone, load \texttt{unicode-math} and use
-\texttt{\string\setmathfont\{IntreccioMath-Regular.otf\}}.
-The Intreccio package expects Intreccio Math in family 0.
-If TeX cannot find the
-package, run \texttt{kpsewhich intreccio.sty} outside the extracted folder to
-check which copy TeX sees.}
+\note{\textbf{Math only}\quad Load \texttt{unicode-math} and use
+\texttt{\string\setmathfont\{IntreccioMath-Regular.otf\}} for Body Math. When using
+the Intreccio package, keep Intreccio Math in family 0.\par\smallskip
+\textbf{Troubleshooting}\quad Run \texttt{kpsewhich intreccio.sty} outside the
+extracted folder to check which installed copy TeX finds.}
 \newpage
 
 \heading{4}{Choosing an optical size}
-The text family changes cut as the point size changes. The four styles
-share the same boundaries. A heading can use Display while a note on the
-same page uses Caption.
+Text follows the current point size in all four styles. Math uses one optical
+size throughout the document, selected when the package loads.
 \subhead{Where the text face changes}
 {\fontsize{8}{11}\selectfont Caption \quad Below \BodyStart{} pt\hfill bus \textbf{bass}\par}\medskip
 {\fontsize{11}{13}\selectfont Body \quad \BodyStart{} pt to below \SubheadStart{} pt\hfill bus \textbf{bass}\par}\medskip
@@ -244,31 +247,32 @@ same page uses Caption.
 \usepackage[body]{intreccio}     % Body for all text and math
 \end{verbatim}
 }
-Choose one of the lines above. The default is \texttt{opticals}. The options \texttt{bodyonly} and
-\texttt{body} are equivalent. For Body alone, only the five plain
-filenames on page 1 are needed. Use \texttt{manual} for your own
-\texttt{fontspec} and \texttt{unicode-math} declarations.
-\subhead{Mathematics}
-The package chooses a single math face at load time from the active text
-size using the same boundaries. A ten-point article therefore uses Body Math
-throughout. The math face supplies its own designs for scripts and nested
-scripts. These remain available in every cut.
-\par\medskip
-To override the math selection, choose one of these options.\par\smallskip
-\texttt{captionmath}, \texttt{bodymath}, \texttt{subheadmath} or
-\texttt{displaymath}.\par\smallskip
-For example, a poster with large equations can use
+The default option is \texttt{opticals}. Use \texttt{body} or its alias \texttt{bodyonly}
+with the five files listed on page 1. To set the fonts yourself, see
+\texttt{manual} on page 3.
+\subhead{Override the math size}
+A 10-point article uses Body Math by default. To change the equation face
+while keeping automatic text selection, choose one option below.
 {\small\begin{verbatim}
+\usepackage[captionmath]{intreccio}
+\usepackage[bodymath]{intreccio}
+\usepackage[subheadmath]{intreccio}
 \usepackage[displaymath]{intreccio}
 \end{verbatim}
 }
-This leaves automatic text selection in place. The \texttt{body} option
-takes priority over every math option.
+The \texttt{body} option takes priority over these overrides.
+\subhead{Scripts within a formula}
+Each math font supplies designs for scripts and nested scripts. The math
+engine selects them within the chosen face.
+\par\medskip
+\centerline{\Large $A_i \qquad A_{i_j} \qquad x^{n^2} \qquad \sum_{k=1}^{n} a_k$}
+\note{To compare the same words at a fixed size, open
+\texttt{samples/web/Intreccio.html} and select an optical size.}
 \newpage
 \heading{5}{What the package changes}
-The font supplies script sizes, accent positions and stretchable signs.
-The package also inspects formulas after LuaTeX places the scripts.
-Each pair uses identical fonts, input and magnification in separate runs.
+The font supplies script forms, accent anchors and stretchable signs.
+The package checks the remaining gaps after LuaTeX positions the scripts.
+Both columns use the same fonts, input and scale.
 \subhead{Bold variables}
 \verb|\mathbf{x}_i+\mathbf{y}_j|
 \pair{standard spacing}{plain}{1}
@@ -287,8 +291,8 @@ The package compares facing outlines and shifts the upper script right
 without changing its height. It also checks unspaced neighbors and
 side scripts on contour integrals.
 \subhead{An annuity mark that fits its argument}
-Unlike the fixed-width sign, \verb|\annuity{n+1}| spans the entire term.
-The rule thickness and gap follow the current math style.\par
+The rule in \verb|\annuity{n+1}| spans the argument. Its thickness and gap
+follow the current math style, including in subscripts.\par
 \smallskip\centerline{$\annuity{n}\qquad \annuity{n+1}\qquad
   \annuity{2n+k}\qquad a_{\annuity{n+1}}$}
 \note{Before loading the package, use
@@ -297,9 +301,8 @@ subscript spacing or \texttt{\string\def\string\IntreccioSkipAccentSpacing\{\}} 
 \newpage
 
 \heading{6}{Integrals and tall signs}
-A lower limit can make the integral box wider without coming close to
-the integrand. A high numerator can have the opposite problem. The
-package checks the space left after TeX has placed the limits.
+After TeX places the limits, the package checks the gap between the integral
+and the first term. A wide limit can leave a large gap. A fraction can crowd it.
 \subhead{From the operator to the integrand}
 For the left column, add this line before loading the package.
 {\small\begin{verbatim}
@@ -310,11 +313,10 @@ For the left column, add this line before loading the package.
 \pair{adjustment off}{nofit}{3}
 \verb|\oint_{C_r}f(z)\,dz|
 \pair{adjustment off}{nofit}{4}
-Follow the gap from the integral to $f$. The package compares the outlines
-of the sign, its limits and the next term in horizontal strips. It can reduce
-excess space or open a crowded gap. The check targets automatic fixed
-3\,mu glue in the outer math list. The explicit \verb|\,| before the
-differential stays as written.
+Compare the gap before $f$. The package checks the sign, limits and next
+term together. It adjusts only automatic fixed $3$\,mu space in the outer
+formula. The explicit \verb|\,| before the differential stays in place.
+Page 10 gives the clearance targets.
 \subhead{Very tall radicals and bars}
 \begin{minipage}[c]{.27\linewidth}
 \centering
@@ -323,26 +325,23 @@ a_1\\a_2\\a_3\\a_4\\a_5\\a_6
 \end{matrix}\right|}$
 \end{minipage}%
 \begin{minipage}[c]{.73\linewidth}
-Some PDF viewers clip unusually tall glyphs. At PDF shipout the package
-draws eligible radical and vertical bar glyphs at least six em tall as
-paths from their font outlines. It preserves the dimensions TeX used
-for layout. A viewer that renders both correctly should show the same shape.
+Some PDF viewers clip tall signs. For eligible radicals and bars at least
+six em high, the package draws the font outlines as PDF paths, preserving
+the dimensions TeX used for layout.
 \par\medskip
-To retain font glyphs, put
-\texttt{\string\def\string\IntreccioSkipTallSigns\{\}}
-before the package line. This switch is independent of spacing.
+To retain font glyphs, define
+\texttt{\string\IntreccioSkipTallSigns}
+before loading the package.
 \end{minipage}
-\note{For a controlled comparison, change one switch at a time and recompile.
-The switches test whether a command exists, so remove the definition
-to restore the default. Defining it as \texttt{false} still disables the adjustment.}
+\note{The PDF hook preserves the dimensions of the original glyph. Compare
+the same formula in two viewers if a radical appears clipped. The spacing
+and rendering switches work independently. See page 11 for the full list.}
 \newpage
 
 \input{features.tex}
 \heading{9}{How subscripts are fitted}
-The \tagname{post\_mlist\_to\_hlist\_filter} callback runs after LuaTeX has
-used the font’s MATH table to size and place scripts. The package
-receives a list of positioned glyphs, boxes and spaces. It measures which part of the $j$ faces the slope of the $\mathbf y$.
-
+After LuaTeX places each script, the package checks how closely the index
+can approach the base. It works from the innermost script outward.
 \subhead{Same glyphs, different positions}
 \verb|\mathbf{y}_j \quad \mathbb{y}_j \quad \mathbf{x}_i|
 \pair{subscript fitting off}{nosub}{5}
@@ -352,63 +351,51 @@ each $j$ with the arm of its $y$. The $i$ beside $\mathbf x$ already
 sits close to the foot of the letter.
 
 \subhead{Measuring the available space}
-The package uses the glyph ID that LuaTeX selected. A script can keep
-the same Unicode value while using a different drawing. The code first
-checks the ink bounds, then compares the outlines where the bounds
-come close. It divides each outline into horizontal strips five design
-units high and saves the left and right edges for reuse.
+A script can keep its Unicode value while using a different drawing.
+The package reads the selected glyph ID and compares the ink in horizontal
+strips five design units high. If the outline is unavailable it uses the
+bounding box.
 \par\medskip
-The test includes nearby strips at different heights. For a desired
-clearance $r$ and a vertical separation $v<r$, the required horizontal
-gap is $\sqrt{r^2-v^2}$. This lets sloping edges approach without
-crowding a nearby dot or serif. If the outline is unavailable, the
-code falls back to the bounding box.
-
+For a target clearance $r$ and a vertical separation $v<r$, the required
+horizontal gap is $\sqrt{r^2-v^2}$. This protects a dot or serif just above
+or below a sloping edge.
 \subhead{A 10-point example}
-For a variable or digit, the package tries moving the index left by at most $0.165$ of
-the base em. It checks the whole index, including nested scripts, with
-a target clearance of $0.135$ of the first index glyph’s em. For a
-7-point index, that target is $0.945$\,pt. The closest constraint wins.
+{\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\caps{quantity} & \caps{rule} & \caps{example}\\
+Maximum move & $0.165$ of the base em & $1.65$\,pt\\
+Clearance & $0.135$ of the first index em & $0.945$\,pt at $7$\,pt\\
+Actual move for $\mathbf y_j$ & 70\% of the available move & \ShiftYJ\,pt\\
+\end{tabular*}\par}
 \par\medskip
-The package uses 70\% of the available move. In the comparison above,
-the $j$ in $\mathbf y_j$ moves left by about \ShiftYJ\,pt. This is the measured
-change relative to the $y$, before magnification.
-The baseline stays fixed. For $\mathbf{x}_i$ there is no spare room,
-so the package leaves the original placement intact.
+The closest part of the entire index, including any nested scripts, limits the
+move. Only the lower script shifts. Its baseline stays fixed. In $\mathbf{x}_i$
+the original gap leaves no room to move.
 \note{A natural sign has its own rule. In $\gamma_{\natural}$ the sign can move right to clear the descending stroke. To disable both subscript adjustments, put
 \texttt{\string\def\string\IntreccioSkipSubscriptSpacing\{\}} before loading the package.}
 
 \newpage
 \heading{10}{Spacing around an integral}
-Two distances matter in $\oint_{C_r} f(z)\,dz$. The lower limit needs
-room beside the loop, and the first letter of the integrand needs room
-beside both the sign and its limits. LuaTeX sets the initial positions.
-The package checks these distances in that order.
-
+In $\oint_{C_r} f(z)\,dz$, the lower limit must clear the loop. The $f$ must
+then clear both the sign and its limits.
 \subhead{First, protect the lower limit}
 \centerline{\large$\displaystyle
   \oint\nolimits_V\omega \qquad
   \oint\nolimits_V^{i_j}\omega \qquad
   \oint\limits_V^{i_j}\omega$}
 \par\medskip
-A deep upper index can push the lower index down until it faces the
-loop. When side limits share a box after a negative italic correction,
-the package compares the lower script with the integral outline.
-If necessary it moves that script right and widens the shared box.
-The upper limit stays in place. Stacked limits in the third example
-have a different structure and bypass this side-limit check.
-
+A deep upper index can push the lower one down toward the loop.
+When side limits share a box after a negative italic correction, the package
+can shift the lower script right and widen the box. The upper limit stays
+in place. Stacked limits, shown at right, bypass this check.
 \subhead{Then, fit the first term}
-The code recognizes the integral by its glyph ID, following the font’s
-size variants. It looks for the automatic thin space after the operator
-and its limits in the outer formula. This space must be fixed at
-$3$\,mu, or one sixth of the operator em, with no stretch or shrink.
+The package identifies each integral by glyph ID, including size variants.
+It adjusts the automatic thin space only if it measures exactly $3$\,mu
+(one sixth of the operator em) with no stretch or shrink.
 \par\medskip
-For an ordinary letter, the trial move depends on the height and kind
-of integral and how far its limits extend. The code includes nearby
-scripts on the first term. For a box such as a fraction, the trial
-move is at most $0.092$\,em. The outline check uses different clearance
-targets for each boundary.
+For a letter, the trial move depends on the integral, its limits and
+scripts on the first term. A box such as a fraction can move inward
+by at most $0.092$\,em. The table gives the target clearances.
 \par\vskip 7pt
 {\renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
@@ -429,49 +416,52 @@ only. The side-limit check still runs. An explicit space such as
 adjustment. A separate space before the differential is yours to set.}
 
 \newpage
-\heading{11}{Inside the package}
-\subhead{Scripts, accents and neighboring letters}
-The spacing function works from inner scripts outward. For a single
-lower index it inserts a negative kern at the start of the index box.
-For paired scripts it shifts only the lower box. Under a wide letter
-such as $V$, it limits the move by the first index glyph’s advance.
-It also reserves the base’s right edge plus $0.05$\,em for the next
-symbol, up to the original box width.
+\heading{11}{Quick reference}
+\subhead{LuaLaTeX options}
+\verb|\usepackage[...]{intreccio}|\hfill
+\hyperlink{page.3}{\textcolor{wine}{Installation \enspace 03}}\quad
+\hyperlink{page.4}{\textcolor{wine}{Sizes \enspace 04}}
 \par\medskip
-For $\widehat f_k^W$, the package compares the hat with the upper
-script and moves the script right if needed. This check and the
-integral side-limit check on page 10 use a clearance of $0.040$ of the
-smaller em. The final pass checks adjacent atoms such as
-$\widehat{f}\widehat{f}$. Where an accent overlaps its neighbor in
-height, the code tests their bounding boxes with a margin of
-$0.018$ of the smaller em. Explicit spacing breaks this comparison.
+{\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\tagname{opticals} & Automatic text and math selection (default)\\
+\tagname{body}, \tagname{bodyonly} & Body throughout, including math\\
+\tagname{manual} & Supply your own text and math declarations\\
+\tagname{captionmath}, \tagname{bodymath} & Choose Caption or Body for equations\\
+\tagname{subheadmath}, \tagname{displaymath} & Choose Subhead or Display for equations\\
+\end{tabular*}\par}
+\subhead{Turn off an adjustment}
+Define the switch before loading the package. For example,
+{\small\begin{verbatim}
+\def\IntreccioSkipIntegralSpacing{}
+\usepackage{intreccio}
+\end{verbatim}
+}
+Remove the definition to restore the default. Any definition, even
+\texttt{false}, activates the switch.
+\par\medskip
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\caps{switch} & \caps{disables} & \caps{page}\\
+\tagname{IntreccioSkipSubscriptSpacing} & Lower index fitting & 9\\
+\tagname{IntreccioSkipIntegralSpacing} & Integrand spacing & 10\\
+\tagname{IntreccioSkipOperatorSpacing} & Upright runs, names and fences & 8\\
+\tagname{IntreccioSkipAccentSpacing} & All package spacing corrections & 5–10\\
+\tagname{IntreccioSkipArrows} & Native labelled arrow replacement & 7\\
+\tagname{IntreccioSkipTallSigns} & PDF paths for tall signs & 6\\
+\end{tabular*}\par}
+\subhead{Web fonts}
+Link \texttt{web/Intreccio.css} and keep the WOFF2 files in the same
+folder. Assign optical sizes by role in your stylesheet.
+{\small\begin{verbatim}
+body       { font: 1rem/1.5 Intreccio, serif; }
+figcaption { font-family: "Intreccio Caption", serif; }
+h2         { font-family: "Intreccio Subhead", serif; }
+h1         { font-family: "Intreccio Display", serif; }
+\end{verbatim}
+}
+\note{\hyperlink{page.1}{\textcolor{wine}{Text features \enspace 01}}\hfill
+\hyperlink{page.2}{\textcolor{wine}{Math features \enspace 02}}\hfill
+\hyperlink{page.7}{\textcolor{wine}{Labelled arrows \enspace 07}}}
 
-\subhead{Alphabets and the annuity mark}
-The package asks \texttt{unicode-math} to take \verb|\mathbf| from the
-symbol alphabet. At the start of the document, \verb|\Umathchar| binds
-selected bold sans-serif Greek commands to code points in math family~0.
-This keeps distinct forms such as
-$\mbfitsansphi$ and $\mbfitsansvarphi$.
-\par\medskip
-For \verb|\annuity{n+1}|, \verb|\mathpalette| passes the current math
-style to a helper. The helper measures the argument, takes the overbar
-thickness and vertical gap from the math font, and builds the top and
-right rules around the box. The result behaves as one ordinary math
-atom, even inside a subscript such as $a_{\annuity{n+1}}$.
-
-\subhead{Rendering the finished page}
-The \texttt{luaotfload.patch\_font} callback locates the current file
-when LuaOTFLoad loads Intreccio Math. This lets the outline reader find the correct drawing
-even if the font cache refers to an older directory.
-\par\medskip
-At \texttt{shipout/before}, the PDF hook visits the finished page boxes.
-For an eligible radical, single bar or double bar at least six em tall,
-it converts the font’s contours to PDF paths. A replacement box keeps
-the original width, height and depth. The hook supplies Unicode
-\texttt{ActualText} for complete signs and leaves radical construction
-pieces untagged so they do not contribute extra root symbols.
-\note{The package reads the switches at load time.
-\texttt{\string\IntreccioSkipAccentSpacing} disables all spacing adjustments.
-\texttt{\string\IntreccioSkipOperatorSpacing} disables only the fit of upright runs,
-names and fences. Use \texttt{\string\IntreccioSkipTallSigns} to disable the PDF hook.}
 \end{document}

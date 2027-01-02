@@ -10,18 +10,13 @@ def entry_fit(face,target,model,lefts):
     """Match a shared lead-in only where it faces a projecting stroke.
     Read the optical difference so the final spacing lookup stays intact.
     """
-    from sources import style,load
-    cut,st=style(face)
-    spacing=load('Intreccio/masters/'+st+'/spacing.json')
-    diffs={}
-    for a in lefts:
-        row=spacing.get(a,{})
-        diffs[a]=row.get(model,0)-row.get(target,0)
-    if cut!='Body':
-        for group,changes in load('Opticals/masters/'+cut+'/'+st+'/kerning.json'):
-            for a in diffs.keys() & set(group):
-                for d,rights in changes:
-                    diffs[a]+=d*((model in rights)-(target in rights))
+    from sources import style
+    from optical import body, HERE
+    from spacing import resolve
+    cut, st = style(face)
+    spacing = resolve(body(st), HERE / "masters" / cut / st, set(lefts))
+    diffs = {a: spacing.get(a, {}).get(model, 0) - spacing.get(a, {}).get(target, 0)
+             for a in lefts}
     if not diffs or len(diffs)!=len(lefts) or min(diffs.values())<=0:
         raise ValueError('Check raised entry spacing in '+face)
     rows={}
@@ -83,21 +78,33 @@ def attach(font,name):
     lookups[-2],lookups[-1]=lookups[-1],lookups[-2]
 
 def read_pairs(lookup):
-    """Expand only the dedicated compensation lookup, for verification."""
-    pairs={}
-    for st in lookup.SubTable:
-        sub=getattr(st,'ExtSubTable',st)
-        if sub.Format==1:
-            for a,s in zip(sub.Coverage.glyphs,sub.PairSet,strict=True):
-                for r in s.PairValueRecord:
-                    pairs[a,r.SecondGlyph]=r.Value1.XAdvance
+    """Expand one horizontal PairPos lookup for Math margins and checks.
+
+    A matching pair, even at zero, wins over later classes. A matrix
+    closes the entire left row. Class zero must be neutral on the right.
+    """
+    pairs, closed = {}, set()
+    for wrapper in lookup.SubTable:
+        sub = getattr(wrapper, "ExtSubTable", wrapper)
+        if sub.Format == 1:
+            for a, group in zip(sub.Coverage.glyphs, sub.PairSet, strict=True):
+                if a not in closed:
+                    for r in group.PairValueRecord:
+                        pairs.setdefault((a, r.SecondGlyph), r.Value1.XAdvance)
             continue
         for a in sub.Coverage.glyphs:
-            row=sub.Class1Record[sub.ClassDef1.classDefs.get(a,0)]
-            for b,idx in sub.ClassDef2.classDefs.items():
-                adj=getattr(row.Class2Record[idx].Value1,'XAdvance',0)
-                if adj:pairs[a,b]=adj
-    return pairs
+            if a in closed:
+                continue
+            closed.add(a)
+            row = sub.Class1Record[sub.ClassDef1.classDefs.get(a, 0)].Class2Record
+            if row[0].Value1.XAdvance:
+                raise ValueError(f"Non-neutral right class zero at {a}")
+            for b, idx in sub.ClassDef2.classDefs.items():
+                adj = row[idx].Value1.XAdvance
+                if adj:
+                    pairs.setdefault((a, b), adj)
+    return {k: v for k, v in pairs.items() if v}
+
 
 def expected(name):
     return {(a,b):d for l,r,d in config().get(name,[]) for a in l for b in r}

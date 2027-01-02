@@ -17,7 +17,7 @@ Look at the capitals with repeated I, H, J, P and R. Check Q next to j and y.
 | Th | `Th.<cut>.<style>` in Family and [th.py](../src/th.py) | The level extension of the T bar, the two intersections and the ascending cut. The original feet, advance and h shoulder remain local to that ligature. |
 | Capital and reduced axes | [inclination.py](../src/inclination.py), [italic_stems.py](../src/italic_stems.py) and the profiles in [Design.json](../src/Design.json) | Work from both exposed sides. Keep the width normal to the writing direction and preserve the vertical levels. Inspect all marked versions, ligatures and matching Math letters. |
 | Alternate mathematical alphabets | Family profiles beginning with `math axis.` and [weight_axes.py](../src/weight_axes.py) | Project from the measured shaft family around a chosen writing level. Register the accent point and the script attachment on the same drawing. Use the corresponding Latin glyph for a real substitution. Greek forms such as gamma and pi have independent strokes. |
-| Spacing | [Fit.json](../src/Fit.json) and [fit.py](../src/fit.py) | The authored numbers are effective pair adjustments. Resolve existing class and exception lookups first. Preserve exceptions for accent overhangs. |
+| Spacing | [Fit.json](../src/Fit.json) and [fit.py](../src/fit.py) | The `targets` entries specify final values. The `textDeltas` entries are increments. Resolve existing class and exception lookups first. Preserve exceptions for accent overhangs. |
 
 The target for a straight italic minim is 10° to the right of vertical. J sits at
 10.10°. In Bold Italic F and Y sit at 10.35°, P and R at 10.32°, T at 10.30°
@@ -27,7 +27,7 @@ modulation under review independently of the `post` table.
 Body Italic s illustrates the danger of assigning the stem angle to a curve.
 The line joining its left terminal to the leftmost point of its upper turn
 leans about 13°. Moving the upper turn farther left in pursuit of 10°
-overfilled the upper bowl. Study 03 fixes that relationship. Preserve the
+overfilled the upper bowl. Preserve the
 original c, including the shoulder and join of the lower turn. Its spacing
 against a changed neighbour may still change.
 

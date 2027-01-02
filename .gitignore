@@ -14,7 +14,7 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 *.pdf
-!/samples/trama/Cover-I.pdf
+!/samples/specimen/Cover-I.pdf
 *.otf
 *.woff2
 .DS_Store

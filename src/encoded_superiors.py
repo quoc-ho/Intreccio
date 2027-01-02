@@ -54,12 +54,12 @@ def pairs(face, rows):
     if not links:
         return
     from clearance import expected
+    if links.keys() & rows.keys() or any(links.keys() & r.keys() for r in rows.values()):
+        raise ValueError(f"{face}: edit the superior donor instead of its encoded alias")
     for row in rows.values():
         for glyph, donor in links.items():
             if donor in row:
                 row[glyph] = row[donor]
-            else:
-                row.pop(glyph, None)
     for glyph, donor in links.items():
         rows[glyph] = rows.get(donor, {}).copy()
     slash = expected(face)

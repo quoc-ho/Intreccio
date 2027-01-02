@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 from build_version import REFERENCE, stamp
-from compact import context_order, optical_tables, pack_class_tail
+from compact import class_pairs, mark_tables, optical_tables, pack_class_tail
 from compact_cff import share
 from serifs import resolve
 
@@ -18,7 +18,10 @@ from fontTools.ttLib.tables.O_S_2f_2 import Panose
 
 
 def read(master, stem):
-    data = json.loads((master / (stem + ".json")).read_text(encoding="utf-8"))
+    from spacing import resolve, unique
+    if stem == "spacing":
+        return resolve(master)
+    data = json.loads((master / (stem + ".json")).read_bytes(), object_pairs_hook=unique)
     if stem in {"paths","outlines","contours"}:
         from parts import follow
         data = {k:follow(data,k)[1] for k in data}
@@ -177,38 +180,6 @@ def character_maps(font, encodings, unicode_map):
         cmap.tables.append(st)
 
 
-def class_pairs(sub, source):
-    """Class zero includes unlisted glyphs. Coverage limits the left side."""
-    sub.Coverage.glyphs = source["coverage"]
-    for attr, key in (("ClassDef1", "left"), ("ClassDef2", "right")):
-        classes = {}
-        for idx, members in enumerate(source[key]):
-            for name in members:
-                if name in classes:
-                    raise ValueError(f"{name}: duplicate {key} kerning class")
-                classes[name] = idx
-        setattr(sub, attr, ot.ClassDef())
-        getattr(sub, attr).classDefs = classes
-    sub.Class1Count = len(source["left"])
-    sub.Class2Count = len(source["right"])
-    if len(source["values"]) != sub.Class1Count:
-        raise ValueError("Horizontal kerning matrix has the wrong number of rows")
-    sub.Class1Record = []
-    for row in source["values"]:
-        if len(row) != sub.Class2Count:
-            raise ValueError(
-                "Horizontal kerning matrix has the wrong number of columns"
-            )
-        first = ot.Class1Record()
-        first.Class2Record = []
-        for advance in row:
-            second = ot.Class2Record()
-            second.Value1 = buildValue({"XAdvance": advance})
-            second.Value2 = None
-            first.Class2Record.append(second)
-        sub.Class1Record.append(first)
-
-
 def individual_pairs(sub, pairs, glyph_ids):
     sub.Coverage = buildCoverage(pairs, glyph_ids)
     sub.PairSet = []
@@ -237,8 +208,12 @@ def punctuation_kerning(font, master):
     data = read(master, "punctuation")
     ids = font.getReverseGlyphMap()
     lookups = font["GPOS"].table.LookupList.Lookup
-    positions = {}
-    for _, marks, _, advance in data:
+    positions, paths = {}, []
+    for left, marks, right, advance in data:
+        path = tuple(map(set, (left, marks, right)))
+        if not all(path) or any(all(x & y for x, y in zip(path, prior)) for prior in paths):
+            raise ValueError(("Empty or overlapping punctuation context", left, marks, right))
+        paths.append(path)
         for mark in marks:
             value = {"XAdvance": advance}
             if mark in {"quotesingle", "quoteleft", "quoteright"}:
@@ -288,46 +263,11 @@ def mark_kerning(font, master):
         references[distance] = len(lookups)
         lookups.append(buildLookup(buildSinglePos(records, glyph_ids)))
 
-    # Keep the offsets inside each format 1 subtable within 16 bits.
-    # Each distinct rule and its offset use 18 bytes at most. Leave room
-    # for the header, coverage and rule sets. Each first glyph is in one block.
-    groups, names, count = [], [], 0
-    for first in context_order(rules):
-        items = rules[first]
-        if names and count + len(items) > 3500:
-            groups.append(names)
-            names, count = [], 0
-        names.append(first)
-        count += len(items)
-    if names:
-        groups.append(names)
-    subtables = []
-    for group_names in groups:
-        table = ot.ChainContextPos()
-        table.Format = 1
-        table.Coverage = buildCoverage(group_names, glyph_ids)
-        table.ChainPosRuleSet = []
-        for first in table.Coverage.glyphs:
-            group = ot.ChainPosRuleSet()
-            group.ChainPosRule = []
-            seen = set()
-            for second, third, distance in rules[first]:
-                if (second, third) in seen:
-                    raise ValueError("Repeated combining mark context")
-                seen.add((second, third))
-                rule = ot.ChainPosRule()
-                rule.Backtrack, rule.BacktrackGlyphCount = [], 0
-                rule.Input, rule.InputGlyphCount = [], 1
-                rule.LookAhead, rule.LookAheadGlyphCount = [second, third], 2
-                link = ot.PosLookupRecord()
-                link.SequenceIndex = 0
-                link.LookupListIndex = references[distance]
-                rule.PosLookupRecord, rule.PosCount = [link], 1
-                group.ChainPosRule.append(rule)
-            group.ChainPosRuleCount = len(group.ChainPosRule)
-            table.ChainPosRuleSet.append(group)
-        table.ChainPosRuleSetCount = len(table.ChainPosRuleSet)
-        subtables.append(table)
+    # The shorter Regular rules admit finer lookahead classes locally.
+    # Six small blocks gave fewer comparisons and slightly smaller GPOS
+    # in all four cuts. Larger sets benefit from sharing the class maps.
+    limit = 1000 if font["name"].getDebugName(6).endswith("-Regular") else 3000
+    subtables = list(mark_tables(rules, references, glyph_ids, limit=limit))
     lookup = buildLookup(subtables, table="GPOS", extension=len(subtables) > 1)
     add_lookup(font, "GPOS", "kern", lookup)
 
@@ -588,8 +528,7 @@ def layout(font, master):
         adjustments = read(master, "spacing")
         from fit import install
         install(font, adjustments)
-        text = not font["name"].getDebugName(6).startswith("IntreccioMath")
-        subtables = optical_tables(adjustments, glyph_ids, sparse=text)
+        subtables = optical_tables(adjustments, glyph_ids)
         if subtables:
             add_lookup(font, "GPOS", "kern", buildLookup(subtables, flags=8))
 

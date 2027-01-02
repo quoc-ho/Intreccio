@@ -60,35 +60,6 @@ def position_marks(path, locations):
     tree.write(path, encoding="utf8", xml_declaration=True)
 
 
-def kern(directory, rows, glyphs):
-    """Apply each disjoint group as a delta to the ordinary final pair lookup."""
-    spacing = read(directory, "spacing")
-    # Keep pre-existing row order and append new coverage in glyph order.
-    # Stable ordering also determines how the compiler splits class lookups.
-    extra = {left for lefts, _ in rows for left in lefts} - spacing.keys()
-    for name in glyphs:
-        if name in extra:
-            spacing[name] = {}
-    for lefts, right_groups in rows:
-        changes = {}
-        for delta, rights in right_groups:
-            for name in rights:
-                if name in changes or name not in glyphs:
-                    raise ValueError(f"Duplicate or unknown right glyph {name}")
-                changes[name] = delta
-        for left in lefts:
-            if left not in glyphs:
-                raise ValueError(f"Unknown left glyph {left}")
-            row = spacing.setdefault(left, {})
-            for name, delta in changes.items():
-                advance = row.get(name, 0) + delta
-                if advance:
-                    row[name] = advance
-                else:
-                    row.pop(name, None)
-    write(directory, "spacing", spacing)
-
-
 def materialize(cut, style, directory):
     """Resolve editable source overrides into an ordinary temporary master."""
     master = body(style)
@@ -136,5 +107,5 @@ def materialize(cut, style, directory):
             raise ValueError(f"Unknown {stem} entry in {layer}")
         rows.update(patch)
         write(directory, stem, rows)
-    kern(directory, read(layer, "kerning"), glyphs)
+    shutil.copyfile(layer / "kerning.json", directory / "kerning.json")
     return cfg["names"]

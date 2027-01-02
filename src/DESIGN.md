@@ -1,6 +1,8 @@
 # Designing and maintaining Intreccio
 
-Start with a word or formula at its intended size. Trace the selected glyph in [the review catalogue](../workshop/Guide.md) before editing a master. For package options see [Using the fonts](../readme.md). The [optical size notes](Opticals/readme.md) describe differences between cuts.
+Start with the word or formula at its intended size. [Trace the active source](../workshop/Guide.md), list its users and save a control build. After editing, [compare the builds](../workshop/Verification.md) in the same renderer.
+
+[Source map](#source-map) · [Optical masters](Opticals/readme.md) · [Text spacing](#text-spacing) · [Languages and marks](#languages-and-marks) · [Mathematics](#mathematics) · [Rendering](#hints-and-rendering)
 
 ## Source map
 
@@ -13,39 +15,25 @@ Start with a word or formula at its intended size. Trace the selected glyph in [
 | [Design](Design.json) and [construction methods](design.py) | Landmark-based runs with explicit bindings, scoped by design role |
 | [Crossings](Crossings.json) and [stroke construction](crossings.py) | Profiles, forms and placements for intersecting strokes and raised capitals |
 | [Family bindings](Family.json) and [resolver](family.py) | Live donors, attached marks, figures, reduced serifs, rules, rings, enclosed forms and paired punctuation |
+| [Text fitting](Fit.json) and [resolver](fit.py) | Per-cut kerning increments, target pairs and allowances for intervening marks |
 | [Additional clearance classes](Clearance.json) and [writer](clearance.py) | Additional pair positioning for the fraction slash and selected close neighbours |
 | [MathText](MathText.json) and [verifier](verify.py) | Shared text and math coverage and consistency checks |
 | [Compiler](compiler.py) | Table construction, positioning, substitutions and CFF generation |
 
 ### Editing a shared shape
 
-Every glyph starts as an advance, a left sidebearing and a list of translated paths. The order in the glyph dictionary supplies the glyph IDs. Keep these orders stable, including the order of attachments in a mark stack. The optical resolver materializes a temporary master for each additional cut. It inherits unspecified records from Body.
+Keep the glyph dictionary order, advance, left bearing and attachment order stable. Optical overrides inherit missing records from Body. Later recipes can replace a complete drawing or use just its flanks, positions or hints. Check the [production order](../workshop/Guide.md#production-order) and reverse users before changing a master.
 
-The compiler resolves aliases and expands local runs, applies component placements, evaluates named design bindings and constructs crossing glyphs in that order. The [family recipes](../workshop/Constructions.md) can then use the resolved drawings as donors and replace individual regions or the complete contour set. Some glyphs have a lower-level drawing superseded by a complete construction. Editing the superseded path may change another user while leaving the selected glyph untouched. Check the active route and the reverse list of users first.
-
-A replacement can change the number of operators even when the ink looks identical. Recalculate the mask positions, inspect the implied closing edge and compare both horizontal bearings. Review changes in composed glyphs, math alphabets, script levels, marked ligatures and encoded alternates. Compare the resulting text at its intended size, including under the renderer and hint settings where a defect was first observed.
-
-### What to preserve
-
-1. **The line comes first.** A beautiful curve that produces a dark knot in a 10-point word needs another pass. In an unfamiliar formula the distinctions between letters also matter. Test `l I 1 ℓ 𝓁`, `ο o 0`, `v ν`, `φ ϕ` and `ρ ϱ` in plausible contexts. Some related forms intentionally share a drawing.
-2. **A steady hand with local variation.** Keep the rhythm of the main strokes, the shape of the counters and the direction of the stress. A shoulder can lean away from the stem. A foot can be shorter where two serifs face one another. The variation should have a visible reason.
-3. **Economy with breathing room.** Close gaps that split a word into pieces. Leave the throat of an arch, the mouth of a letter and the space around a mark open. One pair may need tightening while the next needs loosening.
-4. **Reuse by function.** Identify the native part that performs the same job. Reuse a complete drawing if it fits. Share a shorter run when only the entry or exit agrees. Give optical sizes and structurally different letters their own solutions.
-5. **Keep changes attributable.** Preserve a control build. Change one cause at a time. Keep unrelated advances, glyph IDs, character mappings, style choices and layout behavior stable. A broad change needs a correspondingly broad proof.
+Share a drawing when the role and geometry agree. If the entry or exit differs, share the common run and preserve the local transition. After changing any operator count, recalculate mask positions. Inspect the closing edge, bearings, accented forms, ligatures, alternate glyphs and math scripts.
 
 ## Studying a reference
 
-Start with a question narrow enough to answer from a specimen. “Where does the thin stroke of η begin to thicken?” is useful. “Make the Greek look like font XXX” gives no stopping point. Write down the defect in Intreccio first, including a word that shows it and a related word that already works. In general, apply what you learn from other fonts to improve the current font rather. Never simply copy the outlines of other fonts.
+Use a specific question, such as where the thin stroke of η starts to thicken. Record a problem word, a control and the specimen source, page, size, style and feature settings. Check for font fallback.
 
-### Make the comparison fair
-
-1. **Identify what you can see.** Record family, edition, weight, optical size, roman or italic, language, feature settings, source, page or URL and date. Check that the requested font actually rendered. A substituted Greek run or a synthetic italic can invalidate a comparison. Label unknowns. A public preview does not identify the underlying Bézier construction, hints or kerning values.
-2. **Prepare two comparisons.** First set both faces at the same point size and line length to see their effect on the page. Then match the apparent body height to study construction. For Latin, multiply the reference size by Intreccio’s measured x-height divided by the reference x-height at the same initial size. Check capitals separately at matched cap height. For Greek compare the body of ο and nearby lowercase letters. For operators align the math axis and compare the intended styles. Keep the aspect ratio fixed.
-3. **Read at three scales.** At paragraph scale, mark changes of color, rivers, conspicuous words and breaks. At word scale, follow the white shapes under arches, between letters and around dots. At enlargement, locate extrema, inflections, the onset of a flare and the angle of a cut. Return to the original size before judging the result. An enlarged low-resolution screenshot can suggest where to look but cannot prove a kink.
-4. **Separate the variables.** Compare feature-on and feature-off runs in the same engine. Compare the same letters between neutral neighbors, then between difficult neighbors. When measuring slope, use two sections of a long stem above and below the shoulder zone, away from the serifs. For a diagonal, measure thickness perpendicular to the local stroke. For a bowl, follow both edges around the turn.
-5. **Describe the relationship in words.** Record where a thick stroke accelerates into a thin one, which edge stays nearly straight, what controls the counter, and how the ending responds to its neighbor. Mark which parts are direct observations and which are hypotheses. With image-only evidence use relative descriptions or ratios. Do not invent font-unit precision.
-
-At 96 dpi a 10 pt em spans about 13 pixels. Check that view at one image pixel per screen pixel. Use the larger rendering to locate the cause of an awkward gap. Compare fixed line breaks for local changes and natural reflow for reading rhythm. For a spacing change, overlay the two versions aligned on the first letter, then realign each letter at its own origin to separate movement from redrawing.
+1. Compare at equal point size and line length. Then match lowercase or capital height without distorting proportions. Align math examples on the math axis.
+2. Read the paragraph, inspect the word and enlarge the relevant stroke. Compare fixed breaks and natural reflow. Return to reading size before deciding.
+3. Isolate changes in the same engine with features off and on. Align overlays first on the opening letter, then on individual glyph origins to separate movement from redrawing.
+4. Record visible relationships separately from hypotheses about construction. A public specimen cannot establish control points, hints or exact kerning.
 
 ### What to look for
 
@@ -60,7 +48,7 @@ At 96 dpi a 10 pt em spans about 13 pixels. Check that view at one image pixel p
 
 ### Translate an observation into Intreccio
 
-Use public specimens or material available for inspection. The reference provides a design question. Draw with Intreccio’s geometry. Do not trace silhouettes, extract proprietary outlines, fit control points to an image, import another face’s metrics or ship its previews. Keep a separate record of any actual source contributions and their provenance. The [origins](../readme.md#credits) and [notices](../OFL.txt) describe the inherited material.
+Work from Intreccio’s own geometry. Never trace, extract, fit outlines to an image or import reference metrics. Record actual source contributions separately in the [credits and notices](../OFL.txt).
 
 | Reference used during development | Question worth revisiting | Intreccio’s answer and a failure to watch for |
 |---|---|---|
@@ -76,11 +64,9 @@ Use public specimens or material available for inspection. The reference provide
 
 ### Weight and direction
 
-Regular sets the color of the page. The stems of *n* and *m* are about 79 units, those of *h* about 80. The family gained small amounts of downstroke weight and stronger rising strokes at the arches because the joins were fragile at low resolution. Protect the white under the shoulder. If a junction vanishes at reading size, put weight where the thin stroke enters the stem. A uniform offset changes both counters and makes crossing strokes disproportionately dark.
-
-Italic is narrower, with its own entries, feet, turns and contrast. Check the long stems against the 10° axis, then cover the stems and look at how the curves move. The slant of the bowl, speed of the shoulder and diagonal of a terminal need room to differ. In the 1.4 Th ligatures, the T and h stems measure about 10.3° and 10.0° in Italic, 10.9° and 10.0° in Bold Italic. Straightening the capital to a common number would erase some forward movement.
-
-Bold earns its weight in the main strokes. Keep the rising leg of A lighter than the descending one and leave air in *rn, rm, ri*. Watch both arches in *minimum*. In Bold Italic check that heavier entries do not close the eye of *e* or turn a row of arches into a single dark band. As a broad check on color, the 1.4 median ratio of bold to regular ink area over 52 Latin and 48 Greek letters was 1.38 upright and 1.35 italic. Compare similar letters individually before interpreting a median.
+- **Regular** — Protect the white under each shoulder. If a join disappears at reading size, reinforce the thin entry locally.
+- **Italic** — Compare long stems with the [writing axis and exceptions](../workshop/Italics.md). Assess the bowl, shoulder and terminal independently.
+- **Bold** — Keep the rising leg of **A** lighter than the descending one. Check **rn rm ri** and both arches in *minimum*. In Bold Italic, protect the eye of **e**.
 
 ### Families of details
 
@@ -116,6 +102,31 @@ Bold earns its weight in the main strokes. Keep the rising leg of A lighter than
 
 **Diagnose the scale of the problem before editing a pair.** Read a paragraph at natural width and justified, then the target word in several surroundings. Repeat with kerning off. If most combinations on one side look wrong, inspect the sidebearing and shape on that side. If a whole word floats between neighbors, inspect the space. If the problem depends on the third character, isolate punctuation, a combining mark or a substitution. If the problem appears only at a few pixel sizes, inspect the raster first.
 
+### Trace a pair
+
+Run [trace_spacing.py](../tools/trace_spacing.py) on the built file with the current checkout. Quote the exact sequence. The second sample below contains a combining macron after t.
+
+```sh
+python tools/trace_spacing.py build/otf/Intreccio-Regular.otf tj t̄j Tr Tr̄ A’A
+python tools/trace_spacing.py build/web/Intreccio-Italic.woff2 --lang vi --features smcp=1 'hồi ký'
+```
+
+Read the HarfBuzz trace in order. Deltas give x and y advances followed by x and y offsets, in font units. It prints the script, requested language, substitutions, lookup numbers and flags. The current GPOS scripts use their default language systems. Context calls in text kerning are decoded from the matched coverage or class path. The final buffer includes deferred mark attachment. The last section resolves source values for the eligible pairs. It does not run TeX.
+
+| Decision | Where to edit |
+| --- | --- |
+| Advance and sidebearing | The base or optical `glyphs.json`. Test with `--features kern=0`. |
+| Inherited class or exception | Master `layout.ttx` routes features. Keys in `classes.json` and `exceptions.json` name the original lookup and subtable. The first match within a lookup wins, even at zero. |
+| Ordinary optical spacing | Master `spacing.json` gives the Body adjustment. A cut’s `kerning.json` adds to it. Both use `[[lefts, [[delta, rights], …]], …]`. Each left occurs once per file and each right once per row. Split a group to change only one member. A cancellation here returns to class zero. |
+| Derived corrections | [fit.py](fit.py) resolves primes, superior aliases, measured clearances, s, text profiles, targets and italic Eng in order. Edit the superior donor for linked digits. The separate [slash and Math allowances](Clearance.json) precede this final lookup. |
+| A third glyph changes the fit | Check `punctuation.json`, `mark-kerning.json`, then `mark_relief` in [fit.py](fit.py). Punctuation ignores intervening marks. The two mark-sensitive lookups see them. |
+
+In Body Regular the inherited t–j adjustment of +3 requires adjacent glyphs. The final −3 uses IgnoreMarks (0x08). Test both `tj` and `t̄j` before changing either. Merging the lookups would lose the distinction.
+
+[compact.py](compact.py) groups equal rows, estimates matrix and class-map costs together and stores outliers as explicit pairs before a shared default. Class zero preserves the default even for a sparse row. A shared lookahead class must be substitutable in **both** positions of every rule in its block. Use [the comparison checks](../tests/readme.md#compare-layout-builds) before accepting a packing change.
+
+Math GPOS handles ordinary shaped runs. The MATH table supplies script, accent, kern and assembly data to a math layout engine. In [intreccio.sty](../samples/intreccio.sty), `operator_fit` handles named operators before math list conversion. Its Latin pair measurement and fence clearance are distinct. The post-conversion callbacks adjust scripts, primes, integrals and accents. Compare the guide's control panels and the final PDF positions before attributing a gap to a text pair.
+
 ### The italic stems
 
 Compare *il li ill lilies listless* and *still* in both weights. Measure each stem at the same heights. Fit a line to the midpoints of the ink between 120 and 300 units above the baseline. Extending the sample into the entry stroke of *i* or the foot of *l* biases the result. The straight parts of *i*, *l* and *u* agree within 0.03° of each other, near 10°. Their median horizontal widths are about 72 units in Italic and 106 in Bold Italic.
@@ -136,7 +147,7 @@ A hook below the line still needs its clearance when an upper accent intervenes.
 
 [compact.py](compact.py) can put a thinly populated text row in a shared explicit pair set. One trailing zero matrix for those left glyphs restores every other second-glyph match, including class zero. The other matrices have disjoint left coverage. [verify.py](verify.py) expands the final lookup and checks the fallback coverage and prescribed values. Keep the storage choice separate from decisions about the drawing or the fit.
 
-The specimen adds tracking independently. A positive `LetterSpace` can skip an entire discretionary run under Luaotfload 3.26. The short-label macro in [tracked-labels.tex](../samples/tracked-labels.tex) suppresses automatic hyphenation locally and preserves attached zero-width glyphs. Keep title text unmodified. Compare the actual PDF with the matching untracked OTF using [headers.py](../tests/headers.py).
+The specimen uses Body Regular small capitals at 10.3 pt with 0.09 em of tracking via `\TrackedLabel{9}{intreccio}`. A positive `LetterSpace` can skip an entire discretionary run under Luaotfload 3.26. The short-label macro in [tracked-labels.tex](../samples/tracked-labels.tex) suppresses automatic hyphenation locally and preserves attached zero-width glyphs. Keep title text unmodified. Compare the actual PDF with the matching untracked OTF using [headers.py](../tests/headers.py).
 
 For a separate accent over the following glyph, `mark_relief` selects upright pairs tightened in that cut. The sloping T has its own allowances in `italicRelief`, even where the original unmarked pair fits well. An optional second row gives the amount when the master’s three-glyph rule is interrupted. [compiler.py](compiler.py) installs `protect_entries` after the master’s mark kerning. It changes the leading advance under `kern` and leaves the anchor tables intact. A separate accent on T or a below mark on r can interrupt the older three-glyph rule. The `interruptedR` rows supply the allowance needed in those contexts. Compare plain `Tr`, `Tr̄`, `Ṫr̄`, `Tṝ` and `Tŗ̅` with and without kerning. Run `python tests/reading.py build` from the repository root after rebuilding.
 

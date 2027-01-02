@@ -1,10 +1,8 @@
 # Comparing two builds
 
-Use the same Python environment as the release job. Install the workshop
-requirements and a C++17 compiler. The longer checks use FreeType, Cairo,
-HarfBuzz and LuaLaTeX. Work from the repository root. Use a full earlier
-release in `../prior` with `otf/` and `web/` and keep the original files
-read-only. Replace `../prior` with the path to the unpacked family if needed.
+Keep an extracted release in `../prior/` with `otf/` and `web/` intact. Run commands from the repository root using Python 3.12, a C++17 compiler, FreeType, Cairo, HarfBuzz and LuaLaTeX. Pass the same explicit version to both builds for byte comparisons.
+
+[Baseline](#freeze-the-starting-point) · [Candidate](#check-the-new-family) · [Dependencies](#follow-the-construction) · [Typesetting](#test-the-setting) · [Visual coverage](#record-visual-coverage)
 
 ## Freeze the starting point
 
@@ -38,7 +36,7 @@ python workshop/posture.py work/before-source.pkl work/slope-before
 ## Check the new family
 
 ```sh
-python build.py --out build --jobs 3
+python build.py --out build --jobs 3 --version="$(cat ../prior/VERSION.txt)"
 python workshop/sweep.py build/otf work/after 2
 python workshop/recheck.py work/initial work/after work/changes
 python tools/review.py --before ../prior --after build --out work

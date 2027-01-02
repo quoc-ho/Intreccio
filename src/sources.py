@@ -10,7 +10,8 @@ S=Path(__file__).resolve().parent
 
 @lru_cache(None)
 def load(f):
-    return json.loads((S/f).read_bytes())
+    from spacing import unique
+    return json.loads((S/f).read_bytes(), object_pairs_hook=unique)
 
 def owner(f,key):
     return f+'#'+key

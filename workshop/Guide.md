@@ -1,12 +1,20 @@
 # Following an Intreccio drawing
 
-The catalogue uses one instance per PostScript face and glyph name. Optical cuts that inherit the same curve still have different placements. The source of truth is in `src`. The catalogue and the offline reader are regenerated views of that source.
+[Generate the readers](../review/README.md#generate-a-proof) first. Run queries from the repository root. Each instance pairs a PostScript face name with a glyph name. Edit `src/` and regenerate `work/catalogue/` after changes.
+
+| Question | Query or check |
+|---|---|
+| What generates this glyph? | `depends` and [production order](#production-order) |
+| Which other forms are related? | `similar`, `compare` and [shaping evidence](#proving-a-semantic-relationship) |
+| What will an edit affect? | `users` for transitive dependencies or `users --direct` for one step |
+| Where is a reported defect? | [Locate a pin](#locate-the-edge-under-a-pin) |
+| Did reuse change? | [Compare the two catalogues](#review-added-and-lost-users) |
 
 ## Worked example — the Body raised dollar
 
 Open `=dollar.superior` and select a span of the crown. The upper and lower curves were drawn before either bar was inserted. The top, spine and bottom of the S share their intersections with both flanks of each bar. Bar fragments must keep those intersections as the weight changes. A direct edit to one exposed edge would break this invariant.
 
-First [generate a review](../review/README.md#generate-a-proof). Run these commands from the repository root. The default catalogue is `work/catalogue`. Supply `--catalogue` when using another directory.
+Supply `--catalogue` to query another directory.
 
 ```sh
 python workshop/query.py depends Intreccio-Regular/dollar.superior
@@ -51,7 +59,7 @@ If the upright crown needs more ink but the same trial closes an italic counter,
 ## Production order
 
 1. Master placements and optical overrides resolve shared and inherited contours. The Components layer adds aliases, translated fragments and whole replacements. The design layer supplies parameterized local curves and serif runs.
-2. `Crossings.json` supplies 108 profiles, 164 forms and 280 placements. The placement carries the local origin and the name of the form. A form carries the dimensions, profile and any local bar geometry. A profile carries shared proportions. The file is ordinary JSON. Keep the public glyph name and the caller's advance.
+2. `Crossings.json` supplies 108 profiles, 164 forms and 272 placements. The placement carries the local origin and the name of the form. A form carries the dimensions, profile and any local bar geometry. A profile carries shared proportions. Keep the public glyph name and the caller's advance.
 3. `crossings.py` constructs the complete shape. Its dollar method works in coordinates parallel to the bars, splits cubic curves at the intersections, rejoins the visible pieces and maps back to the target frame. Only the last projection is quantized. The cutouts use opposite winding. The number sign builds the window from the same straight axes as its outer strokes. The four builds an eye, upright and crossbar from a common construction. The raised capitals share the bracket and stem method. The compiler uses the new stem hints on these placements.
 4. [Family recipes](Constructions.md) bind named placements to finished donors and to local parameters. A composite can depend on a profile, several paths and the placements of other letters. Follow the dependencies through all of those levels.
 5. `workshop/tree.py` models the same active paths. `validate.py` independently reads every compiled CFF outline and checks its coordinates and advance. Keep a lower-level drawing when a recipe reads its flanks, hints or positions. The resolver omits drawings superseded in full. Follow the active record to edit a replacement.
@@ -129,7 +137,7 @@ python workshop/drawings.py previous build work/plates
 python workshop/mark_matrix.py previous/otf build/otf --out work/marks
 ```
 
-The proofs are for eyes. A compound outline can receive a new command sequence without changing its shape. Check the comparison catalogue and the independent contour measurements before classifying a difference. A passing raw mark test does not verify native mathematical typesetting. Test the LuaLaTeX grids as well.
+A compound outline can receive a new command sequence without changing its shape. Check the comparison catalogue and the independent contour measurements before classifying a difference. A passing raw mark test does not verify native mathematical typesetting. Test the LuaLaTeX grids as well.
 
 After viewing a plate, record its page number in a plain text file, using whitespace between numbers. To keep the plate addresses of an existing review, pass `--page-map previous-delta.csv` when generating the paired book. A different set of changed GIDs invalidates the map. After any drawing revision, inspect each affected page again. Enter the GID intervals for the frozen screens and the names viewed at higher magnification in a separate folder per face as described in [the test guide](../tests/readme.md#extended-review).
 

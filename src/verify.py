@@ -316,27 +316,37 @@ def verify_contexts(tt, master, font):
                     if rec.FeatureTag == "kern" for i in rec.Feature.LookupListIndex}
     context = [lookups[i] for i in sorted(kern_indices)
                if all(getattr(st, "ExtensionLookupType", lookups[i].LookupType) == 8
-                      and getattr(st, "ExtSubTable", st).Format == 1
+                      and getattr(st, "ExtSubTable", st).Format == 2
                       for st in lookups[i].SubTable)]
-    assert len(context) == 1, "Expected one glyph-based ChainContextPos in kern"
-    for sub in context[0].SubTable:
-        sub = getattr(sub, "ExtSubTable", sub)
-        assert sub.Format == 1
-        for first, group in zip(sub.Coverage.glyphs, sub.ChainPosRuleSet):
-            for item in group.ChainPosRule:
-                assert len(item.LookAhead) == 2 and item.InputGlyphCount == 1
-                ref, = item.PosLookupRecord
+    assert len(context) == 1 and context[0].LookupFlag == 0
+    for wrapper in context[0].SubTable:
+        sub = getattr(wrapper, "ExtSubTable", wrapper)
+        members = {}
+        for name, index in sub.LookAheadClassDef.classDefs.items():
+            assert index
+            members.setdefault(index, []).append(name)
+        for first in sub.Coverage.glyphs:
+            assert first not in seen
+            row = seen[first] = []
+            group = sub.ChainPosClassSet[sub.InputClassDef.classDefs.get(first, 0)]
+            for rule in group.ChainPosClassRule:
+                assert not rule.Backtrack and rule.InputGlyphCount == 1
+                second, third = rule.LookAhead
+                ref, = rule.PosLookupRecord
                 assert ref.SequenceIndex == 0
-                targets = lookups[ref.LookupListIndex].SubTable
-                for obj in targets:
+                for obj in lookups[ref.LookupListIndex].SubTable:
                     obj = getattr(obj, "ExtSubTable", obj)
-                    if first not in obj.Coverage.glyphs:
-                        continue
-                    slot = obj.Coverage.glyphs.index(first)
-                    value = obj.Value if obj.Format == 1 else obj.Value[slot]
-                    seen.setdefault(first, []).append([*item.LookAhead, value.XAdvance])
-                    break
-    assert seen == required
+                    if first in obj.Coverage.glyphs:
+                        i = obj.Coverage.glyphs.index(first)
+                        value = obj.Value if obj.Format == 1 else obj.Value[i]
+                        row.extend([b, c, value.XAdvance]
+                                   for b in members[second] for c in members[third])
+                        break
+                else:
+                    raise AssertionError(("Missing SinglePos", first, ref.LookupListIndex))
+    assert seen.keys() == required.keys()
+    for first, items in required.items():
+        assert sorted(seen[first]) == sorted(items), first
     for sample in ["m\u0302\u0301", "i\u030bL", "fa\u030c", "n\u0308", "Yc\u0306"]:
         assert shape(font, sample) == shape(font, normalize("NFC", sample))
 
@@ -383,42 +393,32 @@ def verify_spacing(tt, master):
     for record in table.FeatureList.FeatureRecord:
         if record.FeatureTag == "kern":
             assert record.Feature.LookupListIndex[-1] == last
-    restored, explicit = {}, set()
-    fallback = set()
-    for sub in table.LookupList.Lookup[last].SubTable:
-        sub = getattr(sub, "ExtSubTable", sub)
+    restored, explicit = {}, {}
+    for wrapper in table.LookupList.Lookup[last].SubTable:
+        sub = getattr(wrapper, "ExtSubTable", wrapper)
         assert sub.ValueFormat1 == 4 and sub.ValueFormat2 == 0
         if sub.Format == 1:
             for left, pairs in zip(sub.Coverage.glyphs, sub.PairSet, strict=True):
-                assert left not in restored
-                explicit.add(left)
-                values = {r.SecondGlyph: r.Value1.XAdvance for r in pairs.PairValueRecord}
-                assert len(values) == pairs.PairValueCount and all(values.values())
-                restored[left] = values
+                assert left not in restored and left not in explicit
+                row = {r.SecondGlyph: r.Value1.XAdvance for r in pairs.PairValueRecord}
+                assert len(row) == pairs.PairValueCount
+                explicit[left] = row
             continue
         assert sub.Format == 2
-        if sub.Class2Count == 1:
-            assert sub.Class1Count == 1 and not fallback
-            assert not sub.ClassDef1.classDefs and not sub.ClassDef2.classDefs
-            assert sub.Class1Record[0].Class2Record[0].Value1.XAdvance == 0
-            fallback = set(sub.Coverage.glyphs)
-            assert explicit == fallback
-            continue
-        groups = {}
-        for right, index in sub.ClassDef2.classDefs.items():
-            groups.setdefault(index, []).append(right)
         for left in sub.Coverage.glyphs:
             assert left not in restored
-            row = sub.Class1Record[sub.ClassDef1.classDefs.get(left, 0)]
-            values = {}
-            for index, cell in enumerate(row.Class2Record):
-                value = getattr(cell.Value1, "XAdvance", 0)
+            cells = sub.Class1Record[sub.ClassDef1.classDefs.get(left, 0)].Class2Record
+            assert cells[0].Value1.XAdvance == 0
+            values = {b: cells[j].Value1.XAdvance for b, j in sub.ClassDef2.classDefs.items()
+                      if cells[j].Value1.XAdvance}
+            for b, value in explicit.pop(left, {}).items():
+                assert values.get(b, 0) != value, ("Redundant exception", left, b)
                 if value:
-                    assert index and index in groups
-                    for right in groups[index]:
-                        values[right] = value
+                    values[b] = value
+                else:
+                    del values[b]
             restored[left] = values
-    assert explicit == fallback
+    assert not explicit, "Missing class fallback"
     assert restored == {
         a: {b: v for b, v in row.items() if v}
         for a, row in prescribed.items() if any(row.values())

@@ -226,23 +226,35 @@ def mark_relief(face):
                 yield first, lead + [right] + trail + [subset], amount
 
 
-def install(font, adjustments, compiled=False):
+def install(font, adjustments, compiled=False, *, observe=None):
+    """Resolve one optical lookup. An observer can inspect each in-place stage."""
     face = font['name'].getDebugName(6)
+    names = font.getReverseGlyphMap()
+    for a, row in adjustments.items():
+        if a not in names or not row.keys() <= names.keys():
+            raise ValueError(("Unknown spacing member", face, a, row.keys() - names.keys()))
     if face.startswith('IntreccioMath'):
         prime_spacing(face, adjustments)
+    if observe:
+        observe("fit.py/prime_spacing", adjustments)
     from encoded_superiors import pairs
     pairs(face, adjustments)
+    if observe:
+        observe("encoded_superiors.py", adjustments)
     # Apply measured clearances in every posture. These deltas include the
     # existing slash fit and precede the separate italic letter targets.
-    names = font.getReverseGlyphMap()
     for a,row in load('Fit.json')['clearances'].get(face,{}).items():
         for b,inc in row.items():
             if not inc or a not in names or b not in names:
                 raise ValueError(('Invalid clearance',face,a,b))
             v = adjustments.setdefault(a,{})
             v[b] = v.get(b,0)+inc
+    if observe:
+        observe("Fit.json/clearances", adjustments)
     from upright_s import fit_pairs
     fit_pairs(font, face, adjustments)
+    if observe:
+        observe("upright_s.py", adjustments)
     # These profiles are additive within the existing last PairPos lookup.
     # Never obscure a reading correction with an absolute italic target.
     directed = set()
@@ -252,6 +264,8 @@ def install(font, adjustments, compiled=False):
         row = adjustments.setdefault(a, {})
         row[b] = row.get(b, 0) + delta
         directed.add((a, b))
+    if observe:
+        observe("Fit.json/textDeltas", adjustments)
     plans = targets(face)
     if not plans:
         return
@@ -276,8 +290,12 @@ def install(font, adjustments, compiled=False):
                     done.add((left,right))
                     v = adjustments.setdefault(left,{})
                     v[right] = v.get(right,0) + difference
+    if observe:
+        observe("Fit.json/targets", adjustments)
     from italic_eng import fit as fit_eng
     fit_eng(face,names,adjustments,first)
+    if observe:
+        observe("italic_eng.py", adjustments)
 
 
 PRIME_GROUPS = (('minute', 'uni2033', 'uni2034', 'uni2057'),
