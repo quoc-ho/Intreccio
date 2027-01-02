@@ -23,6 +23,7 @@ from build_version import resolve, reference_digest, tex_declaration
 from arrows import check_book
 from guide_data import check_guide, write_data
 from math_spacing import check_specimen
+from headers import examine as check_headers
 
 DIST = ROOT / "dist"
 WORKERS = min(4, max(1, int(os.environ.get("JOBS", "3"))))
@@ -57,6 +58,7 @@ def tex(folder, job, source, passes=1):
 def guide(work, family):
     folder = work / "guide"
     shutil.copytree(family / "otf", folder)
+    shutil.copy(family / "samples/tex/tracked-labels.tex", folder)
     for source in (ROOT / "doc").glob("*.tex"):
         shutil.copy(source, folder)
     for mode in ("plain", "nofit", "nosub", "default"):
@@ -101,6 +103,7 @@ def documents(family):
         assert "Xanh váy Hạnh." in memoir
         check_book(book)
         check_specimen(book, family / "otf")
+        check_headers(book, family / "otf")
         for index in range(2, len(book)):
             page = book[index]
             assert sum(link.get("page") == 1 for link in page.get_links()) >= 2, index + 1
@@ -153,7 +156,8 @@ def check_files(family, expected_version=None):
     assert len(urls) == 16 and {"web/"+s for s in urls} == {n for n in actual if n.endswith(".woff2")}
     assert (family / "otf/intreccio.sty").read_bytes() == (family / "samples/tex/intreccio.sty").read_bytes()
     assert '../../web/Intreccio.css' in (family / "samples/web/Intreccio.html").read_text()
-    for path in (family / "samples/tex").glob("*.tex"):
+    assert (family / "samples/tex/tracked-labels.tex").read_bytes() == (ROOT / "samples/tracked-labels.tex").read_bytes()
+    for path in (family / "samples/tex").glob("Intreccio-*.tex"):
         assert "../../otf/" in path.read_text()
     print(f"Verified {version} and all 36 file hashes. Reference font hashes match.", flush=True)
 
@@ -229,6 +233,7 @@ def main(work, version):
         ("tests/ligature_marks.py", "--web", "--out", family),
         ("tests/spacing_regression.py", otf),
         ("tests/reading.py", family),
+        ("tests/small_caps.py", family),
         ("tests/modulation.py", otf),
         ("tests/stroke_balance.py", "--web", "--out", family),
         ("tests/right_brackets.py", otf),
@@ -238,7 +243,7 @@ def main(work, version):
     ]
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         tasks = [pool.submit(sample, work, family, source.stem)
-                 for source in sorted((family / "samples/tex").glob("*.tex"))]
+                 for source in sorted((family / "samples/tex").glob("Intreccio-*.tex"))]
         tasks.append(pool.submit(guide, work, family))
         for script, *args in reversed(checks):
             tasks.append(pool.submit(run, sys.executable, script, *args))

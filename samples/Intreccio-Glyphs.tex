@@ -30,7 +30,8 @@
 \setlength{\unitlength}{1bp}
 \tracinglostchars=3
 \newcommand\sz[1]{\fontsize{#1bp}{#1bp}\selectfont}
-\newcommand\caps[1]{{\addfontfeatures{LetterSpace=6}\scshape #1}}
+\input{tracked-labels.tex}
+\newcommand{\caps}[1]{\TrackedLabel{6}{#1}}
 \newcommand\startpage{\noindent\begin{picture}(518,780)(0,-780)}
 \newcommand\finishpage{\end{picture}\par\newpage}
 \newcommand\lineat[3]{\put(0,-#1){\color{#2}\rule{518bp}{#3bp}}}

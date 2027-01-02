@@ -25,7 +25,8 @@
 \hyphenpenalty=210
 \exhyphenpenalty=80
 \newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
-\newcommand{\caps}[1]{{\addfontfeatures{LetterSpace=9}\scshape #1}}
+\input{tracked-labels.tex}
+\newcommand{\caps}[1]{\TrackedLabel{9}{#1}}
 \newcommand{\smalltag}[1]{{\sz{10.3}{12}\color{wine}\caps{#1}}}
 \newcommand{\textold}{\addfontfeatures{Numbers={OldStyle,Proportional}}}
 \newcommand{\tabnums}{\addfontfeatures{Numbers={Lining,Monospaced}}}
@@ -96,7 +97,7 @@
 % labels. Give a full commit hash its own line below the subtitle.
 \newsavebox{\editionbox}
 \sbox{\editionbox}{{\sz{10.5}{12}\color[HTML]{E5C5BD}%
-  {\addfontfeatures{LetterSpace=12}\scshape version}\enspace
+  \TrackedLabel{12}{version}\enspace
   {\addfontfeatures{RawFeature={-liga,-tlig}}\IntreccioVersion}}}
 \AddToHookNext{shipout/foreground}{%
   \setlength{\unitlength}{1bp}%
@@ -115,9 +116,10 @@
   \else\usebox{\editionbox}\fi}
 \locktitle{35}{Intreccio \textit{\color{wine}\&} Intreccio Math}
 \vspace{16pt}
-{\sz{12.2}{16.6}Quoc Ho developed Intreccio from ETbb and ET Bembo. He adapted the same letters for use in prose and in formulas, drawing on Garamond-Math and Euler Math for the mathematical companion. He gave the double-struck letters from STIX Two Math a little more weight on their downstrokes.\par}
-\vspace{9pt}
-{\sz{12.2}{16.6}Four optical sizes take the family from footnotes to headlines. The open counters of Caption make room for ink at small sizes. Body carries the longer passages. In Subhead and Display, the serifs grow finer and the spacing draws in.\par}
+{\sz{11.3}{15}
+\textit{Intreccio} is Italian for an interweaving, in which distinct strands form a single structure. The name describes the family’s intended range, where literary prose, scientific writing and mathematical notation meet.\par\vspace{8pt}
+Quoc Ho developed Intreccio from ETbb and ET Bembo, adapting a common letter vocabulary for prose and formulas. Its curves are fluid, while its stems, serifs, bars and terminals are defined by geometric, precise cuts. The text family supports Latin, including Vietnamese, and Modern Greek. Its mathematical companion draws on Garamond-Math and Euler Math. The double-struck letters are based on STIX Two Math, with slightly heavier downstrokes for a steadier texture.\par\vspace{8pt}
+All four optical sizes—Caption, Body, Subhead and Display—come in Regular and Bold with matching italics.\par}
 \vfill
 \noindent\begin{tikzpicture}[x=1mm,y=1mm]
 \path[use as bounding box] (0,-7) rectangle (140,7);
@@ -129,7 +131,7 @@
 \vfill
 {\sz{24}{26}\color{plum}Contents\par}
 \vspace{8pt}\hair\vspace{8pt}
-{\sz{12}{26.4}
+{\sz{12}{23.5}
 \tocpair{3}{4}{Memoir}{The blue thread}
 \tocrow{5}{Hồi ký}{Tên một màu xanh}
 \tocpair{6}{7}{Editorial}{The Last Bus Home}
@@ -137,7 +139,7 @@
 \tocrow{10}{Recipe}{Cardamom shortbread}
 }
 \vspace{10pt}\hair\vspace{8pt}
-{\sz{12}{26.4}
+{\sz{12}{23.5}
 \tocpair{11}{12}{Analysis}{Heat on a circle}
 \tocpair{13}{14}{Number theory}{A circle through sixteen points}
 \tocpair{15}{16}{Higher category theory}{Turning a square}

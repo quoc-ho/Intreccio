@@ -374,7 +374,7 @@ def verify_punctuation(tt, font, style):
 
 
 def verify_spacing(tt, master):
-    """Expand the last class lookup and check every optical adjustment."""
+    """Expand the last pair lookup and check every optical adjustment."""
     prescribed = read(master, "spacing")
     from fit import install
     install(tt, prescribed, compiled=True)
@@ -383,10 +383,27 @@ def verify_spacing(tt, master):
     for record in table.FeatureList.FeatureRecord:
         if record.FeatureTag == "kern":
             assert record.Feature.LookupListIndex[-1] == last
-    restored = {}
+    restored, explicit = {}, set()
+    fallback = set()
     for sub in table.LookupList.Lookup[last].SubTable:
         sub = getattr(sub, "ExtSubTable", sub)
+        assert sub.ValueFormat1 == 4 and sub.ValueFormat2 == 0
+        if sub.Format == 1:
+            for left, pairs in zip(sub.Coverage.glyphs, sub.PairSet, strict=True):
+                assert left not in restored
+                explicit.add(left)
+                values = {r.SecondGlyph: r.Value1.XAdvance for r in pairs.PairValueRecord}
+                assert len(values) == pairs.PairValueCount and all(values.values())
+                restored[left] = values
+            continue
         assert sub.Format == 2
+        if sub.Class2Count == 1:
+            assert sub.Class1Count == 1 and not fallback
+            assert not sub.ClassDef1.classDefs and not sub.ClassDef2.classDefs
+            assert sub.Class1Record[0].Class2Record[0].Value1.XAdvance == 0
+            fallback = set(sub.Coverage.glyphs)
+            assert explicit == fallback
+            continue
         groups = {}
         for right, index in sub.ClassDef2.classDefs.items():
             groups.setdefault(index, []).append(right)
@@ -401,6 +418,7 @@ def verify_spacing(tt, master):
                     for right in groups[index]:
                         values[right] = value
             restored[left] = values
+    assert explicit == fallback
     assert restored == {
         a: {b: v for b, v in row.items() if v}
         for a, row in prescribed.items() if any(row.values())

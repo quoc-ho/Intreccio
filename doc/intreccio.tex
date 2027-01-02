@@ -49,7 +49,8 @@
 \definecolor{ink}{HTML}{142F32}
 \definecolor{pine}{HTML}{AB422D}
 \definecolor{line}{HTML}{BACAC4}
-\newcommand{\caps}[1]{{\addfontfeatures{LetterSpace=8}\scshape #1}}
+\input{tracked-labels.tex}
+\newcommand{\caps}[1]{\TrackedLabel{8}{#1}}
 \newcommand{\ruleline}{{\color{line}\hrule height .5pt}}
 \newsavebox{\editionbox}
 \newcommand{\edition}{%

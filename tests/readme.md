@@ -10,6 +10,8 @@ Run `bash tools/ci.sh` after installing `tools/requirements.txt` and LuaLaTeX. P
 | `python src/verify.py build/otf` | Body sources, generated outlines, OpenType tables, math layout, anchors and shared shapes |
 | `python tests/optical_sizes.py --web` | Optical mappings, math corner records and assemblies, shared forms, Greek and Vietnamese shaping and WOFF2 equivalence |
 | `python tests/components_check.py build` | Compiled components and parameterized shapes across all cuts |
+| `python tests/small_caps.py build` | Untracked small caps, mixed initials, Greek stops, ordinary pairs and uncomposed accents in all 32 text binaries |
+| `python tests/headers.py build` | After extracting the release ZIP, compare small-cap glyphs and origins in both specimen heads and short labels against the shipped OTF. Allow 1.6 units for PDF rounding. |
 | `python tests/reading.py build` | Effective text kerning in all 32 OTF and WOFF2 text files, including Th and ft, normalized spellings, accent contexts, opening quotes and italic R |
 | `python tests/s_family.py build` | Upright s geometry, terminal cuts, fitted derivatives, advances, mark seats, hints, Math placement and propagation from 22 profiles |
 | `python tests/enclosures.py build/otf` | Live donors, polarity, complete frames, placement and clearance |
@@ -60,7 +62,7 @@ python workshop/math_ink.py build/otf work/alphabets
 
 `tests/fonts.sha256` is the approved binary reference. A build with `python build.py --version=unreleased` reproduces these hashes directly. For every other version, the release check validates the version in each font, restores the reference name IDs 3 and 5, CFF version, head revision and WOFF2 header in memory and compares with the same frozen hashes. The separate `build/fonts.sha256` records the actual files that ship. See [Build versions](../readme.md#build-versions).
 
-The archived 2.0 tag has its own reference. The current list uses a fixed internal label, independent of any future public version. See the [packing checks](../workshop/Structural-audit.md) for the comparison with 2.0. Keep version fields out of individual master settings.
+The archived 2.0 tag has its own reference. The 2.0.2 release uses the same fixed internal label as the approved kerning build. Run `bash tools/ci.sh --version=2.0.2` to verify the release stamp against that reference. See the [packing checks](../workshop/Structural-audit.md) for the comparison with 2.0. Keep version fields out of individual master settings.
 
 The approved list belongs to the drawing review. Packaging changes should leave it untouched. For a deliberate design release, compare the candidate against an extracted approved build with `python tools/review.py --before ../approved`. Review the full lists of changed glyphs and component users and the effects on text, math and spacing. Update the reference only after accepting the font change. The build never updates it automatically.
 

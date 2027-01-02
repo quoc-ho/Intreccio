@@ -1,0 +1,18 @@
+% Short, single-line labels only. HarfBuzz can put consecutive runs into
+% adjacent discretionary nodes. In Luaotfload 3.26 LetterSpace then skips
+% the first run, even if the box will never be broken. Keep the word intact.
+\newattribute\IntreccioLabel
+\directlua{
+  local label = \number\allocationnumber
+  local ls = luaotfload.letterspace
+  local prior = ls.keeptogether
+  ls.keeptogether = function(left,right)
+    if node.direct.has_attribute(right,label) and node.direct.getwidth(right) == 0 then
+      return true
+    end
+    if prior then return prior(left,right) end
+  end
+}
+\newcommand{\TrackedLabel}[2]{{%
+  \lefthyphenmin=63\righthyphenmin=63\IntreccioLabel=1\relax
+  \addfontfeatures{LetterSpace=#1}\scshape #2}}

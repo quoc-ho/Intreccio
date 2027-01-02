@@ -2,7 +2,7 @@
 
 An approved family has 20 OpenType files and 16 web files. The independent acceptance list is [tests/fonts.sha256](../tests/fonts.sha256). Keep it outside any routine that generates new baselines. Use the same explicit [build version](../readme.md#build-versions) for both builds. With the reference version, a difference anywhere in these files, including layout, order or metadata, fails the check.
 
-For the current development reference, run `python build.py --version=unreleased` and then `(cd build && sha256sum -c ../tests/fonts.sha256)`. The [release checks](../tests/readme.md) cover the current sources.
+For the fixed internal comparison label, run `python build.py --version=unreleased` and then `(cd build && sha256sum -c ../tests/fonts.sha256)`. The [release checks](../tests/readme.md) cover the current sources.
 
 ## Checking the packed fonts
 

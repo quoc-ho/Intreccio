@@ -40,11 +40,19 @@ def ordered_rows(adjustments, ids):
     return order
 
 
-def partitions(rows, size):
+def partitions(rows, size, *, sparse=False):
     """Minimize estimated byte cost along the row order. No rounding or thresholds on values."""
     best = [0] + [float("inf")] * len(rows)
     prev = [None] * len(best)
     for i in range(len(rows)):
+        # A shared explicit PairSet costs two bytes for the count and
+        # four per record. Budget coverage and offsets per left glyph.
+        # The optional path is limited to the final text lookup.
+        if sparse:
+            values, names, _, _ = rows[i]
+            explicit = 2 + 4 * len(values) + 6 * len(names)
+            if best[i] + explicit < best[i + 1]:
+                best[i + 1], prev[i + 1] = best[i] + explicit, -1
         # Incrementally refine columns by their new row value. Entries
         # absent from this row keep their old class, possibly class zero.
         group = [0] * size
@@ -78,22 +86,64 @@ def partitions(rows, size):
                 break
             if best[i] + cost < best[j + 1]:
                 best[j + 1], prev[j + 1] = best[i] + cost, i
-    result = []
+    result, singles = [], []
     j = len(rows)
     while j:
         i = prev[j]
         if i is None:
             raise ValueError("A single kerning row exceeds the subtable budget")
-        result.append(rows[i:j])
-        j = i
-    return result[::-1]
+        if i == -1:
+            singles.append(rows[j - 1])
+            j -= 1
+        else:
+            result.append(rows[i:j])
+            j = i
+    return singles[::-1], result[::-1]
 
 
-def optical_tables(adjustments, ids):
+def sparse_rows(rows, glyphs, ids):
+    """Keep explicit matches first, including a zero fallback per covered row."""
+    from fontTools.otlLib.builder import buildCoverage, buildPairPosGlyphs
+    from fontTools.ttLib.tables import otTables as ot
+
+    if not rows:
+        return []
+    result, pairs, covered = [], {}, []
+    for values, names, _, _ in rows:
+        for left in names:
+            # Keep complete rows together. Leave ample offset space for
+            # Coverage, the PairSet offsets and the record counts.
+            if len(pairs) + len(values) > 11000:
+                result.extend(buildPairPosGlyphs(pairs, ids))
+                pairs = {}
+            a = glyphs[left]
+            covered.append(a)
+            for right, delta in values:
+                pairs[a, glyphs[right]] = (buildValue({"XAdvance": delta}), None)
+    result.extend(buildPairPosGlyphs(pairs, ids))
+
+    # A class matrix matches every second glyph, even at zero. Restore
+    # this behaviour for all omitted cells with a single 1 × 1 matrix.
+    zero = ot.PairPos()
+    zero.Format = 2
+    zero.Coverage = buildCoverage(covered, ids)
+    zero.ValueFormat1, zero.ValueFormat2 = 4, 0
+    zero.ClassDef1, zero.ClassDef2 = ot.ClassDef(), ot.ClassDef()
+    zero.ClassDef1.classDefs, zero.ClassDef2.classDefs = {}, {}
+    zero.Class1Count = zero.Class2Count = 1
+    row, cell = ot.Class1Record(), ot.Class2Record()
+    cell.Value1, cell.Value2 = buildValue({"XAdvance": 0}), None
+    row.Class2Record = [cell]
+    zero.Class1Record = [row]
+    return result + [zero]
+
+
+def optical_tables(adjustments, ids, *, sparse=False):
     """Disjoint left coverage preserves all matches, including zero adjustments."""
     glyphs = sorted(ids, key=ids.__getitem__)
-    result = []
-    for block in partitions(ordered_rows(adjustments, ids), len(ids)):
+    singles, blocks = partitions(ordered_rows(adjustments, ids), len(ids), sparse=sparse)
+    result = sparse_rows(singles, glyphs, ids)
+    for block in blocks:
         columns = defaultdict(list)
         for i, (values, _, _, _) in enumerate(block):
             for g, v in values:

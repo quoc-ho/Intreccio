@@ -19,7 +19,7 @@ The 18-page Trama specimen opens with a linked contents page after the cover. Th
 
 ## LuaLaTeX
 
-The font ZIP contains an illustrated guide at `doc/intreccio.pdf`. Try the [example paper](samples/Intreccio-Paper.tex) from the extracted `samples/tex/` folder with `lualatex Intreccio-Paper.tex`. Run LuaLaTeX twice on the [complete specimen](samples/Intreccio-Specimen.tex) to populate the contents and references. Keep the adjacent `trama/` folder with the main TeX file. It contains the vector cover and the editable reading, science and mathematics sections.
+The font ZIP contains an illustrated guide at `doc/intreccio.pdf`. Try the [example paper](samples/Intreccio-Paper.tex) from the extracted `samples/tex/` folder with `lualatex Intreccio-Paper.tex`. Run LuaLaTeX twice on the [complete specimen](samples/Intreccio-Specimen.tex) to populate the contents and references. Keep `tracked-labels.tex` and the adjacent `trama/` folder with the main TeX file. The folder contains the vector cover and the editable reading, science and mathematics sections.
 
 Install the [package](samples/intreccio.sty) and fonts for your account by running these commands from the extracted `otf/` folder on a TeX Live system.
 
@@ -145,11 +145,15 @@ Intreccio Math draws on EB Garamond Math, [Garamond-Math](https://ctan.org/pkg/g
 
 © 2026 Quoc Ho · [SIL Open Font License 1.1 and full credits](OFL.txt)
 
+### Small capitals in running heads
+
+The specimen uses Body Regular at 10.3 pt with true small capitals and 0.09 em of tracking. Its short labels use `\TrackedLabel{9}{intreccio}` from `tracked-labels.tex`. It keeps the label free of discretionary hyphenation points and keeps zero-width marks attached. Paragraphs retain their normal hyphenation. For ordinary untracked small capitals use `\textsc{…}`.
+
 ## Building from source
 
-**Unreleased** · [Changes since 2.0](changelog.md)
+**Version 2.0.2** · [Release notes](changelog.md)
 
-This checkout contains the next development build. Use the [2.0 tag](https://github.com/quoc-ho/Intreccio/tree/2.0) to reproduce the published release. For the current font storage and comparison procedure, see [Verifying a structural change](workshop/Structural-audit.md).
+Use the exact tag `2.0.2` for this release. To reproduce the fonts locally, run `python build.py --version=2.0.2` with the dependencies below. For the current font storage and comparison procedure, see [Verifying a structural change](workshop/Structural-audit.md).
 
 For outline work see [Editing a family of drawings](workshop/Constructions.md). The guide covers the two relationship maps, shared profiles, partial-curve illustrations and the independent drawing tests.
 
@@ -168,7 +172,7 @@ For a release install LuaLaTeX with the packages in [the workflow](.github/workf
 
 ```sh
 python -m pip install -r tools/requirements.txt
-bash tools/ci.sh
+bash tools/ci.sh --version=2.0.2
 ```
 
 The release job compiles from scratch, checks the fonts, runs layout and optical selection tests, then typesets the bundled examples, guide, specimen and glyph index. It writes `dist/Intreccio-Fonts.zip` and the three public PDFs. Pushing a release tag publishes the verified assets on GitHub under that tag. Branch builds and manual runs leave releases untouched. A manual workflow run also packages both offline readers in the separate `Intreccio-Review` artifact.
@@ -194,7 +198,7 @@ python build.py --version="$(git rev-parse HEAD)" --jobs 4
 bash tools/ci.sh --version="$(cat build/VERSION.txt)"
 ```
 
-Find the exact label in `VERSION.txt`, OpenType name ID 3 and the documentation. Name ID 5 starts with a numeric version and includes the build label. The CFF version preserves ASCII labels and percent-encodes non-ASCII labels. Git hashes and UTC times have no release number. These builds use `0.000` as the numeric placeholder in name ID 5, the fixed-point `head.fontRevision` and the WOFF2 header. Numeric tags that fit the family’s convention supply the actual revision. For example, `v2.3.4` gives `2.304`. Use the development fonts by file path to avoid a conflict with an installed release.
+Find the exact label in `VERSION.txt`, OpenType name ID 3 and the documentation. Name ID 5 starts with a numeric version and includes the build label. The CFF version preserves ASCII labels and percent-encodes non-ASCII labels. Git hashes and UTC times have no release number. These builds use `0.000` as the numeric placeholder in name ID 5, the fixed-point `head.fontRevision` and the WOFF2 header. Numeric tags that fit the family’s convention supply the actual revision. For the tag `2.0.2`, the numeric revision is `2.002` and name ID 5 reads `Version 2.002; 2.0.2`. Use the development fonts by file path to avoid a conflict with an installed release.
 
 Verify the actual files with `sha256sum -c fonts.sha256` in the extracted ZIP or build directory. CI validates the requested version on all 36 fonts and restores only version fields on temporary copies before comparing them with the [independent reference hashes](tests/fonts.sha256). The internal comparison label is `unreleased`. To compare two builds byte for byte, use the same explicit version and the pinned tools.
 

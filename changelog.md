@@ -1,6 +1,16 @@
 # Intreccio and Intreccio Math
 
-## Unreleased
+## 2.0.2 · 2 January 2027
+
+This release includes the following changes since 2.0. The release stamp preserves the approved kerning build’s drawings, metrics and layout.
+
+### Text spacing and specimen
+
+- Restored consistent tracking in short labels and running heads. The specimen keeps its small capitals, links and 10.3 pt header size.
+- Refined mixed capitals, small-cap N before T, bold F entries, italic descenders and Greek stops. Text widths can shift slightly in affected words. The math fonts, glyphs, advances, word spaces and package settings are unchanged.
+- Combined sparse and class kerning in the final text lookup and added tests for untracked shaping and actual PDF letter positions.
+
+### Font packaging and compatibility
 
 - Matched the four Regular nonbreaking spaces to their word spaces. Corrected Body Bold’s tabular eight and the Display Bold pairs *40* and *44*. Recheck columns and lines containing these combinations in existing documents.
 - Separated the sharp S and question mark alternates in Bold Italic. Named both text sets, corrected the Macedonian and Serbian language tags and declared the existing four-style menu families.

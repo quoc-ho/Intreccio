@@ -119,6 +119,62 @@ def mark_relief(face):
         "all": [([], [])] + interrupted_paths,
         "afterAcute": [([], [["uni0301"]]), ([on_cap], [["uni0301"]])],
     }
+    # A mixed initial can tuck over the shoulder of a small capital.
+    # Keep the former fit if a wide, independently positioned mark
+    # occupies that space. Group only identical corrections, including
+    # paths interrupted by a mark on the initial or below the second base.
+    initials = plan["groups"]["initialT"]
+    entries = defaultdict(list)
+    for (left, right), value in (
+        (key.split(), row[posture][column])
+        for key, row in plan["pairs"].items() if posture in row
+    ):
+        if left == "initialT" and value < 0:
+            entries[-value].extend(plan["groups"][right])
+    wide = ["uni0304", "uni0305", "uni0310", "uni1DE6", "uni1DDD"]
+    wide += ["uni20" + suffix for suffix in
+             ("D0", "D1", "D6", "D7", "DB", "DC", "E1", "E7", "E9", "F0")]
+    # A narrow i or l can put even a standard overline under the crossbar.
+    # Use the stack itself as the condition. Do not open the plain pair.
+    narrow = plan["groups"]["scNarrow"]
+    short, long = plan["narrowMarks"][posture]
+    accents = [m for m in on_cap if m not in below and m != "uni0305"]
+    accents += ["uni1DDD", "uni1DE6"]
+    for marks, amount in [(accents, short[column]), (["uni0305"], long[column])]:
+        if amount:
+            for lead, trail in paths["all"]:
+                yield initials, lead + [narrow] + trail + [marks], amount
+
+    # A raw mark may intercept the earlier W allowance. Keep the
+    # established interrupted fit when tucking the h ascender.
+    tuck = -plan["pairs"]["wideW hRise"].get(posture, [0] * 4)[column]
+    if tuck:
+        left, right = (plan["groups"][key] for key in ("wideW", "hRise"))
+        marks = sorted(set(on_cap + wide))
+        yield left, [marks, right], tuck
+        yield left, [right, marks], tuck
+
+    # The combining annuity sign descends next to the following letter.
+    # Where it interrupts a new tuck, leave the original fit in force.
+    # A four-dot accent above a diagonal can also reach the upper C.
+    for key in ("openC lowVWY", "lowVWY openSmallC"):
+        amount = -plan["pairs"][key].get(posture, [0] * 4)[column]
+        if amount:
+            left, right = (plan["groups"][name] for name in key.split())
+            yield left, [["uni20E7"], right], amount
+            yield left, [right, wide], amount
+
+    for key in ("V fullA", "lowR lowY"):
+        amount = -plan["pairs"][key].get(posture, [0] * 4)[column]
+        if amount:
+            left, right = key.split()
+            yield plan["groups"].get(left, [left]), [["uni20E7"], plan["groups"][right]], amount
+
+    for amount, small in entries.items():
+        yield initials, [["uni20E7"], small], amount
+        for lead, trail in paths["all"]:
+            yield initials, lead + [small] + trail + [wide], amount
+
     posture_key = "Italic" if italic else "Upright"
     for group, path, right, kind, values in plan["stackedEntries"][posture_key]:
         if len(values) != len(plan["cuts"]) or min(values) < 0:

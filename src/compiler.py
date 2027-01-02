@@ -588,7 +588,8 @@ def layout(font, master):
         adjustments = read(master, "spacing")
         from fit import install
         install(font, adjustments)
-        subtables = optical_tables(adjustments, glyph_ids)
+        text = not font["name"].getDebugName(6).startswith("IntreccioMath")
+        subtables = optical_tables(adjustments, glyph_ids, sparse=text)
         if subtables:
             add_lookup(font, "GPOS", "kern", buildLookup(subtables, flags=8))
 

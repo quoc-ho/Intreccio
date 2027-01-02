@@ -32,6 +32,7 @@ class BuildVersions(unittest.TestCase):
             ("0123456789abcdef" * 2 + "12345678", "0.000"),
             ("2027-01-02T03:04:05Z", "0.000"),
             ("v2.0", "2.000"),
+            ("2.0.2", "2.002"),
             ("v2.3.4-rc.1+test", "2.304"),
             ("releases/v2.1", "0.000"),
         ]:
@@ -42,6 +43,8 @@ class BuildVersions(unittest.TestCase):
                 self.assertEqual(cff, value)
                 self.assertEqual(number, float(numeric))
         stream = BytesIO(b"wOF2" + bytes(44))
+        versions.web_header(stream, "2.0.2")
+        self.assertEqual(stream.getvalue()[24:28], bytes.fromhex("0002 0002"))
         versions.web_header(stream, "v2.3.4")
         self.assertEqual(stream.getvalue()[24:28], bytes.fromhex("0002 0130"))
 
